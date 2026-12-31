@@ -1,0 +1,4 @@
+# The packs that are published, in teaching order. Finger training comes first.
+packs:
+  - two-hand-basics
+  - interview-patterns

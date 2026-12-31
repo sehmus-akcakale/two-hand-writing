@@ -11,7 +11,8 @@ import type { Catalog, CompiledLesson, Lesson } from './lesson.ts';
 /**
  * Turns the content folder into one checked catalog:
  *
- *   content/<pack>/pack.yaml
+ *   content/catalog.yaml                     packs in teaching order
+ *   content/<pack>/pack.yaml                 lessons in teaching order
  *   content/<pack>/<lesson>/lesson.yaml
  *   content/<pack>/<lesson>/<exercise file>   referenced by `file:`
  *   content/<pack>/<lesson>/cases.json        test cases, never shipped
@@ -107,16 +108,26 @@ export function checkLesson(lesson: Lesson): string[] {
   return problems;
 }
 
+/** Which packs are published, in teaching order. */
+const catalogFileSchema = z.strictObject({ packs: z.array(z.string()).min(1) });
+
+async function foldersIn(directory: string): Promise<string[]> {
+  const entries = await readdir(directory, { withFileTypes: true });
+  return entries.filter((entry) => entry.isDirectory()).map((entry) => entry.name);
+}
+
 export async function compileContent(contentDir: string): Promise<Catalog> {
   const problems: string[] = [];
   const packs: Catalog['packs'] = [];
   const lessons: CompiledLesson[] = [];
   const seen = new Map<string, string>();
 
-  const folders = (await readdir(contentDir, { withFileTypes: true }))
-    .filter((entry) => entry.isDirectory())
-    .map((entry) => entry.name)
-    .sort();
+  const { packs: folders } = catalogFileSchema.parse(
+    parse(await readFile(path.join(contentDir, 'catalog.yaml'), 'utf8')),
+  );
+  for (const orphan of (await foldersIn(contentDir)).filter((name) => !folders.includes(name))) {
+    problems.push(`${orphan}: not listed in catalog.yaml`);
+  }
 
   for (const folder of folders) {
     const packDir = path.join(contentDir, folder);
@@ -131,10 +142,9 @@ export async function compileContent(contentDir: string): Promise<Catalog> {
     if (pack.id !== folder) problems.push(`${folder}/pack.yaml: id must be "${folder}"`);
     packs.push(pack);
 
-    const onDisk = (await readdir(packDir, { withFileTypes: true }))
-      .filter((entry) => entry.isDirectory())
-      .map((entry) => entry.name);
-    for (const orphan of onDisk.filter((name) => !pack.lessons.includes(name))) {
+    for (const orphan of (await foldersIn(packDir)).filter(
+      (name) => !pack.lessons.includes(name),
+    )) {
       problems.push(`${folder}/${orphan}: not listed in pack.yaml`);
     }
 

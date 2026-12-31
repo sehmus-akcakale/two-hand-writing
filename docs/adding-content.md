@@ -10,7 +10,7 @@ Three things you may want to do, from easiest to hardest.
 4. For coding problems, add `cases.json` with at least four test cases. Include the examples from the explanation.
 5. Run `npm run content:verify`. It checks the structure, the line ranges of the notes, that every character can be typed on every supported keyboard, and that **every solution in every language passes its cases**. It needs Python 3, Node and a JDK.
 
-To check a draft without touching the real folder:
+To check a draft without touching the real folder, give the draft folder the same shape (`catalog.yaml`, `pack.yaml`, lessons):
 
 ```bash
 CONTENT_DIR=path/to/drafts npm run content:verify
@@ -25,7 +25,7 @@ Rules:
 
 ## 2. A new pack
 
-Create `content/<pack>/pack.yaml` with an id, title, description, licence (an [SPDX identifier](https://spdx.org/licenses/)), attribution and lesson list. Never mix texts with different licences in one pack. [Research 02](research/02-content-and-licensing.md) lists open sources and what each one requires.
+Create `content/<pack>/pack.yaml` with an id, title, description, licence (an [SPDX identifier](https://spdx.org/licenses/)), attribution and lesson list, and add the id to `content/catalog.yaml`. The order there is the order on the site. Never mix texts with different licences in one pack. [Research 02](research/02-content-and-licensing.md) lists open sources and what each one requires.
 
 ## 3. A new kind of content
 
@@ -55,7 +55,7 @@ export const vocabulary = defineKind({
 
 **Step 3. Show it.** Write a component for the brief in `apps/web/src/kinds/` and add it to the registry there. TypeScript refuses to build until every kind has one.
 
-**Step 4. Write a lesson.** The words go into an ordinary exercise with `format: prose`, a language tag such as `tr`, and one note per line for the meaning:
+**Step 4. Write a lesson.** The words go into an ordinary exercise with `format: prose` and a language tag such as `tr`. Give every line a segment whose **title is the meaning**: in the recall stage the title is the only thing left on the page, so the learner sees "Hello" and types "merhaba".
 
 ```yaml
 kind: vocabulary
@@ -68,8 +68,8 @@ exercises:
       merhaba
       günaydın
     segments:
-      - { lines: [1, 1], title: merhaba, note: Hello }
-      - { lines: [2, 2], title: günaydın, note: Good morning }
+      - { lines: [1, 1], title: Hello, note: '`merhaba` fits any time of day' }
+      - { lines: [2, 2], title: Good morning, note: '`günaydın` is used until about noon' }
 ```
 
 That is all. The typing engine, the stages, the reviews, the statistics, the API and the database need no change.
@@ -77,7 +77,6 @@ That is all. The typing engine, the stages, the reviews, the statistics, the API
 Things to settle before the first real vocabulary pack:
 
 - **Credit.** Sources such as Tatoeba require credit for each sentence. Add an optional `credits` list to the lesson schema.
-- **Meaning first.** In the recall stage a learner should see the meaning and type the word. The notes already carry the meaning; the page has to show them in that stage.
 - **Writing systems.** One text may use at most 200 different characters. The engine counts characters the way readers do and accepts text from input methods (IME). Have each new script tested by someone who reads it.
 
 ## A new keyboard layout

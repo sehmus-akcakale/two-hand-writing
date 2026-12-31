@@ -43,6 +43,7 @@ const write = async (name: string, body: string) => {
 
 beforeEach(async () => {
   dir = await mkdtemp(path.join(os.tmpdir(), 'thw-content-'));
+  await write('catalog.yaml', 'packs: [demo]\n');
   await write('demo/pack.yaml', PACK);
   await write('demo/first/lesson.yaml', LESSON);
   await write('demo/first/main.txt', 'ff jj\nfj fj\n');
@@ -54,6 +55,16 @@ describe('compileContent', () => {
     const catalog = await compileContent(dir);
     expect(catalog.lessons).toHaveLength(1);
     expect(catalog.lessons[0]?.lesson.exercises[0]?.text).toBe('ff jj\nfj fj');
+  });
+
+  it('orders packs as catalog.yaml lists them and reports a pack it does not list', async () => {
+    await write('another/pack.yaml', PACK.replace('demo', 'another').replace('first', 'second'));
+    await write('another/second/lesson.yaml', LESSON.replace('slug: first', 'slug: second'));
+    await write('another/second/main.txt', 'ff jj\n');
+    await expect(compileContent(dir)).rejects.toThrow('another: not listed in catalog.yaml');
+
+    await write('catalog.yaml', 'packs: [demo, another]\n');
+    expect((await compileContent(dir)).packs.map((pack) => pack.id)).toEqual(['demo', 'another']);
   });
 
   it('keeps the exercise revision when only an explanation changes', async () => {
