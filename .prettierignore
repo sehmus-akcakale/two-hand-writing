@@ -1,0 +1,14 @@
+node_modules
+dist
+.next
+coverage
+package-lock.json
+next-env.d.ts
+playwright-report
+test-results
+content/**/*.java
+content/**/*.js
+.claude/agents
+.claude/skills
+docs/research
+two-hand-writing
