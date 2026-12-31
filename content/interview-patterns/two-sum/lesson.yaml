@@ -1,0 +1,92 @@
+slug: two-sum
+kind: code-problem
+title: Two Sum
+summary: Find two numbers that add up to a target by remembering what you have already seen.
+difficulty: easy
+tags: [array, hash-map]
+references:
+  - label: 'LeetCode 1: Two Sum'
+    url: https://leetcode.com/problems/two-sum/
+
+brief:
+  pattern: Hash map lookup
+  problem:
+    - You get a list of whole numbers, `nums`, and one more number, `target`.
+    - Two different positions in the list hold numbers that add up to `target`. Return those two positions, in any order.
+  examples:
+    - input: nums = [4, 9, 2, 6], target = 10
+      output: '[0, 3]'
+      explanation: '`4 + 6` is 10, and those numbers sit at positions 0 and 3.'
+    - input: nums = [5, 5], target = 10
+      output: '[0, 1]'
+      explanation: The same value can be used twice when it appears twice.
+  constraints:
+    - The list has at least two numbers
+    - At most one pair of positions works
+    - Numbers can be negative
+  approach:
+    - Checking every pair works, but it compares each number with all the others.
+    - Turn the question around. For each number, the partner it needs is `target - num`.
+    - Keep a map from each number seen so far to its position. If the partner is already in the map, you have the answer.
+  complexity:
+    time: O(n)
+    space: O(n)
+    why: One pass over the list, with one map lookup and at most one insert per number.
+  pitfalls:
+    - Look up the partner before storing the current number. Otherwise `[5, 1]` with target 10 would pair 5 with itself.
+
+exercises:
+  - id: python
+    label: Python
+    format: code
+    language: python
+    file: python.py
+    segments:
+      - lines: [1, 2]
+        title: Remember what you've seen
+        note: '`seen` maps a number to the position where it appeared. It starts empty.'
+      - lines: [3, 4]
+        title: What is missing?
+        note: '`enumerate` gives position and value together. `need` is the partner that completes the pair.'
+      - lines: [5, 6]
+        title: Found it
+        note: The partner came earlier, so its position is in the map. Return both positions.
+      - lines: [7, 8]
+        title: Store and move on
+        note: No partner yet. Store this number for the ones that follow, and return an empty list if the loop ends.
+  - id: javascript
+    label: JavaScript
+    format: code
+    language: javascript
+    file: javascript.js
+    segments:
+      - lines: [1, 2]
+        title: Remember what you've seen
+        note: A `Map` keeps number keys as numbers. A plain object would turn them into strings.
+      - lines: [3, 4]
+        title: What is missing?
+        note: '`need` is the partner that completes the pair with the current number.'
+      - lines: [5, 7]
+        title: Found it
+        note: The partner came earlier, so its position is in the map. Return both positions.
+      - lines: [8, 11]
+        title: Store and move on
+        note: No partner yet. Store this number for the ones that follow, and return an empty array if the loop ends.
+  - id: java
+    label: Java
+    format: code
+    language: java
+    file: Solution.java
+    segments:
+      - lines: [1, 5]
+        title: Remember what you've seen
+        note: The map goes from a number to its position. Generics need `Integer`, not `int`.
+      - lines: [6, 7]
+        title: What is missing?
+        note: '`need` is the partner that completes the pair with the current number.'
+      - lines: [8, 10]
+        title: Found it
+        note: The partner came earlier, so its position is in the map. Return both positions.
+      - lines: [11, 15]
+        title: Store and move on
+        note: No partner yet. Store this number for the ones that follow, and return an empty array if the loop ends.

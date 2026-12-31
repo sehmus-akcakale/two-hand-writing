@@ -1,0 +1,7 @@
+id: interview-patterns
+title: Interview patterns
+description: Classic coding-interview problems, one per pattern, explained in our own words with solutions in Python, JavaScript and Java.
+license: CC-BY-4.0
+attribution: Two-Hand Writing contributors
+lessons:
+  - two-sum
