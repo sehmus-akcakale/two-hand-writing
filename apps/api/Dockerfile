@@ -1,7 +1,7 @@
 # Build from the repository root: docker build -f apps/api/Dockerfile .
 # The same image runs the API and, with another command, the migrate job.
 
-FROM node:24.24.0-alpine3.25 AS build
+FROM node:26.15.1-alpine3.25 AS build
 WORKDIR /repo
 # Only what decides the dependencies, so that code changes reuse this layer.
 COPY package.json package-lock.json ./
@@ -18,7 +18,7 @@ COPY content content
 COPY apps/api apps/api
 RUN npm run build --workspace @thw/api
 
-FROM node:24.24.0-alpine3.25
+FROM node:26.15.1-alpine3.25
 # The bundle needs Node and nothing else. A package manager would only help an intruder.
 RUN rm -rf /usr/local/lib/node_modules /usr/local/bin/npm /usr/local/bin/npx \
     /usr/local/bin/corepack /usr/local/bin/yarn /usr/local/bin/yarnpkg /opt/yarn-*

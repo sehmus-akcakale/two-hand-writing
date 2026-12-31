@@ -1,6 +1,6 @@
 # Build from the repository root: docker build -f apps/web/Dockerfile .
 
-FROM node:24.24.0-alpine3.25 AS build
+FROM node:26.15.1-alpine3.25 AS build
 WORKDIR /repo
 # Only what decides the dependencies, so that code changes reuse this layer.
 COPY package.json package-lock.json ./
@@ -18,7 +18,7 @@ COPY apps/web apps/web
 ENV NEXT_TELEMETRY_DISABLED=1
 RUN npm run build --workspace @thw/web
 
-FROM node:24.24.0-alpine3.25
+FROM node:26.15.1-alpine3.25
 # Next.js copies the modules it needs. A package manager would only help an intruder.
 RUN rm -rf /usr/local/lib/node_modules /usr/local/bin/npm /usr/local/bin/npx \
     /usr/local/bin/corepack /usr/local/bin/yarn /usr/local/bin/yarnpkg /opt/yarn-*
