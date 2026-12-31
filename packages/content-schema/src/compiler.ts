@@ -1,0 +1,167 @@
+import { createHash } from 'node:crypto';
+import { readFile, readdir } from 'node:fs/promises';
+import path from 'node:path';
+import { LAYOUT_IDS, normalizeText, splitGraphemes, strokeFor } from '@thw/typing-engine';
+import { parse } from 'yaml';
+import { z } from 'zod';
+import { packSchema } from './core.ts';
+import { lessonSchema } from './lesson.ts';
+import type { Catalog, CompiledLesson, Lesson } from './lesson.ts';
+
+/**
+ * Turns the content folder into one checked catalog:
+ *
+ *   content/<pack>/pack.yaml
+ *   content/<pack>/<lesson>/lesson.yaml
+ *   content/<pack>/<lesson>/<exercise file>   referenced by `file:`
+ *   content/<pack>/<lesson>/cases.json        test cases, never shipped
+ */
+
+export class ContentError extends Error {
+  readonly problems: readonly string[];
+  constructor(problems: readonly string[]) {
+    super(`Content has ${problems.length} problem(s):\n- ${problems.join('\n- ')}`);
+    this.name = 'ContentError';
+    this.problems = problems;
+  }
+}
+
+/** JSON with sorted keys, so a hash does not depend on key order. */
+function stableStringify(value: unknown): string {
+  return JSON.stringify(value, (_key, inner: unknown) =>
+    inner && typeof inner === 'object' && !Array.isArray(inner)
+      ? Object.fromEntries(Object.entries(inner).sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0)))
+      : inner,
+  );
+}
+
+export function hashOf(value: unknown): string {
+  const input = typeof value === 'string' ? value : stableStringify(value);
+  return createHash('sha256').update(input).digest('hex').slice(0, 16);
+}
+
+const sourceExercise = z.looseObject({ file: z.string().optional(), text: z.string().optional() });
+const sourceLesson = z.looseObject({ exercises: z.array(sourceExercise) });
+
+async function readLessonSource(lessonDir: string): Promise<unknown> {
+  const raw: unknown = parse(await readFile(path.join(lessonDir, 'lesson.yaml'), 'utf8'));
+  const source = sourceLesson.parse(raw);
+  const exercises = await Promise.all(
+    source.exercises.map(async ({ file, ...exercise }) => {
+      if (file === undefined) return { ...exercise, text: normalizeText(exercise.text ?? '') };
+      if (path.basename(file) !== file)
+        throw new Error(`"${file}" must be a file in the lesson folder`);
+      return {
+        ...exercise,
+        text: normalizeText(await readFile(path.join(lessonDir, file), 'utf8')),
+      };
+    }),
+  );
+  return { ...source, exercises };
+}
+
+/** Rules a schema can't express. */
+export function checkLesson(lesson: Lesson): string[] {
+  const problems: string[] = [];
+  const ids = lesson.exercises.map((exercise) => exercise.id);
+  if (new Set(ids).size !== ids.length) problems.push('exercise ids must be unique');
+
+  for (const exercise of lesson.exercises) {
+    const lines = exercise.text.split('\n');
+    const where = `exercise "${exercise.id}"`;
+
+    if (exercise.text.includes('\t')) problems.push(`${where}: use spaces, not tabs`);
+    let previousEnd = 0;
+    for (const {
+      lines: [from, to],
+      title,
+    } of exercise.segments) {
+      if (from > to || to > lines.length) {
+        problems.push(`${where}: note "${title}" covers lines ${from}-${to} of ${lines.length}`);
+      }
+      if (from <= previousEnd)
+        problems.push(`${where}: note "${title}" overlaps the one before it`);
+      previousEnd = Math.max(previousEnd, to);
+    }
+
+    if (exercise.format === 'code') {
+      const tooLong = lines.findIndex((text) => text.length > 80);
+      if (tooLong >= 0) problems.push(`${where}: line ${tooLong + 1} is longer than 80 characters`);
+      for (const ch of new Set(splitGraphemes(exercise.text))) {
+        const untypeable = LAYOUT_IDS.filter((id) => strokeFor(id, ch) === null);
+        if (untypeable.length > 0) {
+          problems.push(`${where}: "${ch}" can't be typed on ${untypeable.join(', ')}`);
+        }
+      }
+    }
+  }
+  return problems;
+}
+
+export async function compileContent(contentDir: string): Promise<Catalog> {
+  const problems: string[] = [];
+  const packs: Catalog['packs'] = [];
+  const lessons: CompiledLesson[] = [];
+  const seen = new Map<string, string>();
+
+  const folders = (await readdir(contentDir, { withFileTypes: true }))
+    .filter((entry) => entry.isDirectory())
+    .map((entry) => entry.name)
+    .sort();
+
+  for (const folder of folders) {
+    const packDir = path.join(contentDir, folder);
+    const parsedPack = packSchema.safeParse(
+      parse(await readFile(path.join(packDir, 'pack.yaml'), 'utf8')),
+    );
+    if (!parsedPack.success) {
+      problems.push(`${folder}/pack.yaml: ${z.prettifyError(parsedPack.error)}`);
+      continue;
+    }
+    const pack = parsedPack.data;
+    if (pack.id !== folder) problems.push(`${folder}/pack.yaml: id must be "${folder}"`);
+    packs.push(pack);
+
+    const onDisk = (await readdir(packDir, { withFileTypes: true }))
+      .filter((entry) => entry.isDirectory())
+      .map((entry) => entry.name);
+    for (const orphan of onDisk.filter((name) => !pack.lessons.includes(name))) {
+      problems.push(`${folder}/${orphan}: not listed in pack.yaml`);
+    }
+
+    for (const [position, slug] of pack.lessons.entries()) {
+      const where = `${folder}/${slug}`;
+      try {
+        const parsed = lessonSchema.safeParse(await readLessonSource(path.join(packDir, slug)));
+        if (!parsed.success) {
+          problems.push(`${where}: ${z.prettifyError(parsed.error)}`);
+          continue;
+        }
+        const lesson = parsed.data;
+        if (lesson.slug !== slug) problems.push(`${where}: slug must be "${slug}"`);
+        const duplicate = seen.get(lesson.slug);
+        if (duplicate) problems.push(`${where}: slug is already used by ${duplicate}`);
+        seen.set(lesson.slug, where);
+        problems.push(...checkLesson(lesson).map((problem) => `${where}: ${problem}`));
+
+        lessons.push({
+          packId: pack.id,
+          position,
+          revision: hashOf(lesson),
+          exerciseRevisions: Object.fromEntries(
+            lesson.exercises.map((exercise) => [
+              exercise.id,
+              hashOf({ format: exercise.format, text: exercise.text }),
+            ]),
+          ),
+          lesson,
+        });
+      } catch (error) {
+        problems.push(`${where}: ${error instanceof Error ? error.message : String(error)}`);
+      }
+    }
+  }
+
+  if (problems.length > 0) throw new ContentError(problems);
+  return { revision: hashOf({ packs, lessons }), packs, lessons };
+}

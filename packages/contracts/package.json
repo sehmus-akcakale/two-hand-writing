@@ -1,0 +1,19 @@
+{
+  "name": "@thw/contracts",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "HTTP API request and response schemas shared by the API and the web app",
+  "license": "MIT",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json"
+  },
+  "dependencies": {
+    "@thw/content-schema": "0.1.0",
+    "@thw/typing-engine": "0.1.0",
+    "zod": "4.6.7"
+  }
+}
