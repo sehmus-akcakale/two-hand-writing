@@ -78,7 +78,7 @@ Things to settle before the first real vocabulary pack:
 
 - **Credit.** Sources such as Tatoeba require credit for each sentence. Add an optional `credits` list to the lesson schema.
 - **Meaning first.** In the recall stage a learner should see the meaning and type the word. The notes already carry the meaning; the page has to show them in that stage.
-- **Writing systems.** The engine counts characters the way readers do and accepts text from input methods (IME). Have each new script tested by someone who reads it.
+- **Writing systems.** One text may use at most 200 different characters. The engine counts characters the way readers do and accepts text from input methods (IME). Have each new script tested by someone who reads it.
 
 ## A new keyboard layout
 

@@ -26,6 +26,9 @@ export class ContentError extends Error {
   }
 }
 
+/** The API accepts statistics for at most this many different characters per attempt. */
+export const MAX_DIFFERENT_CHARACTERS = 200;
+
 /** JSON with sorted keys, so a hash does not depend on key order. */
 function stableStringify(value: unknown): string {
   return JSON.stringify(value, (_key, inner: unknown) =>
@@ -71,6 +74,12 @@ export function checkLesson(lesson: Lesson): string[] {
     const where = `exercise "${exercise.id}"`;
 
     if (exercise.text.includes('\t')) problems.push(`${where}: use spaces, not tabs`);
+    const characters = new Set(splitGraphemes(exercise.text));
+    if (characters.size > MAX_DIFFERENT_CHARACTERS) {
+      problems.push(
+        `${where}: ${characters.size} different characters, at most ${MAX_DIFFERENT_CHARACTERS}; split the text`,
+      );
+    }
     let previousEnd = 0;
     for (const {
       lines: [from, to],
@@ -87,7 +96,7 @@ export function checkLesson(lesson: Lesson): string[] {
     if (exercise.format === 'code') {
       const tooLong = lines.findIndex((text) => text.length > 80);
       if (tooLong >= 0) problems.push(`${where}: line ${tooLong + 1} is longer than 80 characters`);
-      for (const ch of new Set(splitGraphemes(exercise.text))) {
+      for (const ch of characters) {
         const untypeable = LAYOUT_IDS.filter((id) => strokeFor(id, ch) === null);
         if (untypeable.length > 0) {
           problems.push(`${where}: "${ch}" can't be typed on ${untypeable.join(', ')}`);

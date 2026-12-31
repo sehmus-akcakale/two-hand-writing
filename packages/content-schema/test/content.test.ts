@@ -90,6 +90,13 @@ describe('compileContent', () => {
     await expect(compileContent(dir)).rejects.toThrow(/"→" can't be typed/);
   });
 
+  it('rejects a text with more different characters than the API accepts', async () => {
+    const text = Array.from({ length: 201 }, (_, i) => String.fromCodePoint(0x4e00 + i)).join('');
+    await write('demo/first/lesson.yaml', LESSON.replace('format: code', 'format: prose'));
+    await write('demo/first/main.txt', text);
+    await expect(compileContent(dir)).rejects.toThrow(/201 different characters/);
+  });
+
   it('rejects lesson folders the pack does not list', async () => {
     await write('demo/second/lesson.yaml', LESSON);
     await expect(compileContent(dir)).rejects.toThrow(/second: not listed/);
