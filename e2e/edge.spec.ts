@@ -2,28 +2,44 @@ import { expect, test } from '@playwright/test';
 
 /** Promises the edge makes: see "Caching" and "Security" in docs/architecture.md. */
 
-const PUBLIC_PAGES = ['/', '/learn', '/learn/two-sum', '/about'];
+const PUBLIC_PAGES = ['/', '/learn', '/learn/two-sum', '/learn/two-sum?stage=fade', '/about'];
 
-test('public pages are the same with and without a session', async ({ playwright, baseURL }) => {
-  const plain = await playwright.request.newContext({ baseURL: baseURL! });
-  const withCookie = await playwright.request.newContext({
-    baseURL: baseURL!,
-    extraHTTPHeaders: { Cookie: 'thw=not-a-real-session; __Host-thw=not-a-real-session' },
-  });
+test('public pages are the same with and without a session', async ({ request }) => {
+  const Cookie = 'thw=not-a-real-session; __Host-thw=not-a-real-session';
   for (const path of PUBLIC_PAGES) {
-    const [first, second] = await Promise.all([plain.get(path), withCookie.get(path)]);
+    const [first, second] = await Promise.all([
+      request.get(path),
+      request.get(path, { headers: { Cookie } }),
+    ]);
     expect(first.status(), path).toBe(200);
     expect(first.headers()['set-cookie'], path).toBeUndefined();
+    expect(second.headers()['set-cookie'], path).toBeUndefined();
     expect(await second.text(), path).toBe(await first.text());
   }
 });
 
-test('a navigation request cannot replace the cached page', async ({ request }) => {
-  const path = '/learn/valid-palindrome';
-  const partial = await request.get(path, { headers: { RSC: '1' } });
-  expect(partial.headers()['content-type']).toContain('text/x-component');
-  const page = await request.get(path);
-  expect(page.headers()['content-type']).toContain('text/html');
+test('moving between pages neither redirects nor replaces the cached page', async ({ page }) => {
+  const partial: string[] = [];
+  page.on('response', (response) => {
+    const headers = response.request().headers();
+    if (!headers['rsc'] || !response.url().includes('/learn/')) return;
+    partial.push(`${response.status()} ${response.headers()['content-type']}`);
+  });
+  await page.goto('/learn');
+  await page.getByRole('link', { name: 'Valid Palindrome' }).click();
+  await expect(page.getByRole('heading', { level: 1, name: 'Valid Palindrome' })).toBeVisible();
+  expect(new Set(partial)).toEqual(new Set(['200 text/x-component']));
+
+  const whole = await page.request.get('/learn/valid-palindrome');
+  expect(whole.headers()['content-type']).toContain('text/html');
+});
+
+test('only the stage and exercise of a lesson reach the page, checked', async ({ request }) => {
+  const plain = await (await request.get('/learn/two-sum')).text();
+  const odd = '/learn/two-sum?stage=<script>&exercise=../../etc&utm_source=x';
+  expect(await (await request.get(odd)).text()).toBe(plain);
+  const recall = await (await request.get('/learn/two-sum?stage=recall&utm_source=x')).text();
+  expect(recall).toContain('The text is hidden.');
 });
 
 test('personal responses are never cached', async ({ request }) => {
