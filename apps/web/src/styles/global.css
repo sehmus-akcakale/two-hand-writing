@@ -117,3 +117,15 @@ code {
     scroll-behavior: auto !important;
   }
 }
+
+/* Set by lesson-browser.tsx. The animation shows everything should the script not load. */
+[data-filtering] :is(main, footer) {
+  visibility: hidden;
+  animation: show 0s 3s forwards;
+}
+
+@keyframes show {
+  to {
+    visibility: visible;
+  }
+}

@@ -85,3 +85,22 @@ test('an unknown lesson is a real 404', async ({ page }) => {
   const response = await page.goto('/learn/no-such-lesson');
   expect(response?.status()).toBe(404);
 });
+
+test('a link with a filter shows only the matching lessons, without a jump', async ({ page }) => {
+  await page.addInitScript(() => {
+    const seen = { shift: 0 };
+    Object.assign(window, { seen });
+    new PerformanceObserver((list) => {
+      for (const entry of list.getEntries())
+        seen.shift += (entry as unknown as { value: number }).value;
+    }).observe({ type: 'layout-shift', buffered: true });
+  });
+  await page.goto('/learn?q=palindrome&difficulty=easy');
+  await expect(page.getByRole('status')).toContainText('1 of 23 lessons');
+  await expect(page.getByRole('link', { name: 'Valid Palindrome' })).toBeVisible();
+  await expect(page.getByRole('link', { name: 'Two Sum' })).toBeHidden();
+  const shift = await page.evaluate(
+    () => (window as unknown as { seen: { shift: number } }).seen.shift,
+  );
+  expect(shift).toBeLessThan(0.1);
+});

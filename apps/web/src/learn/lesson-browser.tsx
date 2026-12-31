@@ -4,7 +4,7 @@ import type { LessonSummary } from '@thw/contracts';
 import { STAGES } from '@thw/typing-engine';
 import Link from 'next/link';
 import { useSearchParams } from 'next/navigation';
-import { useMemo, useState } from 'react';
+import { useLayoutEffect, useMemo, useState } from 'react';
 import { useProgress } from '../client/account.ts';
 import { useNow } from '../client/now.ts';
 import buttons from '../components/button.module.css';
@@ -16,6 +16,14 @@ import styles from './learn.module.css';
 import { exerciseHref, statusOf, type LessonStatus } from './lesson-status.ts';
 
 const NO_QUERY = new URLSearchParams();
+
+/**
+ * Runs before the first paint. A page opened with a filter would show all lessons
+ * for a moment and then jump; global.css hides them while this attribute is set.
+ * React escapes the text, so it must do without quotes, "<", ">" and "&".
+ */
+const HIDE_UNTIL_FILTERED =
+  'document.documentElement.toggleAttribute(`data-filtering`, !!location.search)';
 
 export function LessonBrowser({ groups }: { groups: readonly PackWithLessons[] }) {
   // The address is the only place that holds the filter: it survives a reload,
@@ -29,6 +37,10 @@ export function LessonBrowser({ groups }: { groups: readonly PackWithLessons[] }
   const [typed, setTyped] = useState<string | null>(null);
   const search = typed ?? filter.q;
   const progress = useProgress();
+
+  useLayoutEffect(() => {
+    if (now !== null) document.documentElement.removeAttribute('data-filtering');
+  }, [now]);
 
   const all = useMemo(() => groups.flatMap((group) => group.lessons), [groups]);
   const topics = useMemo(
@@ -62,6 +74,7 @@ export function LessonBrowser({ groups }: { groups: readonly PackWithLessons[] }
 
   return (
     <>
+      {now === null && <script>{HIDE_UNTIL_FILTERED}</script>}
       <div className={styles.top}>
         <h1>Lessons</h1>
         <form className={styles.filters} role="search" onSubmit={(event) => event.preventDefault()}>
