@@ -1,0 +1,143 @@
+.intro {
+  display: grid;
+  justify-items: start;
+  gap: 0.75rem;
+}
+
+.intro p {
+  max-width: 62ch;
+}
+
+.intro[data-loading] {
+  min-height: 60vh;
+  align-content: start;
+}
+
+.start {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 0.75rem;
+}
+
+/* A sentence of numbers, not a row of tiles. */
+.totals {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 2.75rem;
+}
+
+.totals b {
+  display: block;
+  font-size: 2.25rem;
+  line-height: 1.15;
+  letter-spacing: -0.015em;
+}
+
+.section {
+  display: grid;
+  gap: 0.75rem;
+  min-width: 0;
+}
+
+/* Read down, then across: the most urgent ones are on the left. */
+.reviews {
+  columns: 2 26rem;
+  column-gap: 3rem;
+}
+
+.reviews li {
+  display: grid;
+  break-inside: avoid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr) 5.5rem;
+  gap: 1rem;
+  padding-block: 0.6rem;
+  border-bottom: 1px solid var(--line);
+  color: var(--muted);
+}
+
+.reviews li > :last-child {
+  text-align: end;
+}
+
+.reviews a {
+  color: var(--ink);
+}
+
+.reviews li[data-due] {
+  color: var(--ink);
+}
+
+.reviews li[data-due] a,
+.reviews li[data-due] > :last-child {
+  font-weight: 700;
+}
+
+.charts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr));
+  gap: 1.5rem;
+  margin-top: 0.5rem;
+}
+
+.keys {
+  display: grid;
+  grid-template-columns: minmax(17rem, 2fr) minmax(0, 5fr);
+  gap: 1.5rem;
+  margin-top: 0.5rem;
+}
+
+.scroll {
+  overflow-x: auto;
+  border: 1px solid var(--edge);
+  border-radius: 6px;
+  background: var(--surface);
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  white-space: nowrap;
+}
+
+.table th,
+.table td {
+  padding: 0.6rem 1.1rem;
+  text-align: start;
+  font-weight: 400;
+}
+
+.table thead th {
+  color: var(--muted);
+  font-size: var(--text-small);
+}
+
+.table tbody th {
+  font-weight: 600;
+}
+
+.table tbody tr {
+  border-top: 1px solid var(--line);
+}
+
+.table .number {
+  text-align: end;
+  font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 56rem) {
+  .keys {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 36rem) {
+  .reviews li {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 0 1rem;
+  }
+
+  .reviews li > :nth-child(2) {
+    grid-row: 2;
+  }
+}

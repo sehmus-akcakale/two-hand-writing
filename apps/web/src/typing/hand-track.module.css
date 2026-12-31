@@ -1,0 +1,33 @@
+.track {
+  position: relative;
+  flex: none;
+  height: 12px;
+  overflow: hidden;
+}
+
+.track svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.left {
+  fill: var(--left);
+}
+
+.right {
+  fill: var(--right);
+}
+
+.plain {
+  fill: var(--edge);
+}
+
+.ahead {
+  opacity: 0.3;
+}
+
+.played {
+  clip-path: inset(0 var(--rest, 100%) 0 0);
+}

@@ -1,0 +1,72 @@
+/*
+ * Colours, type and spacing.
+ *
+ * Two colours carry meaning and are used for nothing else:
+ *   --left   the left hand, blue
+ *   --right  the right hand, orange
+ * Everything else is ink on cool paper. Buttons are ink. Mistakes are an
+ * inverted block with an underline, so they are clear without colour.
+ *
+ * Contrast (WCAG 2.2), checked by test/contrast.test.ts:
+ *
+ *                              light    dark    needed
+ *   ink on surface             16.7     15.7    4.5
+ *   muted on paper              6.1      9.3    4.5
+ *   shadow text on surface      4.6      4.7    4.5
+ *   typed text against shadow   3.7      3.4    3
+ *   keyword against shadow      3.4      3.0    3
+ *   string against shadow       3.3      3.0    3
+ *   literal against shadow      3.2      3.0    3
+ *   left hand on surface        5.8      7.3    3 (caret), 4.5 (key labels)
+ *   right hand on surface       4.9      8.2    3 (caret), 4.5 (key labels)
+ *   mistake on surface          7.2      8.9    4.5
+ *   control borders on paper    3.3      4.9    3
+ */
+:root {
+  color-scheme: light dark;
+
+  --paper: light-dark(#e8edf4, #0a1222);
+  --surface: light-dark(#fcfdff, #101b30);
+  --line: light-dark(#c3cedc, #2a3954);
+  --edge: light-dark(#75839a, #6f83a6);
+  --ink: light-dark(#121c2f, #f0f5fd);
+  --muted: light-dark(#4a5870, #a9b8d1);
+  --shadow: light-dark(#6b758a, #7786a2);
+  --error: light-dark(#a8124c, #ff9dbe);
+
+  --left: light-dark(#1d5bd8, #74aaff);
+  --right: light-dark(#bd4c06, #ff9b52);
+
+  /* Only on typed characters. Keywords are also heavier. */
+  --syntax-keyword: light-dark(#2d0c60, #efe6ff);
+  --syntax-string: light-dark(#062b1a, #c4f5d4);
+  --syntax-literal: light-dark(#042c38, #bff2f5);
+
+  --key: var(--surface);
+  --left-tint: color-mix(in oklab, var(--left) 9%, var(--surface));
+  --right-tint: color-mix(in oklab, var(--right) 9%, var(--surface));
+  --left-tint-strong: color-mix(in oklab, var(--left) 30%, var(--surface));
+  --right-tint-strong: color-mix(in oklab, var(--right) 32%, var(--surface));
+
+  /* One family. The sizes grow by about 1.22 from the reading size. */
+  /* The extended files come first: their range is narrow, the others end in a fallback. */
+  --font-ui: var(--font-next-ext), var(--font-next), 'Segoe UI', system-ui, sans-serif;
+  --font-mono: var(--font-code-ext), var(--font-code), 'Consolas', ui-monospace, monospace;
+  --text-small: 0.9375rem;
+  --text-body: 1.0625rem;
+  --text-lead: 1.25rem;
+  --text-title: 1.5rem;
+  --text-heading: 1.875rem;
+  --text-display: clamp(1.875rem, 1.35rem + 2.2vw, 2.875rem);
+
+  --gutter: clamp(1rem, 4vw, 2.5rem);
+  --page: 76rem;
+}
+
+:root[data-theme='light'] {
+  color-scheme: light;
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+}

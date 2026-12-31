@@ -1,0 +1,44 @@
+.page {
+  display: grid;
+  gap: 2.5rem;
+  width: 100%;
+  max-width: calc(var(--page) + 2 * var(--gutter));
+  margin-inline: auto;
+  padding: clamp(1.75rem, 4vw, 3rem) var(--gutter) 4rem;
+}
+
+.page h1 {
+  font-size: var(--text-display);
+}
+
+.page h2 {
+  font-size: var(--text-title);
+}
+
+.intro {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.intro p {
+  max-width: 62ch;
+}
+
+.message {
+  display: grid;
+  justify-items: start;
+  align-content: start;
+  gap: 1rem;
+  width: 100%;
+  max-width: calc(40rem + 2 * var(--gutter));
+  margin-inline: auto;
+  padding: clamp(3rem, 12vh, 8rem) var(--gutter) 4rem;
+}
+
+.message h1 {
+  font-size: var(--text-display);
+}
+
+.message p {
+  max-width: 60ch;
+}

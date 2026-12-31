@@ -1,0 +1,6 @@
+.references {
+  display: grid;
+  gap: 0.25rem;
+  color: var(--muted);
+  font-size: var(--text-small);
+}

@@ -1,0 +1,53 @@
+.primary,
+.secondary,
+.quiet {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+  padding: 0.55rem 1.1rem;
+  border: 1px solid transparent;
+  border-radius: 7px;
+  font-weight: 600;
+  line-height: 1.25;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+/* The lower edge of a key cap. It goes down when pressed. */
+.primary {
+  background: var(--ink);
+  color: var(--surface);
+  box-shadow: 0 3px 0 light-dark(#56627a, #8b9ab4);
+}
+
+.primary:active {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 light-dark(#56627a, #8b9ab4);
+}
+
+.secondary {
+  border-color: var(--edge);
+  background: var(--surface);
+}
+
+.quiet {
+  min-height: 2.25rem;
+  padding: 0.35rem 0.7rem;
+  border-radius: 5px;
+  background: transparent;
+  font-size: var(--text-small);
+}
+
+.secondary:hover,
+.quiet:hover {
+  border-color: var(--ink);
+}
+
+.primary:disabled,
+.secondary:disabled {
+  opacity: 0.6;
+  cursor: default;
+}

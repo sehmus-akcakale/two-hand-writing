@@ -1,0 +1,330 @@
+.figure,
+.hands,
+.keyMap {
+  display: grid;
+  align-content: start;
+  gap: 0.75rem;
+  min-width: 0;
+  padding: 1.1rem 1.25rem;
+  border: 1px solid var(--edge);
+  border-radius: 6px;
+  background: var(--surface);
+}
+
+.figure figcaption {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.25rem 1.5rem;
+}
+
+.frame {
+  position: relative;
+}
+
+.frame svg {
+  display: block;
+  width: 100%;
+  overflow: visible;
+  touch-action: pan-y;
+}
+
+.grid {
+  stroke: var(--line);
+  stroke-width: 1;
+}
+
+.target {
+  stroke: var(--muted);
+  stroke-width: 1.5;
+  stroke-dasharray: 6 4;
+}
+
+.line {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.cross {
+  stroke: var(--edge);
+  stroke-width: 1;
+}
+
+.dot {
+  fill: var(--ink);
+  stroke: var(--surface);
+  stroke-width: 2;
+}
+
+.tickY,
+.tickStart,
+.tickEnd {
+  fill: var(--muted);
+  font-size: 0.8125rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.tickY {
+  text-anchor: end;
+  dominant-baseline: central;
+}
+
+.tickEnd {
+  text-anchor: end;
+}
+
+.targetLabel {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--muted);
+  font-size: var(--text-small);
+}
+
+.targetLabel::before {
+  content: '';
+  width: 1.75rem;
+  border-top: 2px dashed var(--muted);
+}
+
+.tip {
+  position: absolute;
+  top: -0.5rem;
+  display: flex;
+  gap: 0.5rem;
+  padding: 0.2rem 0.6rem;
+  border-radius: 4px;
+  background: var(--ink);
+  color: var(--surface);
+  font-size: 0.875rem;
+  white-space: nowrap;
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+
+.tip[hidden] {
+  display: none;
+}
+
+.table summary {
+  width: fit-content;
+  color: var(--muted);
+  font-size: var(--text-small);
+  cursor: pointer;
+}
+
+.table table {
+  display: block;
+  max-height: 16rem;
+  margin-top: 0.5rem;
+  overflow: auto;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+
+.table th,
+.table td {
+  padding: 0.25rem 1.5rem 0.25rem 0;
+  text-align: start;
+  font-weight: 400;
+}
+
+.table td {
+  text-align: end;
+}
+
+.accuracy {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+
+.accuracy p {
+  display: grid;
+  padding-top: 0.6rem;
+  border-top: 5px solid;
+  line-height: 1.3;
+}
+
+.accuracy p[data-hand='left'] {
+  border-color: var(--left);
+}
+
+.accuracy p[data-hand='right'] {
+  border-color: var(--right);
+  text-align: end;
+}
+
+.accuracy b {
+  font-size: 1.75rem;
+  letter-spacing: -0.015em;
+}
+
+.accuracy p > span:last-child {
+  color: var(--muted);
+}
+
+.butterfly,
+.butterfly tbody {
+  display: grid;
+  gap: 0.9rem;
+}
+
+.butterfly tr {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.2rem 2px;
+}
+
+.butterfly tr > th {
+  grid-column: 1 / -1;
+  color: var(--muted);
+  font-size: var(--text-small);
+  font-weight: 400;
+  text-align: center;
+}
+
+.butterfly td {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  padding: 0;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.butterfly td::after {
+  content: '';
+  width: calc(var(--share) * 100%);
+  height: 0.75rem;
+}
+
+.butterfly td[data-hand='left'] {
+  align-items: flex-end;
+}
+
+.butterfly td span {
+  padding-inline: 0.5rem;
+}
+
+.butterfly td[data-hand='left']::after {
+  border-radius: 4px 0 0 4px;
+  background: var(--left);
+}
+
+.butterfly td[data-hand='right']::after {
+  border-radius: 0 4px 4px 0;
+  background: var(--right);
+}
+
+/* One hue, light to dark: the colour of mistakes everywhere on the site. */
+.keyMap {
+  --step-0: color-mix(in oklab, var(--error) 12%, var(--surface));
+  --step-1: color-mix(in oklab, var(--error) 32%, var(--surface));
+  --step-2: color-mix(in oklab, var(--error) 58%, var(--surface));
+  --step-3: var(--error);
+}
+
+.keyMap svg {
+  width: 100%;
+  max-width: 48rem;
+}
+
+.key rect {
+  fill: transparent;
+  stroke: var(--line);
+  stroke-width: 0.03;
+}
+
+.key:not([data-step]) rect {
+  stroke-dasharray: 0.09 0.07;
+}
+
+.key text {
+  fill: var(--muted);
+  font-size: 0.4px;
+  text-anchor: middle;
+}
+
+.key text[data-word] {
+  font-size: 0.27px;
+}
+
+.key[data-step='0'] rect {
+  fill: var(--step-0);
+}
+
+.key[data-step='1'] rect {
+  fill: var(--step-1);
+}
+
+.key[data-step='2'] rect {
+  fill: var(--step-2);
+}
+
+.key[data-step='3'] rect {
+  fill: var(--step-3);
+}
+
+.key[data-step] text {
+  fill: var(--ink);
+}
+
+.key[data-step='3'] text {
+  fill: var(--surface);
+  font-weight: 700;
+}
+
+.key[data-active] rect {
+  stroke: var(--ink);
+  stroke-width: 0.07;
+}
+
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.25rem;
+  font-size: var(--text-small);
+}
+
+.legend li {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.legend li::before {
+  content: '';
+  width: 1rem;
+  height: 1rem;
+  border: 1px solid var(--line);
+  border-radius: 3px;
+}
+
+.legend li:not([data-step])::before {
+  border-style: dashed;
+}
+
+.legend li[data-step='0']::before {
+  background: var(--step-0);
+}
+
+.legend li[data-step='1']::before {
+  background: var(--step-1);
+}
+
+.legend li[data-step='2']::before {
+  background: var(--step-2);
+}
+
+.legend li[data-step='3']::before {
+  background: var(--step-3);
+}
+
+.detail {
+  color: var(--muted);
+  font-size: var(--text-small);
+}

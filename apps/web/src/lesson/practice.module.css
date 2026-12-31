@@ -1,0 +1,179 @@
+.run {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  min-width: 0;
+}
+
+.tools {
+  flex: none;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.25rem 1rem;
+  min-height: 2.5rem;
+  margin-bottom: 0.35rem;
+}
+
+.stats {
+  display: flex;
+  gap: 1.5rem;
+  font-size: var(--text-small);
+}
+
+.stats div {
+  display: flex;
+  align-items: baseline;
+  gap: 0.4rem;
+}
+
+.stats dt {
+  color: var(--muted);
+}
+
+/* Room for three digits, so the row does not wobble while the speed changes. */
+.stats b {
+  display: inline-block;
+  min-width: 1.75em;
+  font-size: 1.25rem;
+  font-variant-numeric: tabular-nums;
+  text-align: end;
+}
+
+.actions {
+  display: flex;
+  gap: 0.25rem;
+}
+
+.actions > button {
+  min-height: 2.25rem;
+  padding: 0.3rem 0.7rem;
+  border: 1px solid transparent;
+  border-radius: 5px;
+  background: none;
+  font-size: var(--text-small);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.actions > button:hover {
+  border-color: var(--ink);
+}
+
+.sheet {
+  position: relative;
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.sheet > :first-child {
+  flex: 1 1 auto;
+}
+
+.message {
+  position: absolute;
+  inset-inline: auto 0.75rem;
+  bottom: 0.75rem;
+  max-width: calc(100% - 1.5rem);
+  padding: 0.35rem 0.8rem;
+  border-radius: 5px;
+  background: var(--ink);
+  color: var(--surface);
+  font-size: var(--text-small);
+  font-weight: 600;
+}
+
+.message:empty {
+  visibility: hidden;
+}
+
+.below {
+  flex: none;
+  display: flex;
+  justify-content: space-between;
+  gap: 2rem;
+  margin-top: 0.6rem;
+}
+
+.shortcuts {
+  flex: none;
+  color: var(--muted);
+  font-size: 0.875rem;
+  line-height: 1.5rem;
+  text-align: end;
+}
+
+.shortcuts kbd {
+  padding: 0 0.35rem;
+  border: 1px solid var(--edge);
+  border-radius: 4px;
+  font-family: inherit;
+  font-size: 0.93em;
+}
+
+.note {
+  flex: 1;
+  height: 4.6rem;
+  overflow: auto;
+  line-height: 1.5rem;
+}
+
+.note p {
+  max-width: 78ch;
+}
+
+.note strong {
+  margin-inline-end: 0.6em;
+}
+
+.keyboard {
+  flex: none;
+  height: clamp(10.5rem, 27dvh, 17rem);
+  margin-top: 0.5rem;
+}
+
+.touchNote {
+  display: none;
+  color: var(--muted);
+  font-size: var(--text-small);
+}
+
+@media (max-width: 59.99rem) {
+  .sheet {
+    max-height: 60dvh;
+  }
+
+  .shortcuts {
+    display: none;
+  }
+
+  .note {
+    height: auto;
+    min-height: 7.5rem;
+  }
+
+  .keyboard {
+    height: clamp(7rem, 26vw, 14rem);
+  }
+}
+
+/* No physical keyboard: the phone brings its own, a second one helps nobody. */
+@media (hover: none) and (pointer: coarse) {
+  .keyboard,
+  .shortcuts {
+    display: none;
+  }
+
+  .touchNote {
+    display: block;
+  }
+}
+
+@media (max-width: 30rem) {
+  .stats {
+    gap: 0.9rem;
+  }
+}

@@ -1,0 +1,66 @@
+.about > section {
+  display: grid;
+  grid-template-columns: minmax(0, 17rem) minmax(0, 1fr);
+  gap: 0.9rem 3rem;
+  padding-top: 1.75rem;
+  border-top: 1px solid var(--line);
+}
+
+.about > section > div {
+  display: grid;
+  gap: 0.9rem;
+}
+
+.about p,
+.about li,
+.about dd {
+  max-width: 68ch;
+}
+
+.about ul {
+  display: grid;
+  gap: 0.7rem;
+  padding-inline-start: 1.15rem;
+  list-style: disc;
+}
+
+.about li::marker {
+  color: var(--edge);
+}
+
+.numbers {
+  display: grid;
+  gap: 0.9rem;
+}
+
+.numbers > div {
+  display: grid;
+  grid-template-columns: 12rem minmax(0, 1fr);
+  gap: 0.15rem 1.5rem;
+}
+
+.numbers dt {
+  font-weight: 700;
+}
+
+.numbers kbd {
+  padding: 0.05rem 0.4rem;
+  border: 1px solid var(--edge);
+  border-radius: 4px;
+  background: var(--surface);
+  font-family: inherit;
+  font-size: 0.9em;
+  font-weight: 500;
+}
+
+@media (max-width: 60rem) {
+  .about > section {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 40rem) {
+  .numbers > div {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

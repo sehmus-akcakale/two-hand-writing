@@ -1,0 +1,236 @@
+.screen {
+  --side: clamp(20rem, 27vw, 28rem);
+  flex: 1;
+  display: grid;
+  grid-template: 'bar' auto 'brief' auto 'practice' auto / minmax(0, 1fr);
+  align-content: start;
+  gap: 1rem;
+  width: 100%;
+  padding: 1rem var(--gutter) 1.5rem;
+}
+
+.bar {
+  grid-area: bar;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem 1.25rem;
+}
+
+.heading {
+  display: flex;
+  align-items: baseline;
+  gap: 0.75rem;
+  flex: 1;
+}
+
+.heading h1 {
+  text-wrap: balance;
+}
+
+.heading h1 {
+  font-size: var(--text-title);
+}
+
+.difficulty {
+  color: var(--muted);
+  font-size: var(--text-small);
+}
+
+/* Tabs look like file tabs: they choose which text is open. */
+.tabs {
+  display: flex;
+  overflow-x: auto;
+  gap: 0.25rem;
+}
+
+.tabs button {
+  min-height: 2.5rem;
+  padding: 0.3rem 0.65rem;
+  border: 0;
+  background: none;
+  color: var(--muted);
+  font-size: var(--text-small);
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.tabs button:hover {
+  color: var(--ink);
+}
+
+.tabs button[aria-selected='true'] {
+  color: var(--ink);
+  font-weight: 700;
+  box-shadow: inset 0 -3px 0 var(--ink);
+}
+
+/* Stages are a scale from everything visible to nothing, so they join up. */
+.stages {
+  display: flex;
+  border: 1px solid var(--edge);
+  border-radius: 7px;
+  background: var(--surface);
+}
+
+.stages label {
+  position: relative;
+  cursor: pointer;
+}
+
+.stages input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.stages label > span {
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+  min-height: 2.375rem;
+  padding-inline: 0.8rem;
+  border-radius: 5px;
+  font-size: var(--text-small);
+  font-weight: 600;
+}
+
+.stages input:checked + span {
+  background: var(--ink);
+  color: var(--surface);
+}
+
+.stages input:focus-visible + span {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+
+/* The space is always there, so the marks can arrive late without a jump. */
+.check {
+  visibility: hidden;
+  margin-inline-end: -0.25rem;
+}
+
+.check[data-passed] {
+  visibility: visible;
+}
+
+.briefToggle,
+.views button {
+  min-height: 2.375rem;
+  padding: 0.3rem 0.7rem;
+  border: 1px solid transparent;
+  border-radius: 5px;
+  background: none;
+  font-size: var(--text-small);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.briefToggle {
+  display: none;
+}
+
+.briefToggle:hover {
+  border-color: var(--ink);
+}
+
+.views {
+  display: flex;
+  border: 1px solid var(--edge);
+  border-radius: 7px;
+  background: var(--surface);
+}
+
+.views button[aria-pressed='true'] {
+  background: var(--ink);
+  color: var(--surface);
+}
+
+.brief {
+  grid-area: brief;
+  display: grid;
+  align-content: start;
+  gap: 1.5rem;
+}
+
+.readyButton {
+  justify-self: stretch;
+  min-height: 2.75rem;
+  border: 0;
+  border-radius: 7px;
+  background: var(--ink);
+  color: var(--surface);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.practice {
+  grid-area: practice;
+  display: grid;
+  min-width: 0;
+  min-height: 0;
+}
+
+.screen[data-view='read'] .practice,
+.screen[data-view='type'] .brief {
+  display: none;
+}
+
+/*
+ * Side by side. The page itself does not scroll here: the text and the
+ * explanation scroll inside their own areas, so the keyboard stays in view.
+ */
+@media (min-width: 60rem) {
+  .screen {
+    grid-template: 'bar bar' auto 'brief practice' minmax(0, 1fr) / var(--side) minmax(0, 1fr);
+    align-content: stretch;
+    gap: 0.75rem 1.75rem;
+    padding-block: 0.7rem 0.75rem;
+  }
+
+  .screen[data-brief='hidden'] {
+    grid-template: 'bar' auto 'practice' minmax(0, 1fr) / minmax(0, 70rem);
+    justify-content: center;
+  }
+
+  .views,
+  .readyButton {
+    display: none;
+  }
+
+  .briefToggle {
+    display: block;
+  }
+
+  .screen[data-view] .practice {
+    display: grid;
+    grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+    overflow: auto;
+    /* Room for the focus ring, which the scroll area would cut off. */
+    margin: -3px;
+    padding: 3px;
+  }
+
+  .screen[data-view] .brief {
+    display: grid;
+    overflow: auto;
+    padding-inline-end: 1rem;
+    padding-block-end: 1.5rem;
+  }
+
+  .screen[data-brief='hidden'] .brief {
+    display: none;
+  }
+}
+
+@media (min-width: 60rem) and (min-height: 34rem) {
+  .screen {
+    flex: none;
+    height: calc(100dvh - 3.25rem);
+  }
+}

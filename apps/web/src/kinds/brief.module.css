@@ -1,0 +1,88 @@
+.section {
+  display: grid;
+  gap: 0.6rem;
+}
+
+.section h2 {
+  font-size: var(--text-body);
+}
+
+.section p,
+.list {
+  max-width: 62ch;
+}
+
+.section code {
+  overflow-wrap: anywhere;
+}
+
+.list {
+  display: grid;
+  gap: 0.35rem;
+  padding-inline-start: 1.1rem;
+  list-style: disc;
+}
+
+.list li::marker {
+  color: var(--edge);
+}
+
+.example {
+  display: grid;
+  gap: 0.35rem;
+  padding-block: 0.1rem 0.4rem;
+}
+
+.example dl,
+.cost {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0.15rem 0.9rem;
+}
+
+.example dt,
+.cost dt {
+  color: var(--muted);
+}
+
+.example p {
+  color: var(--muted);
+}
+
+.keys {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+
+.keys kbd {
+  display: block;
+  min-width: 2rem;
+  padding: 0.15rem 0.45rem;
+  border: 1px solid var(--edge);
+  border-radius: 5px;
+  background: var(--surface);
+  font-family: var(--font-mono);
+  text-align: center;
+}
+
+.spoiler {
+  display: grid;
+  gap: 1.5rem;
+}
+
+.spoiler summary {
+  width: fit-content;
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.spoiler[open] summary {
+  margin-bottom: 1.25rem;
+}
+
+.spoiler .section + .section {
+  margin-top: 1.5rem;
+}

@@ -1,0 +1,62 @@
+.form {
+  display: grid;
+  gap: 1.25rem;
+}
+
+.field {
+  display: grid;
+  gap: 0.35rem;
+  justify-items: start;
+}
+
+.field > label,
+.field > legend {
+  margin-bottom: 0.35rem;
+  font-weight: 600;
+}
+
+.field > label {
+  margin-bottom: 0;
+}
+
+.field select {
+  min-height: 2.5rem;
+  padding: 0.4rem 0.6rem;
+  border: 1px solid var(--edge);
+  border-radius: 5px;
+  background: var(--surface);
+}
+
+.field > .option,
+.option {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-height: 1.75rem;
+  margin: 0;
+  font-weight: 400;
+  cursor: pointer;
+}
+
+.option input {
+  flex: none;
+  width: 1.15rem;
+  height: 1.15rem;
+  margin: 0;
+  accent-color: var(--ink);
+}
+
+.popover {
+  position: fixed;
+  inset: auto;
+  margin: 0;
+  width: min(21rem, calc(100vw - 1rem));
+  max-height: calc(100dvh - 6rem);
+  overflow: auto;
+  padding: 1.25rem;
+  border: 1px solid var(--edge);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: 0 12px 32px -12px light-dark(rgb(18 28 47 / 35%), rgb(0 0 0 / 70%));
+}

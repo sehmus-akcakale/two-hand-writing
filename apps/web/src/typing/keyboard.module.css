@@ -1,0 +1,182 @@
+/*
+ * No size here depends on what is drawn, and the hands are out of the flow. So
+ * the browser only lays out the part that a key press changes. The parent has
+ * to give this a height.
+ */
+.keyboard {
+  container-type: size;
+  position: relative;
+  height: 100%;
+}
+
+.board {
+  position: relative;
+  height: 100%;
+  max-width: 100%;
+  margin-inline: auto;
+}
+
+.keys {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  contain: strict;
+  font-family: var(--font-ui);
+}
+
+/* A pale tint shows which hand owns a key. Full colour means: this one, now. */
+.key rect {
+  fill: var(--key);
+  stroke: var(--line);
+  stroke-width: 0.025;
+}
+
+.key[data-hand='left'] rect {
+  fill: var(--left-tint);
+}
+
+.key[data-hand='right'] rect {
+  fill: var(--right-tint);
+}
+
+.key text {
+  fill: var(--muted);
+}
+
+.main,
+.small,
+.word {
+  text-anchor: middle;
+}
+
+.main {
+  font-size: 0.42px;
+  font-weight: 500;
+}
+
+.small {
+  font-size: 0.29px;
+  font-weight: 500;
+}
+
+.word {
+  font-size: 0.27px;
+}
+
+.bump {
+  fill: none;
+  stroke: var(--muted);
+  stroke-width: 0.06;
+  stroke-linecap: round;
+}
+
+.key[data-down] rect {
+  stroke: var(--ink);
+  stroke-width: 0.07;
+}
+
+.key[data-active='left'] rect {
+  fill: var(--left);
+  stroke: var(--left);
+}
+
+.key[data-active='right'] rect {
+  fill: var(--right);
+  stroke: var(--right);
+}
+
+.key[data-active] text {
+  fill: var(--surface);
+  font-weight: 700;
+}
+
+.key[data-active] .main {
+  font-size: 0.5px;
+}
+
+.key[data-active] .bump {
+  stroke: var(--surface);
+}
+
+.key[data-active][data-down] rect {
+  stroke: var(--ink);
+}
+
+.hand {
+  --board: calc(100cqh * var(--ratio));
+  --beside: calc(50% + var(--board) / 2 + 1rem);
+  position: absolute;
+  bottom: 0;
+  width: min(8.5rem, (100cqw - var(--board)) / 2 - 1rem);
+  text-align: center;
+}
+
+.hand[data-hand='left'] {
+  inset-inline-end: var(--beside);
+}
+
+.hand[data-hand='right'] {
+  inset-inline-start: var(--beside);
+}
+
+.hand svg {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4.7 / 4.35;
+  contain: strict;
+}
+
+.instruction {
+  display: block;
+  contain: strict;
+  height: 1.75rem;
+  color: var(--ink);
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1.9rem;
+  white-space: nowrap;
+}
+
+.finger {
+  fill: none;
+  stroke: var(--hand);
+  stroke-width: 0.64;
+  stroke-linecap: round;
+}
+
+.palm {
+  fill: var(--hand);
+}
+
+.hand[data-hand='left'] {
+  --hand: var(--left-tint-strong);
+  --hand-active: var(--left);
+}
+
+.hand[data-hand='right'] {
+  --hand: var(--right-tint-strong);
+  --hand-active: var(--right);
+}
+
+.finger[data-active] {
+  stroke: var(--hand-active);
+}
+
+@media (forced-colors: active) {
+  .key[data-active] rect {
+    fill: Highlight;
+  }
+  .key[data-active] text {
+    fill: HighlightText;
+  }
+  .finger[data-active] {
+    stroke: Highlight;
+  }
+}
+
+@container (max-width: 40rem) or (max-aspect-ratio: 4 / 1) {
+  .hand {
+    display: none;
+  }
+}
