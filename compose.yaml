@@ -142,7 +142,7 @@ services:
 
   postgres:
     <<: *hardened
-    image: postgres:18.7-alpine3.25
+    image: postgres:19.0-alpine3.25
     command: ['postgres', '-c', 'config_file=/etc/postgresql/postgresql.conf']
     user: '70:70'
     environment:
