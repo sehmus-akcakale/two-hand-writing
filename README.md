@@ -16,6 +16,7 @@ Why three stages: research suggests that copying visible code does not teach muc
 
 - **A course for both hands**, from the home row to brackets and code. The on-screen keyboard shows the next key, the finger and the hand, and which Shift to hold.
 - **15 classic interview problems**, one per pattern, each in Python, JavaScript and Java. All explanations are original and every solution runs against test cases before it ships.
+- **100 everyday Italian words** in ten lessons, each with its meaning, a note and a sentence. You read the meaning and type the word, in a different order each time.
 - **US QWERTY and Turkish Q**, including AltGr and dead keys.
 - **Progress that means something:** speed, accuracy, rhythm, your weakest keys, and reviews after 1, 3, 7, 21 and 60 days.
 - **No account needed.** Sign up later and keep what you did.
@@ -48,7 +49,7 @@ A modular monolith: Next.js for pages, a Fastify API, PostgreSQL 18, Valkey for 
 | [docs/architecture.md](docs/architecture.md)     | How it works, how it scales, what fails and what then happens |
 | [docs/adr/](docs/adr/)                           | Decisions and the options that were rejected                  |
 | [docs/research/](docs/research/)                 | The evidence behind them                                      |
-| [docs/adding-content.md](docs/adding-content.md) | New lessons, new subjects such as vocabulary, new keyboards   |
+| [docs/adding-content.md](docs/adding-content.md) | New lessons, new languages, new subjects, new keyboards       |
 | [docs/operations.md](docs/operations.md)         | Running it, alerts, backups                                   |
 | [docs/configuration.md](docs/configuration.md)   | Settings, metrics and log fields                              |
 | [CONTRIBUTING.md](CONTRIBUTING.md)               | How to take part                                              |

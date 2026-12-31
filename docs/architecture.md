@@ -71,7 +71,9 @@ Pack       licence, attribution, lesson order
       segments   line range, title, note: explanations shown while typing
 ```
 
-The engine, the API and the database only use the generic part. A new kind, such as vocabulary, needs one schema file, one line in the registry and one React component. See [adding-content.md](adding-content.md) and [ADR 0002](adr/0002-content-packs-and-kinds.md).
+A kind can also build its exercises from the brief. A vocabulary lesson is only a word list, and the compiler makes the texts to type from it.
+
+The engine, the API and the database only use the generic part. A new kind needs one schema file, one line in the registry and one React component. There are three so far: `typing-drill`, `code-problem` and `vocabulary`. See [adding-content.md](adding-content.md) and [ADR 0002](adr/0002-content-packs-and-kinds.md).
 
 ## One attempt, start to finish
 

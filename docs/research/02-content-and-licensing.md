@@ -117,9 +117,9 @@ The typing engine, API and database see only the generic fields. A new kind need
 | Segment notes | Why these lines exist | Finger hint | Meaning and usage |
 | Extra check | Run against test cases | Focus keys appear in the text | Every entry credited; no duplicates |
 
-`packages/content-schema` already follows this shape. Gaps to close before vocabulary:
+`packages/content-schema` follows this shape. The first vocabulary pack, Everyday Italian, is original text, so it needs no credits. Gaps that remain:
 
-1. **Credit is per pack only.** Tatoeba needs it per sentence, so add an optional `credits` list to lessons.
+1. **Credit is per pack only.** Tatoeba needs it per sentence. Add an optional `credits` list to lessons before using such a source.
 2. **Line ranges can drift.** Editing a solution can leave a note on the wrong lines and still pass. Add an optional `startsWith` check on the range's first line.
 3. **Slugs act as identity.** Our rule: a published slug never changes. If it must, add an alias.
 
