@@ -13,8 +13,11 @@
     "apps/*"
   ],
   "scripts": {
-    "typecheck": "tsc -p scripts && npm run typecheck --workspaces --if-present",
+    "setup": "node scripts/setup.ts",
+    "check": "npm run format:check && npm run lint && npm run typecheck && npm test",
+    "typecheck": "tsc -p scripts && tsc -p e2e && npm run typecheck --workspaces --if-present",
     "test": "vitest run",
+    "test:e2e": "playwright test",
     "lint": "eslint . --max-warnings 0",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
