@@ -79,6 +79,26 @@
   overflow-wrap: anywhere;
 }
 
+/* A word list looks like a vocabulary notebook: meaning, line, word. */
+.lines[data-list] .line {
+  align-items: baseline;
+  padding-block: 0.2rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.cue {
+  flex: 0 0 38%;
+  color: var(--muted);
+  font-family: var(--font-ui);
+  font-size: 0.85em;
+  line-height: 1.4;
+}
+
+.line[data-noted] .cue {
+  color: var(--ink);
+  font-weight: 600;
+}
+
 .indent {
   letter-spacing: calc(var(--indent-step) - 1ch);
 }
@@ -238,6 +258,14 @@
 
   .line {
     gap: 0.75ch;
+  }
+
+  .lines[data-list] .line {
+    flex-wrap: wrap;
+  }
+
+  .cue {
+    flex-basis: 100%;
   }
 }
 

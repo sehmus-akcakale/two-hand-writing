@@ -2,6 +2,7 @@ import {
   buildMask,
   CellState,
   compileScript,
+  seededRandom,
   TypingSession,
   type ErrorPolicy,
   type Script,
@@ -28,13 +29,18 @@ export interface ExerciseData {
   segments: readonly SegmentData[];
   /** One syntax class per UTF-16 unit of `text`, or null for plain text. */
   tokens: string | null;
+  /**
+   * Every line stands on its own, like in a word list, and has one segment. The
+   * segment's title is then shown beside its line in every stage.
+   */
+  isList: boolean;
 }
 
 export interface TypingModelOptions {
   exercise: ExerciseData;
   stage: Stage;
   errorPolicy: ErrorPolicy;
-  /** Changes which words are hidden in the gaps stage. */
+  /** Changes which words are hidden in the gaps stage, and the order of a list. */
   seed: number;
 }
 
@@ -58,6 +64,8 @@ export class TypingModel {
   private lastTyped: string | null = null;
 
   constructor({ exercise, stage, errorPolicy, seed }: TypingModelOptions) {
+    // In a fixed order, each word would give the next one away.
+    if (exercise.isList && stage !== 'shadow') exercise = shuffleList(exercise, seed);
     this.exercise = exercise;
     this.stage = stage;
     this.script = compileScript(exercise.text, exercise.format);
@@ -128,6 +136,11 @@ export class TypingModel {
 
   /** Index of the note for the line with the caret, or -1. */
   readonly getSegment = (): number => this.segmentOfLine[this.currentLine] ?? -1;
+
+  /** Title of the note for a line, or an empty text. */
+  titleOf(line: number): string {
+    return this.exercise.segments[this.segmentOfLine[line] ?? -1]?.title ?? '';
+  }
 
   isInCurrentSegment(line: number): boolean {
     const segment = this.getSegment();
@@ -207,6 +220,26 @@ export class TypingModel {
   private touch(line: number): void {
     this.versions[line] = (this.versions[line] ?? 0) + 1;
   }
+}
+
+/** The same lines with their titles and notes, in another order. */
+export function shuffleList(exercise: ExerciseData, seed: number): ExerciseData {
+  const random = seededRandom(seed);
+  const items = exercise.text
+    .split('\n')
+    .map((text, line) => ({
+      text,
+      segment: exercise.segments.find(({ lines: [from] }) => from === line + 1),
+      order: random(),
+    }))
+    .sort((a, b) => a.order - b.order);
+  return {
+    ...exercise,
+    text: items.map(({ text }) => text).join('\n'),
+    segments: items.flatMap(({ segment }, line) =>
+      segment ? [{ ...segment, lines: [line + 1, line + 1] as const }] : [],
+    ),
+  };
 }
 
 /** Cells are graphemes and token classes are UTF-16 units: line them up once. */

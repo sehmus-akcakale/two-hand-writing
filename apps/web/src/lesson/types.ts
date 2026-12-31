@@ -1,4 +1,5 @@
 import type { Difficulty } from '@thw/content-schema';
+import type { AfterPass } from '../kinds/registry.tsx';
 import type { ExerciseData } from '../typing/model.ts';
 
 export interface LessonLink {
@@ -14,5 +15,5 @@ export interface LessonData {
   exercises: readonly ExerciseData[];
   next: LessonLink | null;
   /** See kinds/registry.tsx. */
-  afterPass: 'stage' | 'exercise';
+  afterPass: AfterPass;
 }

@@ -3,6 +3,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { z } from 'zod';
+import { LAYOUT_IDS, splitGraphemes, strokeFor } from '@thw/typing-engine';
 import { compileContent } from '../src/compiler.ts';
 import { defineKind, lessonBaseSchema, lessonSchema } from '../src/index.ts';
 
@@ -114,35 +115,108 @@ describe('compileContent', () => {
   });
 });
 
+describe('vocabulary', () => {
+  const entry = (term: string, meaning: string) => `
+    - term: ${term}
+      meaning: ${meaning}
+      note: About ${term}
+      example: { text: Ecco ${term}!, meaning: Here is ${meaning}! }`;
+  const FOUR = [
+    entry('il pane', 'the bread'),
+    entry('la mela', 'the apple'),
+    entry('il vino', 'the wine'),
+    entry('la carne', 'the meat'),
+  ];
+  const lessonWith = (entries: string[], rest = '') => `slug: first
+kind: vocabulary
+title: Food
+summary: Short
+difficulty: easy
+tags: [italian]
+brief:
+  language: it
+  tips: [Say every vowel]
+  entries:${entries.join('')}
+${rest}`;
+
+  it('builds the words and the sentences from the list', async () => {
+    await write('demo/first/lesson.yaml', lessonWith(FOUR));
+    const lesson = (await compileContent(dir)).lessons[0]?.lesson;
+    expect(lesson?.exercises.map(({ id, language }) => [id, language])).toEqual([
+      ['words', 'it'],
+      ['sentences', 'it'],
+    ]);
+    const [words, sentences] = lesson?.exercises ?? [];
+    expect(words?.text).toBe('il pane\nla mela\nil vino\nla carne');
+    expect(words?.segments[1]).toEqual({
+      lines: [2, 2],
+      title: 'the apple',
+      note: 'About la mela',
+    });
+    expect(sentences?.text.split('\n')[1]).toBe('Ecco la mela!');
+    expect(sentences?.segments[1]).toEqual({
+      lines: [2, 2],
+      title: 'Here is the apple!',
+      note: '`la mela`: the apple',
+    });
+  });
+
+  it.each([
+    [
+      'two words with one meaning',
+      lessonWith([...FOUR, entry('il pesce', 'the meat')]),
+      /equal meanings/,
+    ],
+    [
+      'a word that is listed twice',
+      lessonWith([...FOUR, entry('il pane', 'the loaf')]),
+      /listed twice/,
+    ],
+    ['a list that is too short to practise', lessonWith(FOUR.slice(1)), /entries/],
+    [
+      'exercises next to the list',
+      lessonWith(FOUR, 'exercises: [{ id: words, text: il pane }]\n'),
+      /remove "exercises"/,
+    ],
+  ])('rejects %s', async (_name, lesson, message) => {
+    await write('demo/first/lesson.yaml', lesson);
+    await expect(compileContent(dir)).rejects.toThrow(message);
+  });
+});
+
+describe('the published lessons', () => {
+  it('can be typed to the end on every supported keyboard', async () => {
+    const { lessons } = await compileContent(path.join(import.meta.dirname, '../../../content'));
+    const problems = lessons.flatMap(({ lesson }) =>
+      lesson.exercises.flatMap(({ id, text }) =>
+        [...new Set(splitGraphemes(text))].flatMap((ch) =>
+          LAYOUT_IDS.filter((layout) => !strokeFor(layout, ch)).map(
+            (layout) => `${lesson.slug}/${id}: "${ch}" on ${layout}`,
+          ),
+        ),
+      ),
+    );
+    expect(problems).toEqual([]);
+  });
+});
+
 describe('extensibility', () => {
-  it('a vocabulary kind needs only its own brief', () => {
-    const vocabulary = defineKind({
-      id: 'vocabulary',
-      label: 'Vocabulary',
-      brief: z.strictObject({ from: z.string(), to: z.string() }),
+  it('a new kind needs only its own brief', () => {
+    const poem = defineKind({
+      id: 'poem',
+      label: 'Poem',
+      brief: z.strictObject({ poet: z.string() }),
     });
-    const schema = lessonBaseSchema.extend({
-      kind: z.literal(vocabulary.id),
-      brief: vocabulary.brief,
-    });
+    const schema = lessonBaseSchema.extend({ kind: z.literal(poem.id), brief: poem.brief });
     const lesson = schema.parse({
-      slug: 'greetings',
-      kind: 'vocabulary',
-      title: 'Greetings',
-      summary: 'Ten Turkish greetings',
+      slug: 'the-sea',
+      kind: 'poem',
+      title: 'The sea',
+      summary: 'Four lines',
       difficulty: 'easy',
-      tags: ['turkish'],
-      brief: { from: 'tr', to: 'en' },
-      exercises: [
-        {
-          id: 'words',
-          label: 'Words',
-          format: 'prose',
-          language: 'tr',
-          text: 'merhaba\ngünaydın',
-          segments: [{ lines: [1, 1], title: 'merhaba', note: 'hello' }],
-        },
-      ],
+      tags: ['poems'],
+      brief: { poet: 'Nobody' },
+      exercises: [{ id: 'poem', label: 'Poem', format: 'prose', language: 'en', text: 'The sea' }],
     });
     expect(lesson.exercises[0]?.direction).toBe('ltr');
     expect(lessonSchema.safeParse(lesson).success).toBe(false); // not registered yet

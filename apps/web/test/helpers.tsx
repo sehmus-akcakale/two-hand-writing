@@ -18,6 +18,7 @@ export function exerciseOf(text: string, patch: Partial<ExerciseData> = {}): Exe
     revision: 'r1',
     segments: [],
     tokens: null,
+    isList: false,
     ...patch,
   };
 }

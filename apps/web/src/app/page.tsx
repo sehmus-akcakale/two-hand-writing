@@ -33,6 +33,7 @@ export default async function HomePage() {
     revision: '',
     segments: [],
     tokens,
+    isList: false,
   };
   const days = new Intl.ListFormat('en-GB').format(REVIEW_INTERVALS_DAYS.map(String));
 
@@ -72,7 +73,7 @@ export default async function HomePage() {
             text={HOME_LINE}
             stage="recall"
             typed={5}
-            description="Only the problem and the name of each step stay. You write the rest."
+            description="Only the task and the name of each step stay. You write the rest."
           />
         </ol>
         <p className={styles.sectionNote}>
@@ -82,10 +83,11 @@ export default async function HomePage() {
 
       <section className={styles.section}>
         <div className={styles.sectionHead}>
-          <h2>Two ways to start</h2>
+          <h2>Choose where to start</h2>
           <p>
             New to typing with ten fingers? Begin with the first course. It is normal to be slower
-            for a while. If you know your way around the keyboard, go straight to the problems.
+            for a while. If you know your way around the keyboard, go straight to the coding
+            problems or to the Italian words.
           </p>
         </div>
         <div className={styles.packs}>

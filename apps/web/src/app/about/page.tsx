@@ -48,8 +48,8 @@ export default async function AboutPage() {
         <h1>What this site does, and what it can’t promise</h1>
         <p>
           You practise typing with both hands on a text that is worth knowing. For now these are
-          typing drills and coding problems with their solutions. The site is free and its code is
-          open.
+          typing drills, coding problems with their solutions, and Italian words. The site is free
+          and its code is open.
         </p>
       </div>
 

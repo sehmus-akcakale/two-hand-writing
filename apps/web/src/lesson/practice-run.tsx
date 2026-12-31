@@ -183,7 +183,8 @@ function explain(model: TypingModel, notice: SurfaceNotice): string | null {
 
 /**
  * Why these lines are there. The notes name the very words that Gaps hides, so
- * their code is blank there. In recall only the title stays, as a cue.
+ * their code is blank there. In recall only the title stays, as a cue. A list
+ * has its titles beside the lines already.
  */
 function SegmentNote({ model }: { model: TypingModel }) {
   const index = useSyncExternalStore(model.subscribe, model.getSegment, model.getSegment);
@@ -192,7 +193,7 @@ function SegmentNote({ model }: { model: TypingModel }) {
     <div className={styles.note}>
       {segment && (
         <p>
-          <strong>{segment.title}</strong>
+          {!model.exercise.isList && <strong>{segment.title}</strong>}
           {model.stage !== 'recall' && (
             <span>
               <Inline text={segment.note} hideCode={model.stage === 'fade'} />

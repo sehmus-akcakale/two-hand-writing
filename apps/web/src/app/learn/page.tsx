@@ -6,7 +6,8 @@ import { getLessons, getPacks } from '../../server/api.ts';
 
 export const metadata: Metadata = {
   title: 'Lessons',
-  description: 'All lessons: a course for both hands, and coding problems to type and remember.',
+  description:
+    'All lessons: a course for both hands, coding problems and Italian words to type and remember.',
   alternates: { canonical: '/learn' },
 };
 

@@ -5,6 +5,7 @@ import { LAYOUT_IDS, normalizeText, splitGraphemes, strokeFor } from '@thw/typin
 import { parse } from 'yaml';
 import { z } from 'zod';
 import { packSchema } from './core.ts';
+import { KINDS, type KindDefinition } from './kinds/index.ts';
 import { lessonSchema } from './lesson.ts';
 import type { Catalog, CompiledLesson, Lesson } from './lesson.ts';
 
@@ -14,7 +15,8 @@ import type { Catalog, CompiledLesson, Lesson } from './lesson.ts';
  *   content/catalog.yaml                     packs in teaching order
  *   content/<pack>/pack.yaml                 lessons in teaching order
  *   content/<pack>/<lesson>/lesson.yaml
- *   content/<pack>/<lesson>/<exercise file>   referenced by `file:`
+ *   content/<pack>/<lesson>/<exercise file>   referenced by `file:`, unless the
+ *                                             kind builds its exercises itself
  *   content/<pack>/<lesson>/cases.json        test cases, never shipped
  */
 
@@ -45,13 +47,32 @@ export function hashOf(value: unknown): string {
 }
 
 const sourceExercise = z.looseObject({ file: z.string().optional(), text: z.string().optional() });
-const sourceLesson = z.looseObject({ exercises: z.array(sourceExercise) });
+const sourceLesson = z.looseObject({
+  kind: z.string(),
+  exercises: z.array(sourceExercise).optional(),
+});
+
+function buildExercises(kindId: string, brief: unknown) {
+  const kind: KindDefinition<string, z.ZodType> | undefined = KINDS.find(({ id }) => id === kindId);
+  if (!kind?.exercises) return null;
+  const parsed = kind.brief.safeParse(brief);
+  if (!parsed.success) throw new Error(`brief: ${z.prettifyError(parsed.error)}`);
+  return kind
+    .exercises(parsed.data)
+    .map((exercise) => ({ ...exercise, text: normalizeText(exercise.text) }));
+}
 
 async function readLessonSource(lessonDir: string): Promise<unknown> {
   const raw: unknown = parse(await readFile(path.join(lessonDir, 'lesson.yaml'), 'utf8'));
   const source = sourceLesson.parse(raw);
+  const built = buildExercises(source.kind, source['brief']);
+  if (built) {
+    if (source.exercises)
+      throw new Error(`remove "exercises": a ${source.kind} lesson builds them from its brief`);
+    return { ...source, exercises: built };
+  }
   const exercises = await Promise.all(
-    source.exercises.map(async ({ file, ...exercise }) => {
+    (source.exercises ?? []).map(async ({ file, ...exercise }) => {
       if (file === undefined) return { ...exercise, text: normalizeText(exercise.text ?? '') };
       if (path.basename(file) !== file)
         throw new Error(`"${file}" must be a file in the lesson folder`);

@@ -203,7 +203,7 @@ export function TypingSurface({
         </div>
         <div
           className={styles.lines}
-          lang={model.script.format === 'prose' ? model.exercise.language : undefined}
+          data-list={model.exercise.isList || undefined}
           dir={model.exercise.direction}
           translate="no"
           aria-hidden="true"
@@ -252,7 +252,12 @@ const TargetText = memo(function TargetText({ model }: { model: TypingModel }) {
       <p>Text to type:</p>
       <ol>
         {model.script.lines.map((_, line) => (
-          <li key={line}>{model.spokenLine(line) || 'Empty line'}</li>
+          <li key={line}>
+            {model.exercise.isList && `${model.titleOf(line)}: `}
+            <span lang={model.script.format === 'prose' ? model.exercise.language : undefined}>
+              {model.spokenLine(line) || 'Empty line'}
+            </span>
+          </li>
         ))}
       </ol>
     </div>
@@ -261,9 +266,8 @@ const TargetText = memo(function TargetText({ model }: { model: TypingModel }) {
 
 function describeLine(model: TypingModel, line: number): string {
   const position = `Line ${line + 1} of ${model.script.lines.length}`;
-  const content =
-    model.spokenLine(line) ||
-    model.exercise.segments[model.getSegment()]?.title ||
-    'Type from memory';
-  return `${position}: ${content}`;
+  const text = model.spokenLine(line);
+  const title = model.titleOf(line);
+  if (model.exercise.isList && text) return `${position}: ${title}: ${text}`;
+  return `${position}: ${text || title || 'Type from memory'}`;
 }

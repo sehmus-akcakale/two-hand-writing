@@ -10,8 +10,8 @@ export type Stage = (typeof STAGES)[number];
 /** Share of words hidden in the `fade` stage. */
 export const FADE_RATIO = 0.5;
 
-/** Small seeded generator (mulberry32): the same seed hides the same words. */
-function seededRandom(seed: number): () => number {
+/** Small seeded generator (mulberry32): the same seed gives the same numbers. */
+export function seededRandom(seed: number): () => number {
   let state = seed >>> 0;
   return () => {
     state = (state + 0x6d2b79f5) >>> 0;

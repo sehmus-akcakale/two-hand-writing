@@ -35,7 +35,15 @@ export const Line = memo(function Line({ model, line, layout, showNumber }: Line
       style={{ '--indent': indent - range.start }}
     >
       {showNumber && <span className={styles.number}>{line + 1}</span>}
-      <span className={styles.text}>
+      {model.exercise.isList && (
+        <span className={styles.cue} dir="auto">
+          {model.titleOf(line)}
+        </span>
+      )}
+      <span
+        className={styles.text}
+        lang={model.script.format === 'prose' ? model.exercise.language : undefined}
+      >
         <span className={styles.indent}>{' '.repeat(indent - range.start)}</span>
         {drawCells(model, layout, indent, range.end)}
       </span>

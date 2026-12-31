@@ -78,7 +78,9 @@ export function ResultPanel({
   const again: Step = { label: 'Try again', go: onRestart };
   const steps: Step[] = [];
   if (!passed) steps.push(again);
-  if (passed && lesson.afterPass === 'exercise' && nextExercise) {
+  const exerciseIsNext =
+    lesson.afterPass === 'exercise' || (lesson.afterPass === 'stage-then-exercise' && !canGoOn);
+  if (passed && exerciseIsNext && nextExercise) {
     steps.push({
       label: `Next: ${nextExercise.label}`,
       go: () => onOpen({ exercise: nextExercise.id, stage: 'shadow' }),
@@ -88,7 +90,7 @@ export function ResultPanel({
     label: `Continue with ${STAGE_LABELS[nextStage]}`,
     go: () => onOpen({ stage: nextStage }),
   };
-  if (canGoOn && lesson.afterPass === 'stage') steps.push(stageStep);
+  if (canGoOn && lesson.afterPass !== 'exercise') steps.push(stageStep);
   if (lesson.next) {
     steps.push({ label: `Next lesson: ${lesson.next.title}`, href: `/learn/${lesson.next.slug}` });
   } else {

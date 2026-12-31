@@ -7,6 +7,7 @@ import {
   useCallback,
   useRef,
   useState,
+  useSyncExternalStore,
   type KeyboardEvent,
   type MouseEvent,
   type ReactNode,
@@ -35,12 +36,24 @@ function releaseFocus(event: MouseEvent<HTMLElement>): void {
   if (event.detail > 0) event.currentTarget.blur();
 }
 
+/**
+ * A list gets a new order on every visit. The server sends the same page to
+ * everyone, so the browser takes its own number once it has taken over.
+ */
+const VISIT_SEED = Math.floor(Math.random() * 2 ** 31);
+const never = () => () => undefined;
+
 /** The exercise and the stage live in the address, so reviews can link to them. */
 export function LessonScreen({ lesson, brief }: LessonScreenProps) {
   const params = useSearchParams();
   const preferences = usePreferences();
   const progress = useProgress();
   const [run, setRun] = useState(0);
+  const visit = useSyncExternalStore(
+    never,
+    () => VISIT_SEED,
+    () => 0,
+  );
   const [briefHidden, setBriefHidden] = useState(false);
   /** On a phone there is room for one of the two. */
   const [view, setView] = useState<'read' | 'type'>('read');
@@ -71,6 +84,7 @@ export function LessonScreen({ lesson, brief }: LessonScreenProps) {
 
   if (!exercise) return null;
 
+  const seed = run + 1 + (exercise.isList && stage !== 'shadow' ? visit : 0);
   const saved =
     progress.state === 'ready'
       ? progress.value.items.find(
@@ -191,11 +205,11 @@ export function LessonScreen({ lesson, brief }: LessonScreenProps) {
         >
           <PracticeRun
             // A new key is a new attempt: nothing of the old one can leak into it.
-            key={[exercise.id, stage, preferences.errorPolicy, run].join()}
+            key={[exercise.id, stage, preferences.errorPolicy, seed].join()}
             lesson={lesson}
             exercise={exercise}
             stage={stage}
-            seed={run + 1}
+            seed={seed}
             onRestart={restart}
             onOpen={open}
           />

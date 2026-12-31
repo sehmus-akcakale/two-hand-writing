@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import { collectProblems, keysOf, typeKeys } from './typist.ts';
+import { answers, collectProblems, keysOf, meaningsShown, typeKeys, wordsOf } from './typist.ts';
 
 /** What the site is for: type a solution, fill its gaps, write it from memory. */
 
@@ -28,6 +28,48 @@ test('a visitor learns Two Sum in three stages without an account', async ({ pag
   await expect(page.getByRole('row', { name: /Two Sum/ })).toContainText('Recall (3 of 3)');
   await page.getByRole('row').getByRole('link', { name: 'Two Sum' }).click();
   await expect(page.getByRole('radio', { name: 'Recall' })).toBeChecked();
+  expect(problems).toEqual([]);
+});
+
+test('a visitor learns ten Italian words, in another order each time', async ({ page }) => {
+  test.setTimeout(90_000);
+  const problems = collectProblems(page);
+  const words = await wordsOf(page, 'italian-greetings');
+
+  await page.goto('/learn/italian-greetings');
+  const orders = [await meaningsShown(page)];
+  expect(orders[0]).toEqual([...words.keys()]);
+  await typeKeys(page, answers(words, orders[0]));
+  await expect(page.getByRole('heading', { name: 'Shadow passed' })).toBeVisible();
+
+  for (const [button, passed] of [
+    ['Continue with Gaps', 'Gaps passed'],
+    ['Continue with Recall', 'Recall passed'],
+  ] as const) {
+    await page.getByRole('button', { name: button }).click();
+    const order = await meaningsShown(page);
+    orders.push(order);
+    await typeKeys(page, answers(words, order));
+    await expect(page.getByRole('heading', { name: passed })).toBeVisible();
+  }
+  expect(new Set(orders.map(String)).size).toBe(3);
+
+  await page.getByRole('button', { name: 'Next: Sentences' }).click();
+  await expect(page.getByRole('radio', { name: 'Shadow' })).toBeChecked();
+  await expect(page.getByText('Ciao, come stai?').first()).toBeVisible();
+  expect(problems).toEqual([]);
+});
+
+test('a review of a word list starts in a new order', async ({ page }) => {
+  const problems = collectProblems(page);
+  const orders = new Set<string>();
+  for (let visit = 0; visit < 3; visit += 1) {
+    await page.goto('/learn/italian-greetings?exercise=words&stage=recall');
+    await expect(page.getByRole('textbox', { name: /^Type / })).toBeFocused();
+    orders.add(String(await meaningsShown(page)));
+    await expect(page.locator('#practice')).not.toContainText('buongiorno');
+  }
+  expect(orders.size).toBeGreaterThan(1);
   expect(problems).toEqual([]);
 });
 
@@ -74,7 +116,7 @@ test('typing works when the result cannot be saved, and the page says so', async
 
 test('lessons can be searched', async ({ page }) => {
   await page.goto('/learn');
-  await expect(page.getByRole('status')).toContainText('23 lessons');
+  await expect(page.getByRole('status')).toContainText('33 lessons');
   await page.getByRole('searchbox').or(page.getByLabel('Search')).first().fill('palindrome');
   await expect(page.getByRole('heading', { level: 3 })).toHaveText(['Valid Palindrome']);
   await page.getByRole('link', { name: 'Valid Palindrome' }).click();
@@ -96,7 +138,7 @@ test('a link with a filter shows only the matching lessons, without a jump', asy
     }).observe({ type: 'layout-shift', buffered: true });
   });
   await page.goto('/learn?q=palindrome&difficulty=easy');
-  await expect(page.getByRole('status')).toContainText('1 of 23 lessons');
+  await expect(page.getByRole('status')).toContainText('1 of 33 lessons');
   await expect(page.getByRole('link', { name: 'Valid Palindrome' })).toBeVisible();
   await expect(page.getByRole('link', { name: 'Two Sum' })).toBeHidden();
   const shift = await page.evaluate(

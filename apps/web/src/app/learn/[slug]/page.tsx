@@ -26,16 +26,18 @@ export default async function LessonPage({ params }: LessonPageProps) {
   const detail = await getLesson((await params).slug);
   if (!detail) notFound();
   const { lesson, exerciseRevisions, next } = detail;
+  const { afterPass, isList } = kinds[lesson.kind];
 
   const data: LessonData = {
     slug: lesson.slug,
     title: lesson.title,
     difficulty: lesson.difficulty,
     next,
-    afterPass: kinds[lesson.kind].afterPass,
+    afterPass,
     exercises: await Promise.all(
       lesson.exercises.map(async (exercise) => ({
         ...exercise,
+        isList,
         revision: exerciseRevisions[exercise.id] ?? '',
         tokens:
           exercise.format === 'code' ? await tokenClasses(exercise.text, exercise.language) : null,

@@ -86,3 +86,26 @@
 .spoiler .section + .section {
   margin-top: 1.5rem;
 }
+
+.words > div {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  gap: 0.1rem 0.9rem;
+  padding-block: 0.55rem;
+  border-top: 1px solid var(--line);
+}
+
+.words dt {
+  font-weight: 650;
+}
+
+.words .usage {
+  grid-column: 1 / -1;
+  color: var(--muted);
+  font-size: var(--text-small);
+}
+
+.usage span {
+  display: block;
+  color: var(--ink);
+}
