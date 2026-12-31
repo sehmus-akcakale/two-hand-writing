@@ -61,12 +61,14 @@ describe('TypingSession', () => {
     expect(session.getSnapshot().finished).toBe(true);
   });
 
-  it('holds after five open mistakes', () => {
-    const session = new TypingSession(compileScript('abcdefgh', 'prose'), {
+  it('stops a few characters after a mistake that was not noticed', () => {
+    const session = new TypingSession(compileScript('abcdefghijklmnop', 'prose'), {
       errorPolicy: 'advance',
     });
-    session.insert('zzzzzzzz', 0);
-    expect(session.getSnapshot()).toMatchObject({ cursor: 5, openMistakes: 5, incorrect: 5 });
+    session.insert('aXcdefghijklmnop', 0);
+    expect(session.getSnapshot()).toMatchObject({ cursor: 9, openMistakes: 1, blocked: true });
+    for (let i = 0; i < 8; i += 1) session.backspace(i);
+    expect(session.getSnapshot()).toMatchObject({ cursor: 1, openMistakes: 0, blocked: false });
   });
 
   it('does not raise speed for typing the same text twice', () => {

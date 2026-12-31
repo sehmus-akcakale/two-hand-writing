@@ -25,8 +25,11 @@ export type CellState = (typeof CellState)[keyof typeof CellState];
 /** Misses on one hidden cell before it is shown, so nobody gets stuck. */
 const MISSES_BEFORE_REVEAL = 2;
 
-/** With `advance`, typing pauses here: one skipped key misaligns all the rest. */
-export const MAX_OPEN_MISTAKES = 5;
+/**
+ * With `advance`, the caret stops this many cells after the first open mistake.
+ * One skipped key misaligns everything after it, and going back stays short.
+ */
+export const MAX_CELLS_PAST_MISTAKE = 8;
 
 export interface SessionOptions {
   errorPolicy?: ErrorPolicy;
@@ -202,7 +205,9 @@ export class TypingSession {
     const cell = this.script.cells[this.cursor];
     const mustRepair =
       this.openMistakes > 0 &&
-      (!cell || cell.ch === '\n' || this.openMistakes >= MAX_OPEN_MISTAKES);
+      (!cell ||
+        cell.ch === '\n' ||
+        this.cursor - Math.min(...this.typed.keys()) >= MAX_CELLS_PAST_MISTAKE);
     if (!cell || mustRepair) {
       this.blocked = true;
       return;

@@ -21,11 +21,14 @@ function typeWildly(seed: number, errorPolicy: ErrorPolicy): TypingSession {
   const session = new TypingSession(script, { errorPolicy });
   const next = random(seed);
   let clock = 0;
+  let repairing = false;
   for (let i = 0; i < 20_000 && !session.getSnapshot().finished; i += 1) {
     clock += Math.floor(next() * 300);
-    const { cursor, blocked } = session.getSnapshot();
+    const { cursor, blocked, openMistakes } = session.getSnapshot();
     const roll = next();
-    if (blocked || roll < 0.08) session.backspace(clock);
+    // Like a person: once stopped, go back until the mistake is gone.
+    repairing = blocked || (repairing && openMistakes > 0);
+    if (repairing || roll < 0.08) session.backspace(clock);
     else if (roll < 0.2) session.insert(next() < 0.5 ? '\n' : 'q', clock);
     else session.insert(script.cells[cursor]?.ch ?? 'q', clock);
   }
