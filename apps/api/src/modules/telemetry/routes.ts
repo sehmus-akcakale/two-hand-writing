@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import { telemetrySchema } from '@thw/contracts';
+import { pageNameSchema, telemetrySchema } from '@thw/contracts';
 import { errorResponses } from '../../platform/http.ts';
 import type { App } from '../../platform/http.ts';
 import type { Metrics } from '../../platform/metrics.ts';
@@ -11,6 +11,7 @@ export function registerTelemetryRoutes(
   deps: { limits: RateLimits; metrics: Metrics },
 ): void {
   const { limits, metrics } = deps;
+  for (const route of pageNameSchema.options) metrics.clientErrors.inc({ route }, 0);
 
   app.post(
     '/v1/telemetry',

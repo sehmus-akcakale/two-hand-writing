@@ -179,9 +179,10 @@ export async function metricValue(
   labels: Record<string, string> = {},
 ): Promise<number | undefined> {
   const metric = (await metrics.registry.getMetricsAsJSON()).find((entry) => entry.name === name);
-  return metric?.values.find((entry) =>
+  const matching = metric?.values.filter((entry) =>
     Object.entries(labels).every(
       ([label, value]) => (entry.labels as Record<string, unknown>)[label] === value,
     ),
-  )?.value;
+  );
+  return matching?.length ? matching.reduce((sum, { value }) => sum + value, 0) : undefined;
 }

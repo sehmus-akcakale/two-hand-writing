@@ -5,6 +5,7 @@ import {
   attemptTicketSchema,
   finishAttemptSchema,
   kindSchema,
+  stageSchema,
   startAttemptSchema,
 } from '@thw/contracts';
 import type { Database } from '../../platform/database.ts';
@@ -31,7 +32,15 @@ export function registerAttemptRoutes(
   },
 ): void {
   const { db, sessions, limits, metrics, ticketSecrets } = deps;
+  // Prometheus only sees a counter grow when it was there before the first event.
   for (const reason of Object.keys(REJECTIONS)) metrics.attemptsRejected.inc({ reason }, 0);
+  for (const kind of kindSchema.options) {
+    for (const stage of stageSchema.options) {
+      for (const outcome of ['started', 'passed', 'failed', 'repeated']) {
+        metrics.attempts.inc({ kind, stage, outcome }, 0);
+      }
+    }
+  }
 
   app.post(
     '/v1/attempts',

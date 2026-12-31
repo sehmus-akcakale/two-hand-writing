@@ -254,6 +254,10 @@ describe('metrics', () => {
 
   it('take browser measurements in seconds, and log one browser error per request', async () => {
     const own = await startTestApp({ database: test.database });
+    // There before the first event, or Prometheus misses it.
+    expect(await metricValue(own.metrics, 'thw_client_errors_total', { route: 'lesson' })).toBe(0);
+    const unseen = { kind: 'code-problem', stage: 'recall', outcome: 'failed' };
+    expect(await metricValue(own.metrics, 'thw_attempts_total', unseen)).toBe(0);
     const error = (message: string) => ({ type: 'error', message, route: 'lesson' });
     const response = await new Visitor(own.app).post('/v1/telemetry', {
       events: [
