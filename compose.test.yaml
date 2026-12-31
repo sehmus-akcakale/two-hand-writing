@@ -1,0 +1,26 @@
+# Empty databases for the API tests. They live in memory and are gone after `down`.
+#   docker compose -f compose.test.yaml up -d --wait
+#   docker compose -f compose.test.yaml down
+name: thw-test
+
+services:
+  postgres:
+    image: postgres:18.7-alpine3.25
+    environment: { POSTGRES_PASSWORD: test, POSTGRES_DB: thw_test }
+    ports: ['127.0.0.1:55432:5432']
+    tmpfs: [/var/lib/postgresql]
+    healthcheck:
+      test: [CMD, pg_isready, -h, 127.0.0.1, -U, postgres, -d, thw_test]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+
+  valkey:
+    image: valkey/valkey:9.2.2-alpine
+    ports: ['127.0.0.1:56379:6379']
+    tmpfs: [/data]
+    healthcheck:
+      test: [CMD, valkey-cli, ping]
+      interval: 2s
+      timeout: 3s
+      retries: 30

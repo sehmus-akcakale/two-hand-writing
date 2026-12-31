@@ -15,9 +15,12 @@ The site is at http://localhost:8080.
 ## Before you open a pull request
 
 ```bash
-npm run check          # formatting, lint, types and unit tests
-npm run content:verify # when you changed content
+docker compose -f compose.test.yaml up -d --wait   # databases for the API tests
+npm run check                                      # formatting, lint, types and tests
+npm run content:verify                             # when you changed content
 ```
+
+With the site running, `npx playwright install chromium` once and then `npm run test:e2e` run the browser tests. Ten sign-ups an hour are allowed per address: if a repeated run fails for that reason, restart `valkey`.
 
 ## Rules
 
