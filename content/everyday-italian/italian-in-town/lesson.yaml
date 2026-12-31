@@ -1,0 +1,73 @@
+slug: italian-in-town
+kind: vocabulary
+title: Italian in town
+summary: Find the station, buy a ticket and follow directions.
+difficulty: easy
+tags: [italian, vocabulary, travel]
+
+brief:
+  language: it
+  tips:
+    - To stop a stranger, start with `scusi`, the polite form of `scusa`.
+    - '`dove si trova` asks where something is. It works for every place in this lesson.'
+  entries:
+    - term: la stazione
+      meaning: the station
+      note: The `z` sounds like ts. Many nouns in `zione` match English ones in tion.
+      example:
+        text: Dove si trova la stazione?
+        meaning: Where is the station?
+    - term: il treno
+      meaning: the train
+      note: '`in treno` means by train.'
+      example:
+        text: Il treno per Milano parte adesso.
+        meaning: The train to Milan is leaving now.
+    - term: il biglietto
+      meaning: the ticket
+      note: '`gli` is the soft sound you know from `figlio`.'
+      example:
+        text: Un biglietto per Firenze, per favore.
+        meaning: A ticket to Florence, please.
+    - term: l'aeroporto
+      meaning: the airport
+      note: It starts with `aero`. Italians too write `areo` by mistake.
+      example:
+        text: Andiamo all'aeroporto in taxi.
+        meaning: We are going to the airport by taxi.
+    - term: l'albergo
+      meaning: the hotel
+      note: '`hotel` is common too. Plural: `gli alberghi`, where `h` keeps the g hard.'
+      example:
+        text: L'albergo si trova in centro.
+        meaning: The hotel is in the centre.
+    - term: la strada
+      meaning: the street, the road
+      note: '`per strada` means in the street.'
+      example:
+        text: Questa strada porta al mare.
+        meaning: This road leads to the sea.
+    - term: la piazza
+      meaning: the square
+      note: '`zz` sounds like a long ts, as in pizza.'
+      example:
+        text: Ci vediamo in piazza alle otto.
+        meaning: See you in the square at eight.
+    - term: a destra
+      meaning: on the right, to the right
+      note: The same words say where something is and where to go.
+      example:
+        text: Gira a destra dopo il ponte.
+        meaning: Turn right after the bridge.
+    - term: a sinistra
+      meaning: on the left, to the left
+      note: 'The stress is on the second syllable: `si-NI-stra`.'
+      example:
+        text: Il museo si trova a sinistra.
+        meaning: The museum is on the left.
+    - term: sempre dritto
+      meaning: straight on
+      note: '`sempre` means always. Here it says: keep going.'
+      example:
+        text: Vada sempre dritto fino al semaforo.
+        meaning: Go straight on as far as the traffic lights.

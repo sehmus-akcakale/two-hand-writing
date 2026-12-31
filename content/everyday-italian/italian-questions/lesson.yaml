@@ -1,0 +1,73 @@
+slug: italian-questions
+kind: vocabulary
+title: Italian questions
+summary: Ten question words, each in a question you can use today.
+difficulty: easy
+tags: [italian, vocabulary, questions]
+
+brief:
+  language: it
+  tips:
+    - 'A yes or no question has the same word order as a statement. Only the voice goes up at the end: `Parla inglese?`'
+    - The usual word for why is `perché`. Not every keyboard on this site has its last letter, so this lesson uses `come mai`.
+  entries:
+    - term: chi
+      meaning: who
+      note: '`ch` sounds like k, so it rhymes with see.'
+      example:
+        text: Chi viene con me?
+        meaning: Who is coming with me?
+    - term: che cosa
+      meaning: what
+      note: In conversation often only `che` or only `cosa`.
+      example:
+        text: Che cosa significa questa parola?
+        meaning: What does this word mean?
+    - term: dove
+      meaning: where
+      note: "Where is becomes one word with an apostrophe: `dov'è`."
+      example:
+        text: Dove posso comprare un biglietto?
+        meaning: Where can I buy a ticket?
+    - term: quando
+      meaning: when
+      note: '`qu` sounds like kw.'
+      example:
+        text: Quando parte il treno?
+        meaning: When does the train leave?
+    - term: come
+      meaning: how
+      note: 'Two syllables: `co-me`. Only the spelling is like the English word.'
+      example:
+        text: Come ti chiami?
+        meaning: What is your name?
+    - term: quanto
+      meaning: how much
+      note: How many is `quanti` or `quante`, depending on the noun.
+      example:
+        text: Quanto costa questo libro?
+        meaning: How much does this book cost?
+    - term: quale
+      meaning: which
+      note: 'Plural: `quali`.'
+      example:
+        text: Quale strada porta in centro?
+        meaning: Which road leads to the centre?
+    - term: a che ora
+      meaning: at what time
+      note: 'Literally: at what hour.'
+      example:
+        text: A che ora apre il museo?
+        meaning: What time does the museum open?
+    - term: da dove
+      meaning: from where
+      note: With `venire` it asks where somebody comes from.
+      example:
+        text: Da dove vieni?
+        meaning: Where do you come from?
+    - term: come mai
+      meaning: how come, why
+      note: A friendly way to ask for a reason.
+      example:
+        text: Come mai studi l'italiano?
+        meaning: How come you are learning Italian?

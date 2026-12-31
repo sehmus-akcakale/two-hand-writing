@@ -1,0 +1,73 @@
+slug: italian-home
+kind: vocabulary
+title: At home in Italian
+summary: Ten rooms and things in a house.
+difficulty: easy
+tags: [italian, vocabulary, home]
+
+brief:
+  language: it
+  tips:
+    - 'Listen for double consonants, because they can change the word: `casa` is a house, `cassa` is a cash desk.'
+    - 'When you go into a room or are in it, `in` often needs no article: `in cucina`, `in bagno`.'
+  entries:
+    - term: la casa
+      meaning: the house, the home
+      note: '`a casa` means at home and has no article.'
+      example:
+        text: Torno a casa alle sei.
+        meaning: I go back home at six.
+    - term: la porta
+      meaning: the door
+      note: '`porta` is also a verb form: he or she carries.'
+      example:
+        text: Chiudi la porta, per favore.
+        meaning: Close the door, please.
+    - term: la finestra
+      meaning: the window
+      note: 'Plural: `le finestre`.'
+      example:
+        text: Apri la finestra, fa caldo.
+        meaning: Open the window, it is hot.
+    - term: il tavolo
+      meaning: the table
+      note: The piece of furniture. A table laid for a meal is `la tavola`.
+      example:
+        text: Le chiavi sono sul tavolo.
+        meaning: The keys are on the table.
+    - term: la sedia
+      meaning: the chair
+      note: 'Plural: `le sedie`.'
+      example:
+        text: Questa sedia non sembra comoda.
+        meaning: This chair does not look comfortable.
+    - term: il letto
+      meaning: the bed
+      note: '`letto` also means read: `ho letto un libro`, I have read a book.'
+      example:
+        text: Vado a letto presto.
+        meaning: I go to bed early.
+    - term: la cucina
+      meaning: the kitchen
+      note: 'Also the word for cooking: `la cucina italiana`.'
+      example:
+        text: Mangiamo quasi sempre in cucina.
+        meaning: We almost always eat in the kitchen.
+    - term: il bagno
+      meaning: the bathroom
+      note: '`gn` is one sound, like ny in canyon.'
+      example:
+        text: Il bagno si trova a destra.
+        meaning: The bathroom is on the right.
+    - term: la chiave
+      meaning: the key
+      note: '`ch` sounds like k. Plural: `le chiavi`.'
+      example:
+        text: Non trovo la mia chiave.
+        meaning: I can't find my key.
+    - term: la luce
+      meaning: the light
+      note: The `c` comes before `e`, so it sounds like ch in church.
+      example:
+        text: Spegni la luce, per favore.
+        meaning: Turn off the light, please.

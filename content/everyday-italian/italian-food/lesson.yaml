@@ -1,0 +1,73 @@
+slug: italian-food
+kind: vocabulary
+title: Italian food and drink
+summary: Ten things to eat and drink, and how to ask for them.
+difficulty: easy
+tags: [italian, vocabulary, food]
+
+brief:
+  language: it
+  tips:
+    - "Before a vowel, `il` and `la` become `l'`: `l'acqua`. Before `z`, or `s` with a consonant, `il` becomes `lo`: `lo zucchero`."
+    - '`ch` sounds like k. `ce` and `ci` start like church. That is why `zucchero` has a k sound and `cena` has not.'
+  entries:
+    - term: l'acqua
+      meaning: the water
+      note: 'Feminine, although the article hides it: `acqua fresca`.'
+      example:
+        text: Vorrei un bicchiere d'acqua.
+        meaning: I would like a glass of water.
+    - term: il pane
+      meaning: the bread
+      note: 'Masculine. The stress is on the first syllable: `PA-ne`.'
+      example:
+        text: Compro il pane ogni mattina.
+        meaning: I buy bread every morning.
+    - term: il latte
+      meaning: the milk
+      note: Ask for `un latte` and you get a glass of milk, not a coffee.
+      example:
+        text: Metto il latte nel frigo.
+        meaning: I put the milk in the fridge.
+    - term: il vino
+      meaning: the wine
+      note: '`vino rosso` is red wine, `vino bianco` is white wine.'
+      example:
+        text: Questo vino viene dalla Toscana.
+        meaning: This wine comes from Tuscany.
+    - term: il formaggio
+      meaning: the cheese
+      note: '`ggi` sounds like a long j in jam.'
+      example:
+        text: Vorrei un po' di formaggio.
+        meaning: I would like some cheese.
+    - term: la mela
+      meaning: the apple
+      note: 'Plural: `le mele`.'
+      example:
+        text: Mangio una mela al giorno.
+        meaning: I eat an apple a day.
+    - term: l'uovo
+      meaning: the egg
+      note: "Irregular: one egg is `l'uovo`, two eggs are `due uova`."
+      example:
+        text: Per la torta servono tre uova.
+        meaning: The cake needs three eggs.
+    - term: il pesce
+      meaning: the fish
+      note: '`sce` starts like shell. `pesca` with a k sound is a peach.'
+      example:
+        text: Il pesce arriva fresco dal porto.
+        meaning: The fish comes fresh from the harbour.
+    - term: la carne
+      meaning: the meat
+      note: Nouns in `e` can be feminine, like `la carne`, or masculine, like `il pane`.
+      example:
+        text: Mio fratello non mangia carne.
+        meaning: My brother does not eat meat.
+    - term: lo zucchero
+      meaning: the sugar
+      note: '`lo` because the word starts with `z`. The `cch` is a long k.'
+      example:
+        text: Lo prendo senza zucchero.
+        meaning: I take it without sugar.

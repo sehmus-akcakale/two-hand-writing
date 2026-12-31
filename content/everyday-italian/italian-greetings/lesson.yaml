@@ -1,0 +1,74 @@
+slug: italian-greetings
+kind: vocabulary
+title: Italian greetings
+summary: Ten ways to greet, to thank and to say goodbye.
+difficulty: easy
+tags: [italian, vocabulary, greetings]
+
+brief:
+  language: it
+  tips:
+    - Most Italian words end in a vowel. Say it clearly, because it often carries meaning.
+    - '`ciao` is for people you know well. In shops, in offices and with strangers, `buongiorno` is the safe choice.'
+    - 'Before `e` and `i`, the letter `c` sounds like ch in church: `ciao`, `piacere`.'
+  entries:
+    - term: ciao
+      meaning: hi, bye
+      note: For friends, family and children. It opens a conversation and also closes it.
+      example:
+        text: Ciao, come stai?
+        meaning: Hi, how are you?
+    - term: buongiorno
+      meaning: good morning, good day
+      note: Polite from the morning until the afternoon.
+      example:
+        text: Buongiorno, signora Conti.
+        meaning: Good morning, Mrs Conti.
+    - term: buonasera
+      meaning: good evening
+      note: Used from the late afternoon on, in some regions already after lunch.
+      example:
+        text: Buonasera a tutti.
+        meaning: Good evening, everyone.
+    - term: buonanotte
+      meaning: good night
+      note: Only for the end of the evening, when somebody goes to bed.
+      example:
+        text: Buonanotte, a domani.
+        meaning: Good night, see you tomorrow.
+    - term: arrivederci
+      meaning: goodbye
+      note: The polite way to leave. Mind the double `r`.
+      example:
+        text: Grazie e arrivederci.
+        meaning: Thank you and goodbye.
+    - term: per favore
+      meaning: please
+      note: Two words, often at the end of the sentence.
+      example:
+        text: Un cappuccino, per favore.
+        meaning: A cappuccino, please.
+    - term: grazie
+      meaning: thank you
+      note: The last `e` is said. `grazie mille` means many thanks.
+      example:
+        text: Grazie mille per il regalo.
+        meaning: Many thanks for the present.
+    - term: prego
+      meaning: you're welcome
+      note: 'The answer to `grazie`. It also invites someone: go ahead, after you.'
+      example:
+        text: Prego, si accomodi.
+        meaning: Please have a seat.
+    - term: scusa
+      meaning: excuse me, sorry
+      note: For one person you know well. To a stranger you say `scusi`.
+      example:
+        text: Scusa, non ho capito.
+        meaning: Sorry, I did not understand.
+    - term: piacere
+      meaning: pleased to meet you
+      note: 'Literally: pleasure. People say it while they shake hands.'
+      example:
+        text: Piacere, mi chiamo Marta.
+        meaning: Pleased to meet you, my name is Marta.

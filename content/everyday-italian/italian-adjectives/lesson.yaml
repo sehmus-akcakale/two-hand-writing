@@ -1,0 +1,73 @@
+slug: italian-adjectives
+kind: vocabulary
+title: Italian adjectives
+summary: 'Big, small, new, old: ten words to describe things.'
+difficulty: easy
+tags: [italian, vocabulary, adjectives]
+
+brief:
+  language: it
+  tips:
+    - 'An adjective in `o` has four forms: `nuovo`, `nuova`, `nuovi`, `nuove`. One in `e` has two: `facile`, `facili`.'
+    - 'Most adjectives follow their noun: `un libro nuovo`. A few common ones, such as `bello` and `grande`, often come before it.'
+  entries:
+    - term: grande
+      meaning: big
+      note: 'The same for both genders: `un parco grande`, `una casa grande`.'
+      example:
+        text: Abitano in una casa grande.
+        meaning: They live in a big house.
+    - term: piccolo
+      meaning: small
+      note: 'The stress is on the first syllable: `PIC-co-lo`.'
+      example:
+        text: Ho un piccolo problema.
+        meaning: I have a small problem.
+    - term: nuovo
+      meaning: new
+      note: '`di nuovo` means again.'
+      example:
+        text: Il mio telefono nuovo funziona bene.
+        meaning: My new phone works well.
+    - term: vecchio
+      meaning: old
+      note: '`cch` is a long k.'
+      example:
+        text: Un vecchio amico viene a cena.
+        meaning: An old friend is coming to dinner.
+    - term: bello
+      meaning: beautiful, nice
+      note: 'Before a noun it changes like an article: `un bel film`.'
+      example:
+        text: Che bello vedere il mare!
+        meaning: How nice to see the sea!
+    - term: buono
+      meaning: good
+      note: 'Before most masculine nouns it is `buon`: `buon viaggio`.'
+      example:
+        text: Questo formaggio sembra buono.
+        meaning: This cheese looks good.
+    - term: caldo
+      meaning: warm, hot
+      note: It looks like cold and means the opposite.
+      example:
+        text: Oggi fa molto caldo.
+        meaning: It is very hot today.
+    - term: freddo
+      meaning: cold
+      note: '`ho freddo`, literally I have cold, means I am cold.'
+      example:
+        text: Il mare sembra ancora freddo.
+        meaning: The sea still seems cold.
+    - term: facile
+      meaning: easy
+      note: 'The stress is on the first syllable: `FA-ci-le`.'
+      example:
+        text: Cerco una ricetta facile.
+        meaning: I am looking for an easy recipe.
+    - term: difficile
+      meaning: difficult
+      note: Double `f` and single `c`. The stress is on the second syllable.
+      example:
+        text: Ho avuto una giornata difficile.
+        meaning: I have had a difficult day.

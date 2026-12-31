@@ -1,0 +1,73 @@
+slug: italian-time
+kind: vocabulary
+title: Italian words for time
+summary: 'Today, tomorrow, the evening, the week: ten words to say when.'
+difficulty: easy
+tags: [italian, vocabulary, time]
+
+brief:
+  language: it
+  tips:
+    - 'Words such as `oggi` can open or close a sentence: `oggi lavoro` and `lavoro oggi` both mean I work today.'
+    - The names from `lunedì`, Monday, to `venerdì`, Friday, end in an accented letter. The keyboards on this site do not have it, so this lesson leaves the days out.
+  entries:
+    - term: oggi
+      meaning: today
+      note: '`ggi` sounds like a long j in jam.'
+      example:
+        text: Oggi lavoro da casa.
+        meaning: Today I am working from home.
+    - term: domani
+      meaning: tomorrow
+      note: '`a domani` means see you tomorrow.'
+      example:
+        text: Domani partiamo presto.
+        meaning: Tomorrow we are leaving early.
+    - term: ieri
+      meaning: yesterday
+      note: 'Two syllables: `ie-ri`.'
+      example:
+        text: Ieri ho visto un bel film.
+        meaning: Yesterday I saw a good film.
+    - term: adesso
+      meaning: now
+      note: '`ora` means the same. It is also the word for hour.'
+      example:
+        text: Adesso non ho tempo.
+        meaning: I have no time now.
+    - term: la mattina
+      meaning: the morning
+      note: '`domani mattina` is tomorrow morning.'
+      example:
+        text: La mattina bevo solo acqua.
+        meaning: In the morning I only drink water.
+    - term: la sera
+      meaning: the evening
+      note: 'This evening is one word: `stasera`.'
+      example:
+        text: La sera leggo un libro.
+        meaning: In the evening I read a book.
+    - term: la notte
+      meaning: the night
+      note: You know it from `buonanotte`.
+      example:
+        text: La notte dormo bene.
+        meaning: At night I sleep well.
+    - term: la settimana
+      meaning: the week
+      note: It comes from `sette`, seven.
+      example:
+        text: Ci vediamo la prossima settimana.
+        meaning: See you next week.
+    - term: il mese
+      meaning: the month
+      note: 'Nouns in `e` have a plural in `i`: `i mesi`.'
+      example:
+        text: Il corso dura un mese.
+        meaning: The course lasts one month.
+    - term: l'anno
+      meaning: the year
+      note: Mind the double `n`. With a single one it is a rude word.
+      example:
+        text: Quest'anno imparo l'italiano.
+        meaning: This year I am learning Italian.

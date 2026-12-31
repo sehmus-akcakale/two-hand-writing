@@ -1,0 +1,73 @@
+slug: italian-numbers
+kind: vocabulary
+title: Italian numbers
+summary: Count from one to ten, and use the numbers in short sentences.
+difficulty: easy
+tags: [italian, vocabulary, numbers]
+
+brief:
+  language: it
+  tips:
+    - 'Learn these ten well, because bigger numbers are built from them: `venti` and `due` give `ventidue`, twenty-two.'
+    - 'Only `uno` changes with its noun: `un libro`, `una casa`. The numbers from two to ten always stay the same.'
+  entries:
+    - term: uno
+      meaning: one
+      note: Before a noun it becomes `un`, `uno`, `una` or `un'`.
+      example:
+        text: Ne ho solo uno.
+        meaning: I have only one.
+    - term: due
+      meaning: two
+      note: 'Two syllables: `du-e`.'
+      example:
+        text: Due biglietti, per favore.
+        meaning: Two tickets, please.
+    - term: tre
+      meaning: three
+      note: 'At the end of a bigger number it gets an accent: `ventitré`.'
+      example:
+        text: Abbiamo tre figli.
+        meaning: We have three children.
+    - term: quattro
+      meaning: four
+      note: Hold the double `t` a moment longer than a single one.
+      example:
+        text: Il tavolo ha quattro gambe.
+        meaning: The table has four legs.
+    - term: cinque
+      meaning: five
+      note: The `c` sounds like ch in church, and `qu` like kw.
+      example:
+        text: Il treno parte tra cinque minuti.
+        meaning: The train leaves in five minutes.
+    - term: sei
+      meaning: six
+      note: 'The same word also means you are: `sei stanco`, you are tired.'
+      example:
+        text: La cena inizia alle sei.
+        meaning: Dinner starts at six.
+    - term: sette
+      meaning: seven
+      note: Double `t` again, as in `quattro`.
+      example:
+        text: La settimana ha sette giorni.
+        meaning: The week has seven days.
+    - term: otto
+      meaning: eight
+      note: '`ottobre`, October, was the eighth month of an old Roman calendar.'
+      example:
+        text: Lavoro otto ore al giorno.
+        meaning: I work eight hours a day.
+    - term: nove
+      meaning: nine
+      note: 'Two syllables: `no-ve`.'
+      example:
+        text: Il negozio apre alle nove.
+        meaning: The shop opens at nine.
+    - term: dieci
+      meaning: ten
+      note: The `c` comes before `i`, so it sounds like ch in church.
+      example:
+        text: Costa dieci euro.
+        meaning: It costs ten euros.

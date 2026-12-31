@@ -1,0 +1,74 @@
+slug: italian-verbs
+kind: vocabulary
+title: Ten Italian verbs
+summary: The verbs you need first, in the form a dictionary lists.
+difficulty: easy
+tags: [italian, vocabulary, verbs]
+
+brief:
+  language: it
+  tips:
+    - Almost all Italian verbs end in `are`, `ere` or `ire`. A dictionary lists them in this form, the infinitive.
+    - 'The ending of a verb shows who does it, so I and you are usually left out: `parlo` is I speak, `parli` is you speak.'
+    - The infinitive follows verbs such as `voglio`, I want, `vorrei`, I would like, and `puoi`, you can.
+  entries:
+    - term: essere
+      meaning: to be
+      note: 'Irregular: `sono`, `sei`, `è`.'
+      example:
+        text: Vorrei essere in vacanza.
+        meaning: I would like to be on holiday.
+    - term: avere
+      meaning: to have
+      note: 'Irregular: `ho`, `hai`, `ha`. The `h` is silent.'
+      example:
+        text: Voglio avere un cane.
+        meaning: I want to have a dog.
+    - term: fare
+      meaning: to do, to make
+      note: 'Part of many phrases: `fare colazione` is to have breakfast.'
+      example:
+        text: Che cosa vuoi fare domani?
+        meaning: What do you want to do tomorrow?
+    - term: andare
+      meaning: to go
+      note: 'Irregular: `vado`, `vai`, `va`.'
+      example:
+        text: Dobbiamo andare alla stazione.
+        meaning: We have to go to the station.
+    - term: venire
+      meaning: to come
+      note: 'Irregular: `vengo`, `vieni`, `viene`.'
+      example:
+        text: Puoi venire con noi?
+        meaning: Can you come with us?
+    - term: parlare
+      meaning: to speak, to talk
+      note: Regular, so it is a good model for other verbs in `are`.
+      example:
+        text: Vorrei parlare con Paolo.
+        meaning: I would like to speak to Paolo.
+    - term: mangiare
+      meaning: to eat
+      note: The `i` is not said. It only keeps the `g` soft, like j in jam.
+      example:
+        text: Andiamo a mangiare una pizza.
+        meaning: Let's go and eat a pizza.
+    - term: bere
+      meaning: to drink
+      note: 'Its forms come from an older, longer word: `bevo`, `bevi`, `beve`.'
+      example:
+        text: Vuoi bere qualcosa?
+        meaning: Would you like something to drink?
+    - term: capire
+      meaning: to understand
+      note: '`capisco` is I understand, `non capisco` is I do not understand.'
+      example:
+        text: Comincio a capire l'italiano.
+        meaning: I am beginning to understand Italian.
+    - term: dormire
+      meaning: to sleep
+      note: Its forms are `dormo`, `dormi`, `dorme`.
+      example:
+        text: Il bambino vuole dormire.
+        meaning: The child wants to sleep.

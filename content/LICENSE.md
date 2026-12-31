@@ -6,6 +6,7 @@ Each content pack states its own licence and attribution in its `pack.yaml`:
 
 | Pack                 | Licence                                                   |
 | -------------------- | --------------------------------------------------------- |
+| `everyday-italian`   | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
 | `interview-patterns` | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
 | `two-hand-basics`    | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
 

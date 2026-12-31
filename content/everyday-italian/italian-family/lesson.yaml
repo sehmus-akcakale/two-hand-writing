@@ -1,0 +1,74 @@
+slug: italian-family
+kind: vocabulary
+title: Family in Italian
+summary: Ten people in a family, each with the article that shows the gender.
+difficulty: easy
+tags: [italian, vocabulary, family]
+
+brief:
+  language: it
+  tips:
+    - Learn a noun together with its article. `il` marks most masculine nouns and `la` most feminine ones.
+    - Most nouns in `o` are masculine and end in `i` in the plural. Most nouns in `a` are feminine and end in `e` in the plural.
+    - 'With one close relative you leave the article out: `mia madre`. In the plural it comes back: `le mie sorelle`.'
+  entries:
+    - term: la madre
+      meaning: the mother
+      note: Feminine. Children say `mamma`.
+      example:
+        text: Mia madre parla tre lingue.
+        meaning: My mother speaks three languages.
+    - term: il padre
+      meaning: the father
+      note: Children say `papà`, with the stress at the end.
+      example:
+        text: Mio padre cucina ogni sera.
+        meaning: My father cooks every evening.
+    - term: il fratello
+      meaning: the brother
+      note: The plural `fratelli` can include sisters.
+      example:
+        text: Mio fratello vive a Roma.
+        meaning: My brother lives in Rome.
+    - term: la sorella
+      meaning: the sister
+      note: 'Plural: `le sorelle`.'
+      example:
+        text: Ho una sorella e due fratelli.
+        meaning: I have a sister and two brothers.
+    - term: il figlio
+      meaning: the son
+      note: '`gli` is one soft sound, close to the middle of million.'
+      example:
+        text: Il figlio di Carla studia medicina.
+        meaning: Carla's son studies medicine.
+    - term: la figlia
+      meaning: the daughter
+      note: Sons and daughters together are `i figli`.
+      example:
+        text: Mia figlia ha sei anni.
+        meaning: My daughter is six years old.
+    - term: il nonno
+      meaning: the grandfather
+      note: 'Mind the double `n`: `nono` means ninth.'
+      example:
+        text: Il nonno racconta sempre storie.
+        meaning: Grandfather always tells stories.
+    - term: la nonna
+      meaning: the grandmother
+      note: Both grandparents together are `i nonni`.
+      example:
+        text: La nonna prepara la pasta fresca.
+        meaning: Grandmother makes fresh pasta.
+    - term: il marito
+      meaning: the husband
+      note: 'The stress is on the second syllable: `ma-RI-to`.'
+      example:
+        text: Suo marito lavora in ospedale.
+        meaning: Her husband works in a hospital.
+    - term: la moglie
+      meaning: the wife
+      note: 'Plural: `le mogli`.'
+      example:
+        text: Mia moglie arriva domani.
+        meaning: My wife arrives tomorrow.
