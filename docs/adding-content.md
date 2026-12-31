@@ -53,9 +53,9 @@ export const vocabulary = defineKind({
 
 **Step 2. Register it.** Add `vocabulary` to `KINDS` in `packages/content-schema/src/kinds/index.ts`. Schemas, types, API filters and import now know it.
 
-**Step 3. Show it.** Write a component for the brief in `apps/web/src/kinds/` and add it to the registry there. TypeScript refuses to build until every kind has one.
+**Step 3. Show it.** Write a component for the brief in `apps/web/src/kinds/` and add it to the registry there, together with what comes first after a pass: the next `stage` or the next `exercise`. TypeScript refuses to build until every kind has an entry. Put anything that gives the answer away, such as the word list, inside `<Spoiler>`: it is open while the learner copies and closed in the later stages.
 
-**Step 4. Write a lesson.** The words go into an ordinary exercise with `format: prose` and a language tag such as `tr`. Give every line a segment whose **title is the meaning**: in the recall stage the title is the only thing left on the page, so the learner sees "Hello" and types "merhaba".
+**Step 4. Write a lesson.** `slug`, `title`, `summary`, `difficulty` and `tags` are the same as in every lesson, and `brief` holds what step 1 describes. The words go into an ordinary exercise with `format: prose` and a language tag such as `tr`. Give every line a segment whose **title is the meaning**: in the recall stage the title is the only thing left on the page, so the learner sees "Hello" and types "merhaba".
 
 ```yaml
 kind: vocabulary
