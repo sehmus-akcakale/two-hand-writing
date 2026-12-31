@@ -16,6 +16,7 @@ check() {
 echo '== compose'
 docker compose --profile monitoring --profile load config --quiet
 docker compose -f compose.yaml -f compose.load.yaml config --quiet
+docker compose -f compose.test.yaml config --quiet
 
 for address in client-address.conf client-address.load.conf; do
   check "nginx with $address" --read-only --tmpfs /tmp:uid=101,gid=101 --user 101:101 \
