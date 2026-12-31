@@ -1,0 +1,32 @@
+# One pull request a week per group. New versions wait a week, so that a hacked release has
+# usually been found before it gets here. Security updates do not wait.
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule: { interval: weekly }
+    cooldown: { default-days: 7 }
+    groups:
+      production: { dependency-type: production, update-types: [minor, patch] }
+      development: { dependency-type: development, update-types: [minor, patch] }
+
+  - package-ecosystem: docker
+    directories: [/apps/api, /apps/web]
+    schedule: { interval: weekly }
+    cooldown: { default-days: 7 }
+    groups:
+      base-images: { patterns: ['*'] }
+
+  - package-ecosystem: docker-compose
+    directory: /
+    schedule: { interval: weekly }
+    cooldown: { default-days: 7 }
+    groups:
+      services: { patterns: ['*'], update-types: [minor, patch] }
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule: { interval: weekly }
+    cooldown: { default-days: 7 }
+    groups:
+      actions: { patterns: ['*'] }
