@@ -9,6 +9,11 @@ updates:
     groups:
       production: { dependency-type: production, update-types: [minor, patch] }
       development: { dependency-type: development, update-types: [minor, patch] }
+    ignore:
+      # Follows the Node.js version of the images.
+      - { dependency-name: '@types/node', update-types: ['version-update:semver-major'] }
+      # Has to be the version that @fastify/swagger asks for.
+      - { dependency-name: openapi-types, update-types: ['version-update:semver-major'] }
 
   - package-ecosystem: docker
     directories: [/apps/api, /apps/web]
@@ -16,6 +21,9 @@ updates:
     cooldown: { default-days: 7 }
     groups:
       base-images: { patterns: ['*'] }
+    ignore:
+      # A new major version of Node.js is a decision: .nvmrc and @types/node change with it.
+      - { dependency-name: node, update-types: ['version-update:semver-major'] }
 
   - package-ecosystem: docker-compose
     directory: /
@@ -23,6 +31,15 @@ updates:
     cooldown: { default-days: 7 }
     groups:
       services: { patterns: ['*'], update-types: [minor, patch] }
+    ignore:
+      # A new major version cannot read the old data files: docs/operations.md. CI starts with an
+      # empty database and does not notice.
+      - { dependency-name: postgres, update-types: ['version-update:semver-major'] }
+      # Stay on the stable line of nginx and on the long-term version of Prometheus.
+      - dependency-name: nginx
+        update-types: ['version-update:semver-major', 'version-update:semver-minor']
+      - dependency-name: prom/prometheus
+        update-types: ['version-update:semver-major', 'version-update:semver-minor']
 
   - package-ecosystem: github-actions
     directory: /
