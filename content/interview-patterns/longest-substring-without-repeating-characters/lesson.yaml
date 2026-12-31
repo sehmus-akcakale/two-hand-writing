@@ -1,0 +1,93 @@
+slug: longest-substring-without-repeating-characters
+kind: code-problem
+title: Longest Substring Without Repeating Characters
+summary: Find the longest stretch of text with no repeats by sliding a window that jumps past each duplicate.
+difficulty: medium
+tags: [string, sliding-window, hash-map]
+references:
+  - label: 'LeetCode 3: Longest Substring Without Repeating Characters'
+    url: https://leetcode.com/problems/longest-substring-without-repeating-characters/
+
+brief:
+  pattern: Sliding window
+  problem:
+    - You get a text, `s`. A substring is a piece of it whose characters stand next to each other.
+    - Find the longest substring in which every character is different, and return its length.
+  examples:
+    - input: s = "typist"
+      output: '5'
+      explanation: The whole word has two `t`s. Without the first or the last one, five different letters remain.
+    - input: s = "noon"
+      output: '2'
+      explanation: '`no` and `on` are the longest pieces without a repeat.'
+  constraints:
+    - The text can be empty
+    - It can contain letters, digits, symbols and spaces
+    - Capital and small letters count as different characters
+  approach:
+    - Checking every possible piece works, but it reads the same characters many times.
+    - Keep a window that never holds a repeat. Its right end moves forward one character at a time.
+    - For each character, remember the position where you last saw it. If that position is inside the window, move the start to just after it.
+    - After each step, compare the window's length with the best one so far.
+  complexity:
+    time: O(n)
+    space: O(k)
+    why: Each character is handled once. The map has one entry per different character, and `k` is the number of different characters in the text.
+  pitfalls:
+    - The start must never move back. At the last letter of `noon`, the earlier `n` is already outside the window. Jumping to just after it would let both `o`s back in and give 3.
+
+exercises:
+  - id: python
+    label: Python
+    format: code
+    language: python
+    file: python.py
+    segments:
+      - lines: [1, 3]
+        title: Set up an empty window
+        note: '`last_seen` maps a character to its latest position. `start` is the left end of the window and `best` is the longest length so far.'
+      - lines: [4, 5]
+        title: Jump past a repeat
+        note: The window must begin after the last copy of `ch`. `max` keeps `start` in place when that copy is already outside. The default -1 means "never seen".
+      - lines: [6, 6]
+        title: Remember the position
+        note: Only the latest position matters, so the old one can be overwritten.
+      - lines: [7, 8]
+        title: Measure the window
+        note: Both ends belong to the window, so its length is `i - start + 1`. Keep the longest one and return it.
+  - id: javascript
+    label: JavaScript
+    format: code
+    language: javascript
+    file: javascript.js
+    segments:
+      - lines: [1, 4]
+        title: Set up an empty window
+        note: '`lastSeen` maps a character to its latest position. `start` is the left end of the window and `best` is the longest length so far.'
+      - lines: [5, 7]
+        title: Jump past a repeat
+        note: The window must begin after the last copy of this character. `Math.max` keeps `start` in place when that copy is already outside. A new character gets -1.
+      - lines: [8, 8]
+        title: Remember the position
+        note: Only the latest position matters, so the old one can be overwritten.
+      - lines: [9, 12]
+        title: Measure the window
+        note: Both ends belong to the window, so its length is `i - start + 1`. Keep the longest one and return it.
+  - id: java
+    label: Java
+    format: code
+    language: java
+    file: Solution.java
+    segments:
+      - lines: [1, 7]
+        title: Set up an empty window
+        note: '`lastSeen` maps a character to its latest position. `start` is the left end of the window and `best` is the longest length so far.'
+      - lines: [8, 10]
+        title: Jump past a repeat
+        note: The window must begin after the last copy of this character. `Math.max` keeps `start` in place when that copy is already outside. A new character gets -1.
+      - lines: [11, 11]
+        title: Remember the position
+        note: Only the latest position matters, so the old one can be overwritten.
+      - lines: [12, 16]
+        title: Measure the window
+        note: Both ends belong to the window, so its length is `i - start + 1`. Keep the longest one and return it.

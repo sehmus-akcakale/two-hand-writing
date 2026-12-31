@@ -1,0 +1,115 @@
+slug: number-of-islands
+kind: code-problem
+title: Number of Islands
+summary: Count separate areas of land on a map by removing each island as soon as you find it.
+difficulty: medium
+tags: [matrix, flood-fill, depth-first-search]
+references:
+  - label: 'LeetCode 200: Number of Islands'
+    url: https://leetcode.com/problems/number-of-islands/
+
+brief:
+  pattern: Flood fill
+  problem:
+    - A satellite photo of the sea is stored in `grid`, a list of rows. Each cell is 1 for land or 0 for water.
+    - Land cells that share a side are part of the same island. Cells that meet only at a corner are not. Return how many islands the photo shows.
+  examples:
+    - input: grid = [[1, 0, 1], [1, 0, 0], [0, 1, 1]]
+      output: '3'
+      explanation: There are two cells on the left, one in the top right corner, and two at the bottom.
+    - input: grid = [[1, 0], [0, 1]]
+      output: '2'
+      explanation: The two land cells meet only at a corner, so they are separate islands.
+  constraints:
+    - All rows have the same length
+    - At most 100 rows and 100 columns
+    - The photo can be all water
+  approach:
+    - Go through the photo cell by cell. When you find land, you have found a new island, so add 1 to the count.
+    - Before you go on, remove the whole island so that you don't count it again. Turn the cell into water, then do the same for each neighbour that is land.
+    - This way of spreading from cell to cell is called a flood fill. When no land is left to reach, the island is gone.
+  complexity:
+    time: O(rows * columns)
+    space: O(rows * columns)
+    why: Every cell is checked once by the search and a few more times by its neighbours. If the photo is all land, the list of cells to visit grows with the size of the photo.
+  pitfalls:
+    - Turn a cell into water before you visit its neighbours. Otherwise two land cells send you back and forth forever.
+    - The solution changes `grid`. If you still need the photo afterwards, work on a copy.
+    - Recursion looks like a natural fit, but one large island can need thousands of nested calls and run out of space. A stack of your own does not have this limit.
+
+exercises:
+  - id: python
+    label: Python
+    format: code
+    language: python
+    file: python.py
+    segments:
+      - lines: [1, 4]
+        title: Visit every cell
+        note: '`r` is the row and `c` is the column. `islands` counts what we find.'
+      - lines: [5, 7]
+        title: Count a new island
+        note: Earlier islands are already gone, so this land must be a new one. Count it, then remove all of it.
+      - lines: [8, 10]
+        title: Return the count
+        note: Every cell has been checked, and each island was counted once.
+      - lines: [11, 12]
+        title: Start the flood fill
+        note: '`stack` lists the cells we still have to visit. We use our own list because Python limits how deep function calls can go.'
+      - lines: [13, 15]
+        title: Is this land?
+        note: The checks run from left to right, so we read the cell only when it is inside the grid. Without them, index -1 would read the opposite side.
+      - lines: [16, 17]
+        title: Remove it and spread
+        note: The cell becomes water first, so it is never handled twice. Then its four neighbours go on the stack.
+  - id: javascript
+    label: JavaScript
+    format: code
+    language: javascript
+    file: javascript.js
+    segments:
+      - lines: [1, 4]
+        title: Visit every cell
+        note: '`r` is the row and `c` is the column. `islands` counts what we find.'
+      - lines: [5, 10]
+        title: Count a new island
+        note: Earlier islands are already gone, so this land must be a new one. Count it, then remove all of it.
+      - lines: [11, 13]
+        title: Return the count
+        note: Every cell has been checked, and each island was counted once.
+      - lines: [14, 15]
+        title: Start the flood fill
+        note: '`stack` lists the cells we still have to visit. Our own list has room for a large island, while nested function calls can run out of space.'
+      - lines: [16, 18]
+        title: Is this land?
+        note: A cell outside the grid gives `undefined`, which is not 1. The `?.` avoids an error when the whole row is missing.
+      - lines: [19, 23]
+        title: Remove it and spread
+        note: The cell becomes water first, so it is never handled twice. Then its four neighbours go on the stack.
+  - id: java
+    label: Java
+    format: code
+    language: java
+    file: Solution.java
+    segments:
+      - lines: [1, 7]
+        title: Visit every cell
+        note: '`r` is the row and `c` is the column. `islands` counts what we find.'
+      - lines: [8, 13]
+        title: Count a new island
+        note: Earlier islands are already gone, so this land must be a new one. Count it, then remove all of it.
+      - lines: [14, 16]
+        title: Return the count
+        note: Every cell has been checked, and each island was counted once.
+      - lines: [17, 19]
+        title: Start the flood fill
+        note: '`stack` lists the cells we still have to visit. It has room for a large island, while nested method calls can end in a stack overflow.'
+      - lines: [20, 23]
+        title: Take the next cell
+        note: Each cell is stored as a small array, with the row first and the column second.
+      - lines: [24, 25]
+        title: Is this land?
+        note: The checks run from left to right, so we read the cell only when it is inside the grid.
+      - lines: [26, 34]
+        title: Remove it and spread
+        note: The cell becomes water first, so it is never handled twice. Then its four neighbours go on the stack.

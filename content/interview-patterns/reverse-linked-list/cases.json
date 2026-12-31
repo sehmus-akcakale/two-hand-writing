@@ -1,0 +1,14 @@
+{
+  "entry": { "python": "reverse_list", "javascript": "reverseList", "java": "reverseList" },
+  "params": ["ListNode"],
+  "returns": "ListNode",
+  "compare": "exact",
+  "cases": [
+    { "args": [[3, 8, 1]], "expected": [1, 8, 3] },
+    { "args": [[]], "expected": [] },
+    { "args": [[6]], "expected": [6] },
+    { "args": [[2, 9]], "expected": [9, 2] },
+    { "args": [[-4, 0, -4, 7]], "expected": [7, -4, 0, -4] },
+    { "args": [[5, 5, 2]], "expected": [2, 5, 5] }
+  ]
+}

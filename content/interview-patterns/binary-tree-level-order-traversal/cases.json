@@ -1,0 +1,20 @@
+{
+  "entry": { "python": "level_order", "javascript": "levelOrder", "java": "levelOrder" },
+  "params": ["TreeNode"],
+  "returns": "List<List<Integer>>",
+  "compare": "exact",
+  "cases": [
+    { "args": [[8, 4, 11, 2]], "expected": [[8], [4, 11], [2]] },
+    { "args": [[5, 9]], "expected": [[5], [9]] },
+    { "args": [[]], "expected": [] },
+    { "args": [[42]], "expected": [[42]] },
+    { "args": [[1, 1, 1, 1, 1, 1, 1]], "expected": [[1], [1, 1], [1, 1, 1, 1]] },
+    { "args": [[-3, 0, 10, -8, 6, 2]], "expected": [[-3], [0, 10], [-8, 6, 2]] },
+    {
+      "args": [[13, 7, 21, 4, 9, 18, 30, 1, 5]],
+      "expected": [[13], [7, 21], [4, 9, 18, 30], [1, 5]]
+    },
+    { "args": [[8, 4, 11, 2, null, null, 15]], "expected": [[8], [4, 11], [2, 15]] },
+    { "args": [[1, null, 2, null, 3]], "expected": [[1], [2], [3]] }
+  ]
+}

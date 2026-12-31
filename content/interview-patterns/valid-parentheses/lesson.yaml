@@ -1,0 +1,96 @@
+slug: valid-parentheses
+kind: code-problem
+title: Valid Parentheses
+summary: Check that every bracket is closed in the right order by keeping the open ones on a stack.
+difficulty: easy
+tags: [string, stack]
+references:
+  - label: 'LeetCode 20: Valid Parentheses'
+    url: https://leetcode.com/problems/valid-parentheses/
+
+brief:
+  pattern: Stack
+  problem:
+    - You get a text, `s`, made only of round, square and curly brackets.
+    - Return true if the brackets pair up properly, otherwise false. Each closing bracket must match the most recent bracket that is still open, and nothing may stay open at the end.
+  examples:
+    - input: s = "{[]()}"
+      output: 'true'
+      explanation: The square pair and the round pair both close inside the curly pair.
+    - input: s = "{(})"
+      output: 'false'
+      explanation: The `}` arrives while `(` is still open, so the two pairs cross.
+    - input: s = "[["
+      output: 'false'
+      explanation: Neither bracket is ever closed.
+  constraints:
+    - The text holds only the six characters `(`, `)`, `[`, `]`, `{` and `}`
+    - An empty text counts as valid
+  approach:
+    - Counting each type of bracket is not enough. `{(})` has equal counts, but its pairs cross.
+    - What matters is order. The bracket opened last must be closed first, and a stack works in exactly that way.
+    - Push every opening bracket. For a closing bracket, pop the top of the stack and check that the two belong together.
+    - At the end the stack must be empty. Anything left on it was never closed.
+  complexity:
+    time: O(n)
+    space: O(n)
+    why: Each bracket is pushed at most once and popped at most once. If all of them are opening brackets, the stack holds the whole text.
+  pitfalls:
+    - A closing bracket can arrive when nothing is open, as in `]`. Handle the empty stack before you compare.
+    - Don't return true as soon as the loop ends. `[[` has no wrong pair, yet it is not valid.
+
+exercises:
+  - id: python
+    label: Python
+    format: code
+    language: python
+    file: python.py
+    segments:
+      - lines: [1, 3]
+        title: Know the pairs
+        note: '`pairs` maps each closing bracket to the opening one it needs. A Python list works well as a stack.'
+      - lines: [4, 6]
+        title: Keep the open ones
+        note: A character that is not a key in `pairs` is an opening bracket. Push it, because its partner must come later.
+      - lines: [7, 8]
+        title: Match the closing ones
+        note: The top of the stack is the bracket opened last. If there is none, or it is the wrong type, the text is not valid.
+      - lines: [9, 9]
+        title: Check nothing is left open
+        note: '`not stack` is true only when the list is empty, which means every bracket found its partner.'
+  - id: javascript
+    label: JavaScript
+    format: code
+    language: javascript
+    file: javascript.js
+    segments:
+      - lines: [1, 3]
+        title: Know the pairs
+        note: '`pairs` maps each closing bracket to the opening one it needs. An array works well as a stack.'
+      - lines: [4, 6]
+        title: Keep the open ones
+        note: A character that is not a key in `pairs` is an opening bracket. Push it, because its partner must come later.
+      - lines: [7, 10]
+        title: Match the closing ones
+        note: '`pop` returns the bracket opened last. On an empty array it returns `undefined`, which matches nothing, so that case fails too.'
+      - lines: [11, 12]
+        title: Check nothing is left open
+        note: An empty stack means that every bracket found its partner.
+  - id: java
+    label: Java
+    format: code
+    language: java
+    file: Solution.java
+    segments:
+      - lines: [1, 6]
+        title: Know the pairs
+        note: '`Map.of` takes a key, then its value, and so on. Here each closing bracket leads to the opening one it needs. `ArrayDeque` is the usual choice for a stack.'
+      - lines: [7, 9]
+        title: Keep the open ones
+        note: A character that is not a key in `pairs` is an opening bracket. Push it, because its partner must come later.
+      - lines: [10, 13]
+        title: Match the closing ones
+        note: '`poll` removes the bracket opened last and gives `null` when there is none. `equals` compares the characters themselves and is safe with `null`.'
+      - lines: [14, 16]
+        title: Check nothing is left open
+        note: An empty stack means that every bracket found its partner.

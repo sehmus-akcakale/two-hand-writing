@@ -1,0 +1,112 @@
+slug: course-schedule
+kind: code-problem
+title: Course Schedule
+summary: Find out if all courses can be finished by always taking one that is ready.
+difficulty: medium
+tags: [graph, topological-sort]
+references:
+  - label: 'LeetCode 207: Course Schedule'
+    url: https://leetcode.com/problems/course-schedule/
+
+brief:
+  pattern: Topological sort
+  problem:
+    - A sailing school has `count` courses, numbered from 0. Each rule in `rules` is a pair `[before, after]`. It means that you must finish `before` to be allowed to start `after`.
+    - Return `true` if you can finish all the courses in some order. Return `false` if the rules make that impossible.
+  examples:
+    - input: count = 4, rules = [[0, 2], [1, 2], [2, 3]]
+      output: 'true'
+      explanation: Finish 0 and 1 first. Then 2 is open, and after it 3.
+    - input: count = 3, rules = [[0, 1], [1, 2], [2, 1]]
+      output: 'false'
+      explanation: Course 1 waits for 2, and course 2 waits for 1. Neither of them can ever start.
+  constraints:
+    - There is at least one course
+    - The list of rules can be empty
+    - The same rule can appear more than once
+  approach:
+    - Trying every possible order takes far too long. Ask instead which courses you could start right now.
+    - For each course, count the rules that still block it. A course with a count of 0 is ready.
+    - Take a ready course. Every course that needed it now has one rule less to wait for. When a count drops to 0, that course is ready too.
+    - If you finish all courses this way, an order exists. If you run out of ready courses too early, some courses wait for each other in a circle.
+  complexity:
+    time: O(n + r)
+    space: O(n + r)
+    why: Here n is the number of courses and r is the number of rules. Each course is taken at most once, and each rule is looked at no more than twice.
+  pitfalls:
+    - Check which number in the pair comes first. Here it is `[before, after]`, but some versions of this problem use the opposite order.
+    - Every course needs its own list. In Python, `[[]] * count` repeats one single list, so all courses would share it.
+
+exercises:
+  - id: python
+    label: Python
+    format: code
+    language: python
+    file: python.py
+    segments:
+      - lines: [1, 3]
+        title: Prepare two tables
+        note: '`unlocks` holds, for each course, the courses that need it. `waiting` counts the rules that still block each course.'
+      - lines: [4, 6]
+        title: Read the rules
+        note: Each rule is stored twice, once for each side. The earlier course unlocks the later one, and the later one waits for one more rule.
+      - lines: [7, 8]
+        title: Find where to start
+        note: Courses that nothing blocks are ready now. If there are none, the loop below never runs.
+      - lines: [9, 11]
+        title: Take a ready course
+        note: It doesn't matter which ready course comes first. `pop` takes the last one, which is the fastest choice for a list.
+      - lines: [12, 15]
+        title: Unlock the next ones
+        note: This course no longer blocks anything. A course whose count drops to 0 has nothing left to wait for, so it is ready.
+      - lines: [16, 16]
+        title: Did we finish them all?
+        note: Courses in a circle never reach 0, so they are never taken. In that case `finished` is smaller than `count`.
+  - id: javascript
+    label: JavaScript
+    format: code
+    language: javascript
+    file: javascript.js
+    segments:
+      - lines: [1, 3]
+        title: Prepare two tables
+        note: '`unlocks` holds, for each course, the courses that need it. `waiting` counts the rules that still block each course.'
+      - lines: [4, 7]
+        title: Read the rules
+        note: Each rule is stored twice, once for each side. The earlier course unlocks the later one, and the later one waits for one more rule.
+      - lines: [8, 9]
+        title: Find where to start
+        note: '`waiting.keys()` gives the course numbers. Keep the ones that nothing blocks, because they are ready now.'
+      - lines: [10, 12]
+        title: Take a ready course
+        note: It doesn't matter which ready course comes first. `pop` takes the last one, which is the fastest choice for an array.
+      - lines: [13, 17]
+        title: Unlock the next ones
+        note: This course no longer blocks anything. A course whose count drops to 0 has nothing left to wait for, so it is ready.
+      - lines: [18, 19]
+        title: Did we finish them all?
+        note: Courses in a circle never reach 0, so they are never taken. In that case `finished` is smaller than `count`.
+  - id: java
+    label: Java
+    format: code
+    language: java
+    file: Solution.java
+    segments:
+      - lines: [1, 8]
+        title: Make a list for each course
+        note: '`unlocks` holds, for each course, the courses that need it. All lists must exist before we read the rules.'
+      - lines: [9, 13]
+        title: Read the rules
+        note: Each rule is stored twice, once for each side. `waiting` counts the rules that still block each course, and a new `int` array starts with zeros.
+      - lines: [14, 19]
+        title: Find where to start
+        note: Courses that nothing blocks are ready now. If there are none, the loop below never runs.
+      - lines: [20, 23]
+        title: Take a ready course
+        note: It doesn't matter which ready course comes first, so a simple stack is enough.
+      - lines: [24, 30]
+        title: Unlock the next ones
+        note: This course no longer blocks anything. A course whose count drops to 0 has nothing left to wait for, so it is ready.
+      - lines: [31, 33]
+        title: Did we finish them all?
+        note: Courses in a circle never reach 0, so they are never taken. In that case `finished` is smaller than `count`.

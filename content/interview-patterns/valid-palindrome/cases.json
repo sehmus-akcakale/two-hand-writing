@@ -1,0 +1,16 @@
+{
+  "entry": { "python": "is_palindrome", "javascript": "isPalindrome", "java": "isPalindrome" },
+  "params": ["String"],
+  "returns": "boolean",
+  "compare": "exact",
+  "cases": [
+    { "args": ["Level 1, level!"], "expected": true },
+    { "args": ["Typing 101"], "expected": false },
+    { "args": ["?!"], "expected": true },
+    { "args": [""], "expected": true },
+    { "args": ["z"], "expected": true },
+    { "args": ["_Eve"], "expected": true },
+    { "args": ["7g"], "expected": false },
+    { "args": ["ab ca"], "expected": false }
+  ]
+}

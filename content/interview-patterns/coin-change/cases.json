@@ -1,0 +1,16 @@
+{
+  "entry": { "python": "coin_change", "javascript": "coinChange", "java": "coinChange" },
+  "params": ["int[]", "int"],
+  "returns": "int",
+  "compare": "exact",
+  "cases": [
+    { "args": [[1, 4, 6], 8], "expected": 2 },
+    { "args": [[4, 6], 9], "expected": -1 },
+    { "args": [[3, 7], 0], "expected": 0 },
+    { "args": [[5], 35], "expected": 7 },
+    { "args": [[10, 25], 5], "expected": -1 },
+    { "args": [[9, 1, 5], 15], "expected": 3 },
+    { "args": [[7, 3], 13], "expected": 3 },
+    { "args": [[2, 50, 9], 50], "expected": 1 }
+  ]
+}

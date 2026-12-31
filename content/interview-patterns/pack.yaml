@@ -5,3 +5,17 @@ license: CC-BY-4.0
 attribution: Two-Hand Writing contributors
 lessons:
   - two-sum
+  - valid-palindrome
+  - valid-parentheses
+  - binary-search
+  - reverse-linked-list
+  - middle-of-the-linked-list
+  - climbing-stairs
+  - longest-substring-without-repeating-characters
+  - merge-intervals
+  - binary-tree-level-order-traversal
+  - number-of-islands
+  - course-schedule
+  - kth-largest-element
+  - coin-change
+  - subsets

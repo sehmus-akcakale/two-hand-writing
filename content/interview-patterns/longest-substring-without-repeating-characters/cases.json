@@ -1,0 +1,20 @@
+{
+  "entry": {
+    "python": "length_of_longest_substring",
+    "javascript": "lengthOfLongestSubstring",
+    "java": "lengthOfLongestSubstring"
+  },
+  "params": ["String"],
+  "returns": "int",
+  "compare": "exact",
+  "cases": [
+    { "args": ["typist"], "expected": 5 },
+    { "args": ["noon"], "expected": 2 },
+    { "args": [""], "expected": 0 },
+    { "args": ["x"], "expected": 1 },
+    { "args": ["zzz"], "expected": 1 },
+    { "args": ["keyboard"], "expected": 8 },
+    { "args": ["aA1!a"], "expected": 4 },
+    { "args": ["a b a"], "expected": 3 }
+  ]
+}

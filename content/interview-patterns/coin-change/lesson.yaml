@@ -1,0 +1,103 @@
+slug: coin-change
+kind: code-problem
+title: Coin Change
+summary: Pay an amount with as few coins as possible by solving all smaller amounts first.
+difficulty: medium
+tags: [array, dynamic-programming]
+references:
+  - label: 'LeetCode 322: Coin Change'
+    url: https://leetcode.com/problems/coin-change/
+
+brief:
+  pattern: Dynamic programming
+  problem:
+    - A ticket machine has to give back `amount` in coins. The list `coins` holds the coin values it knows, and it never runs out of any of them.
+    - Return the smallest number of coins that add up to exactly `amount`. If no mix of coins works, return -1.
+  examples:
+    - input: coins = [1, 4, 6], amount = 8
+      output: '2'
+      explanation: Two coins of 4 are enough. Starting with the largest coin gives 6, 1 and 1, which is one coin more.
+    - input: coins = [4, 6], amount = 9
+      output: '-1'
+      explanation: Both values are even, so they can never add up to an odd number.
+  constraints:
+    - There is at least one coin value
+    - Coin values are whole numbers of 1 or more
+    - The amount can be 0, and then the answer is 0
+  approach:
+    - Always taking the largest coin that fits looks right, but the first example shows that it can fail.
+    - Think about the last coin you add to reach `total`. Before that coin, you had `total - coin`, and you want to have reached it with as few coins as possible.
+    - So for each coin, the cost is the best answer for `total - coin`, plus 1. The best answer for `total` is the lowest of these costs.
+    - Fill a table from 0 up to `amount`. Each step only needs smaller totals, and those are already solved.
+  complexity:
+    time: O(amount * coins)
+    space: O(amount)
+    why: The table has one entry for each total from 0 to `amount`. For each entry, we try every coin value once.
+  pitfalls:
+    - The starting value in the table must be larger than any real answer. The smallest coin is worth at least 1, so no answer is above `amount`, and `amount + 1` is safe.
+    - In Java, do not use `Integer.MAX_VALUE` as the starting value. Adding 1 to it gives a negative number, which then looks like the best answer.
+
+exercises:
+  - id: python
+    label: Python
+    format: code
+    language: python
+    file: python.py
+    segments:
+      - lines: [1, 2]
+        title: Choose a value for "not possible"
+        note: No answer can use more than `amount` coins, because each coin is worth at least 1. So `amount + 1` can stand for "no solution yet".
+      - lines: [3, 3]
+        title: Set up the table
+        note: '`fewest[t]` is the smallest number of coins that make `t`. We only know that 0 needs no coins.'
+      - lines: [4, 6]
+        title: Try each coin on each total
+        note: We go from small to large, so the smaller totals are already solved. A coin that is larger than the total can't be used.
+      - lines: [7, 8]
+        title: Use this coin last
+        note: Take the best way to make the rest and add one coin. Keep the result only if it beats what we have.
+      - lines: [9, 9]
+        title: Return the answer or -1
+        note: If the starting value is still there, no mix of coins makes this amount.
+  - id: javascript
+    label: JavaScript
+    format: code
+    language: javascript
+    file: javascript.js
+    segments:
+      - lines: [1, 2]
+        title: Choose a value for "not possible"
+        note: No answer can use more than `amount` coins, because each coin is worth at least 1. So `amount + 1` can stand for "no solution yet".
+      - lines: [3, 4]
+        title: Set up the table
+        note: '`fewest[t]` is the smallest number of coins that make `t`. We only know that 0 needs no coins.'
+      - lines: [5, 7]
+        title: Try each coin on each total
+        note: We go from small to large, so the smaller totals are already solved. A coin that is larger than the total can't be used.
+      - lines: [8, 12]
+        title: Use this coin last
+        note: Take the best way to make the rest and add one coin. Keep the result only if it beats what we have.
+      - lines: [13, 14]
+        title: Return the answer or -1
+        note: If the starting value is still there, no mix of coins makes this amount.
+  - id: java
+    label: Java
+    format: code
+    language: java
+    file: Solution.java
+    segments:
+      - lines: [1, 5]
+        title: Choose a value for "not possible"
+        note: No answer can use more than `amount` coins, because each coin is worth at least 1. So `amount + 1` can stand for "no solution yet".
+      - lines: [6, 8]
+        title: Set up the table
+        note: '`fewest[t]` is the smallest number of coins that make `t`. We only know that 0 needs no coins.'
+      - lines: [9, 11]
+        title: Try each coin on each total
+        note: We go from small to large, so the smaller totals are already solved. A coin that is larger than the total can't be used.
+      - lines: [12, 16]
+        title: Use this coin last
+        note: Take the best way to make the rest and add one coin. Keep the result only if it beats what we have.
+      - lines: [17, 19]
+        title: Return the answer or -1
+        note: If the starting value is still there, no mix of coins makes this amount.

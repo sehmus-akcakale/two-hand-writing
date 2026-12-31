@@ -1,0 +1,15 @@
+{
+  "entry": { "python": "is_valid", "javascript": "isValid", "java": "isValid" },
+  "params": ["String"],
+  "returns": "boolean",
+  "compare": "exact",
+  "cases": [
+    { "args": ["{[]()}"], "expected": true },
+    { "args": ["{(})"], "expected": false },
+    { "args": ["[["], "expected": false },
+    { "args": [""], "expected": true },
+    { "args": ["]"], "expected": false },
+    { "args": ["(()){[]}"], "expected": true },
+    { "args": ["())("], "expected": false }
+  ]
+}

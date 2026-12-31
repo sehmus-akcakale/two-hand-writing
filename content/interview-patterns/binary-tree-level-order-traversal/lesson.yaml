@@ -1,0 +1,101 @@
+slug: binary-tree-level-order-traversal
+kind: code-problem
+title: Binary Tree Level Order Traversal
+summary: Read a tree one level at a time, from top to bottom, by keeping the waiting nodes in a queue.
+difficulty: medium
+tags: [tree, breadth-first-search, queue]
+references:
+  - label: 'LeetCode 102: Binary Tree Level Order Traversal'
+    url: https://leetcode.com/problems/binary-tree-level-order-traversal/
+
+brief:
+  pattern: Breadth-first search
+  problem:
+    - You get the `root` of a binary tree. Every node has a value and up to two children, `left` and `right`.
+    - Return the values in groups, one group per level. The root is the first group, its children are the second, and so on. Inside a group, go from left to right.
+  examples:
+    - input: root = [8, 4, 11, 2]
+      output: '[[8], [4, 11], [2]]'
+      explanation: The input lists the tree level by level. The root is 8, its children are 4 and 11, and 2 is the left child of 4.
+    - input: root = [5, 9]
+      output: '[[5], [9]]'
+      explanation: The root has only a left child, so each level has one value.
+  constraints:
+    - The tree can be empty, and then the result is an empty list
+    - Values can be negative and can repeat
+  approach:
+    - Following one branch down to the bottom jumps between levels. We want to finish a whole level before going deeper.
+    - Use a queue, a line where the first to arrive is the first to leave. Take a node from the front and add its children at the back.
+    - Before each level, check how many nodes are waiting. Those nodes are the current level, and everything added after them belongs to the next one.
+  complexity:
+    time: O(n)
+    space: O(n)
+    why: Each of the n nodes is added once and removed once. In a full tree, the last level alone holds about half of the nodes.
+  pitfalls:
+    - Read the number of waiting nodes once, before you add any children. If you read it again while the queue grows, two levels get mixed.
+    - An empty tree has no root. Check this before you put the root in the queue.
+
+exercises:
+  - id: python
+    label: Python
+    format: code
+    language: python
+    file: python.py
+    segments:
+      - lines: [1, 6]
+        title: Start with the root
+        note: Taking the first item from a `deque` is fast, while a list has to move all the others. For an empty tree the queue starts empty, so the loop never runs.
+      - lines: [7, 9]
+        title: Take one whole level
+        note: '`range(len(queue))` is worked out once, before any child is added. So the inner loop runs exactly once per node on this level.'
+      - lines: [10, 11]
+        title: Read the next node
+        note: 'The node at the front has waited longest. `TreeNode` is already defined for you, with `val`, `left` and `right`.'
+      - lines: [12, 15]
+        title: Line up its children
+        note: Children go to the back of the queue. Left goes before right, so the next level is also read from left to right.
+      - lines: [16, 17]
+        title: Save the level
+        note: The inner loop is done, so this group is complete. When no nodes are waiting, return all groups.
+  - id: javascript
+    label: JavaScript
+    format: code
+    language: javascript
+    file: javascript.js
+    segments:
+      - lines: [1, 3]
+        title: Start with the root
+        note: '`current` holds the nodes of one level, and it starts empty for an empty tree. `TreeNode` is already defined for you, with `val`, `left` and `right`.'
+      - lines: [4, 5]
+        title: Read one whole level
+        note: '`map` takes the value of every node on this level, from left to right.'
+      - lines: [6, 10]
+        title: Collect the next level
+        note: Two arrays do the work of a queue here, because `shift()` can be slow on a long array. Left goes before right to keep the order.
+      - lines: [11, 14]
+        title: Go one level deeper
+        note: The children become the current level. If there are none, the loop ends and we return all groups.
+  - id: java
+    label: Java
+    format: code
+    language: java
+    file: Solution.java
+    segments:
+      - lines: [1, 5]
+        title: Prepare the result
+        note: 'Each inner list will hold one level. `TreeNode` is already defined for you, with `val`, `left` and `right`.'
+      - lines: [6, 9]
+        title: Start with the root
+        note: The queue holds the nodes that wait for their turn. `ArrayDeque` does not accept `null`, so check for an empty tree first.
+      - lines: [10, 12]
+        title: Take one whole level
+        note: '`queue.size()` is read once, when the loop starts. Children that are added later do not count for this level.'
+      - lines: [13, 14]
+        title: Read the next node
+        note: '`remove` takes the node at the front, the one that has waited longest.'
+      - lines: [15, 21]
+        title: Line up its children
+        note: Children go to the back of the queue. Left goes before right, so the next level is also read from left to right.
+      - lines: [22, 26]
+        title: Save the level
+        note: The inner loop is done, so this group is complete. When no nodes are waiting, return all groups.

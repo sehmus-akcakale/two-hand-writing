@@ -1,0 +1,70 @@
+{
+  "entry": { "python": "can_finish_all", "javascript": "canFinishAll", "java": "canFinishAll" },
+  "params": ["int", "int[][]"],
+  "returns": "boolean",
+  "compare": "exact",
+  "cases": [
+    {
+      "args": [
+        4,
+        [
+          [0, 2],
+          [1, 2],
+          [2, 3]
+        ]
+      ],
+      "expected": true
+    },
+    {
+      "args": [
+        3,
+        [
+          [0, 1],
+          [1, 2],
+          [2, 1]
+        ]
+      ],
+      "expected": false
+    },
+    { "args": [1, []], "expected": true },
+    { "args": [3, []], "expected": true },
+    { "args": [2, [[1, 1]]], "expected": false },
+    {
+      "args": [
+        5,
+        [
+          [4, 3],
+          [4, 2],
+          [3, 1],
+          [2, 1],
+          [1, 0]
+        ]
+      ],
+      "expected": true
+    },
+    {
+      "args": [
+        6,
+        [
+          [0, 1],
+          [2, 3],
+          [3, 4],
+          [4, 5],
+          [5, 2]
+        ]
+      ],
+      "expected": false
+    },
+    {
+      "args": [
+        3,
+        [
+          [2, 0],
+          [2, 0],
+          [0, 1]
+        ]
+      ],
+      "expected": true
+    }
+  ]
+}

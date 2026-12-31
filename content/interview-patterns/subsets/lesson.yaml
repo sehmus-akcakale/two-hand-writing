@@ -1,0 +1,102 @@
+slug: subsets
+kind: code-problem
+title: Subsets
+summary: List every possible choice from a set of numbers by adding one, exploring, and taking it back.
+difficulty: medium
+tags: [array, backtracking, recursion]
+references:
+  - label: 'LeetCode 78: Subsets'
+    url: https://leetcode.com/problems/subsets/
+
+brief:
+  pattern: Backtracking
+  problem:
+    - A pizza menu gives every topping a number, and `nums` lists these numbers. For one pizza you can choose no toppings, some of them or all of them.
+    - Return every possible choice. The order of the choices doesn't matter, and neither does the order inside a choice.
+  examples:
+    - input: nums = [4, 7]
+      output: '[[], [4], [4, 7], [7]]'
+      explanation: You can take nothing, only 4, both, or only 7.
+    - input: nums = [5, 2, 9]
+      output: '[[], [5], [5, 2], [5, 2, 9], [5, 9], [2], [2, 9], [9]]'
+      explanation: Three numbers give eight choices. Each extra number doubles the total.
+  constraints:
+    - All numbers are different
+    - At most 15 numbers
+    - The list can be empty, and then the only choice is the empty one
+  approach:
+    - Keep one list, `chosen`, with the numbers taken so far. At every moment it is a valid choice, so save a copy of it each time you add something.
+    - Then add one more number and explore everything that starts this way. Only use numbers that come later in `nums`, so each choice is found once.
+    - When you come back, take that number out again and try the next one. This way of adding, exploring and undoing is called backtracking.
+  complexity:
+    time: O(n * 2^n)
+    space: O(n)
+    why: Each number is either in or out, which gives 2^n choices. Copying one choice takes up to n steps. The space is for `chosen` and the nested calls, without the result itself.
+  pitfalls:
+    - Save a copy of `chosen`, not the list itself. The list keeps changing and is empty at the end, so every saved choice would be empty too.
+    - Continue from `i + 1`, not from `start + 1`. Otherwise the same number can be taken twice.
+
+exercises:
+  - id: python
+    label: Python
+    format: code
+    language: python
+    file: python.py
+    segments:
+      - lines: [1, 4]
+        title: Prepare two lists
+        note: '`result` collects the finished choices. `chosen` is the choice we are working on, and it changes all the time.'
+      - lines: [5, 6]
+        title: Save the current choice
+        note: '`chosen[:]` makes a copy, so later changes do not affect it. The inner function can use both lists because it is defined inside `subsets`.'
+      - lines: [7, 8]
+        title: Add one more number
+        note: Starting at `start` means we never look back. That way 4 and 7 appear together once, not also as 7 and 4.
+      - lines: [9, 10]
+        title: Explore, then undo
+        note: The call finds every choice that begins with the current numbers. After it, `pop` removes the last number to make room for the next.
+      - lines: [11, 13]
+        title: Begin with nothing chosen
+        note: The first call starts at index 0 with an empty choice. When it returns, every choice has been saved.
+  - id: javascript
+    label: JavaScript
+    format: code
+    language: javascript
+    file: javascript.js
+    segments:
+      - lines: [1, 4]
+        title: Prepare two lists
+        note: '`result` collects the finished choices. `chosen` is the choice we are working on, and it changes all the time.'
+      - lines: [5, 6]
+        title: Save the current choice
+        note: '`[...chosen]` makes a copy, so later changes do not affect it. The inner function can use both arrays because it is defined inside `subsets`.'
+      - lines: [7, 8]
+        title: Add one more number
+        note: Starting at `start` means we never look back. That way 4 and 7 appear together once, not also as 7 and 4.
+      - lines: [9, 12]
+        title: Explore, then undo
+        note: The call finds every choice that begins with the current numbers. After it, `pop` removes the last number to make room for the next.
+      - lines: [13, 16]
+        title: Begin with nothing chosen
+        note: The first call starts at index 0 with an empty choice. When it returns, every choice has been saved.
+  - id: java
+    label: Java
+    format: code
+    language: java
+    file: Solution.java
+    segments:
+      - lines: [1, 5]
+        title: Prepare the result
+        note: '`result` collects the finished choices. Each choice is a list of its own.'
+      - lines: [6, 9]
+        title: Begin with nothing chosen
+        note: The first call starts at index 0 with an empty choice. When it returns, every choice has been saved.
+      - lines: [10, 12]
+        title: Save the current choice
+        note: The helper gets both lists as parameters, so all calls share them. `new ArrayList<>(chosen)` makes a copy that later changes do not affect.
+      - lines: [13, 14]
+        title: Add one more number
+        note: Starting at `start` means we never look back. That way 4 and 7 appear together once, not also as 7 and 4.
+      - lines: [15, 19]
+        title: Explore, then undo
+        note: The call finds every choice that begins with the current numbers. After it, remove the item at the last index to make room for the next.

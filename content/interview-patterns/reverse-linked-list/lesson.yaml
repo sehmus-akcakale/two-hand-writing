@@ -1,0 +1,103 @@
+slug: reverse-linked-list
+kind: code-problem
+title: Reverse Linked List
+summary: Turn a linked list around in one pass by pointing each node back at the one before it.
+difficulty: easy
+tags: [linked-list]
+references:
+  - label: 'LeetCode 206: Reverse Linked List'
+    url: https://leetcode.com/problems/reverse-linked-list/
+
+brief:
+  pattern: Linked list pointers
+  problem:
+    - In a linked list, each node holds a value and a link to the next node. You get the first node, `head`.
+    - Change the links so that the list runs in the opposite direction. Return the new first node.
+  examples:
+    - input: head = [3, 8, 1]
+      output: '[1, 8, 3]'
+      explanation: The links `3 -> 8 -> 1` become `1 -> 8 -> 3`. The node with 1 is the new head.
+    - input: head = []
+      output: '[]'
+      explanation: An empty list stays empty.
+  constraints:
+    - The list can be empty
+    - The list has an end, so no link leads back to an earlier node
+    - Values can repeat
+  approach:
+    - You could copy the values into an array and build a new list, but the nodes you already have are enough.
+    - Walk through the list once. At each node, turn its link around so that it points to the node you just left.
+    - Turning the link loses the way forward, so save the next node first.
+    - When you walk off the end, the last node you visited is the new head.
+  complexity:
+    time: O(n)
+    space: O(1)
+    why: Each node is visited once, and only three links are kept outside the list, whatever its length.
+  pitfalls:
+    - Save the next node before you change the link. Otherwise the rest of the list is lost.
+    - Return `previous`, not `current`. When the loop ends, `current` has already gone past the last node.
+
+exercises:
+  - id: python
+    label: Python
+    format: code
+    language: python
+    file: python.py
+    segments:
+      - lines: [1, 3]
+        title: Nothing is reversed yet
+        note: '`previous` is the head of the part already turned around, so it starts as `None`. The site provides the `ListNode` class; each node has `val` and `next`.'
+      - lines: [4, 5]
+        title: Save the way forward
+        note: The next line overwrites `current.next`, so keep the rest of the list in a variable first.
+      - lines: [6, 6]
+        title: Turn the link around
+        note: This is the real work. The node now points back to the one before it.
+      - lines: [7, 8]
+        title: Step forward
+        note: The current node is now the front of the reversed part. Continue with the rest that you saved.
+      - lines: [9, 9]
+        title: Return the new head
+        note: '`current` is `None` now, and `previous` is the old last node. For an empty list it is still `None`.'
+  - id: javascript
+    label: JavaScript
+    format: code
+    language: javascript
+    file: javascript.js
+    segments:
+      - lines: [1, 3]
+        title: Nothing is reversed yet
+        note: '`previous` is the head of the part already turned around, so it starts as `null`. The site provides the `ListNode` class; each node has `val` and `next`.'
+      - lines: [4, 5]
+        title: Save the way forward
+        note: The next line overwrites `current.next`, so keep the rest of the list in a variable first.
+      - lines: [6, 6]
+        title: Turn the link around
+        note: This is the real work. The node now points back to the one before it.
+      - lines: [7, 9]
+        title: Step forward
+        note: The current node is now the front of the reversed part. Continue with the rest that you saved.
+      - lines: [10, 11]
+        title: Return the new head
+        note: '`current` is `null` now, and `previous` is the old last node. For an empty list it is still `null`.'
+  - id: java
+    label: Java
+    format: code
+    language: java
+    file: Solution.java
+    segments:
+      - lines: [1, 4]
+        title: Nothing is reversed yet
+        note: '`previous` is the head of the part already turned around, so it starts as `null`. The site provides the `ListNode` class; each node has `val` and `next`.'
+      - lines: [5, 6]
+        title: Save the way forward
+        note: The next line overwrites `current.next`, so keep the rest of the list in a variable first.
+      - lines: [7, 7]
+        title: Turn the link around
+        note: This is the real work. The node now points back to the one before it.
+      - lines: [8, 10]
+        title: Step forward
+        note: The current node is now the front of the reversed part. Continue with the rest that you saved.
+      - lines: [11, 13]
+        title: Return the new head
+        note: '`current` is `null` now, and `previous` is the old last node. For an empty list it is still `null`.'

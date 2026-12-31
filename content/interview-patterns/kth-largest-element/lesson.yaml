@@ -1,0 +1,96 @@
+slug: kth-largest-element
+kind: code-problem
+title: Kth Largest Element
+summary: Find the k-th largest number without sorting the whole list, by keeping only the best k.
+difficulty: medium
+tags: [array, heap, quickselect]
+references:
+  - label: 'LeetCode 215: Kth Largest Element in an Array'
+    url: https://leetcode.com/problems/kth-largest-element-in-an-array/
+
+brief:
+  pattern: Heap
+  problem:
+    - You get the scores of a game in `nums`, in no special order, and a number `k`.
+    - Return the score in place `k` when the scores are ranked from high to low. Equal scores each take their own place.
+  examples:
+    - input: nums = [12, 7, 19, 7, 15], k = 2
+      output: '15'
+      explanation: From high to low, the scores are 19, 15, 12, 7 and 7. The second one is 15.
+    - input: nums = [6, 6, 1], k = 2
+      output: '6'
+      explanation: The two sixes take the first and the second place.
+  constraints:
+    - k is at least 1 and never larger than the number of scores
+    - Scores can be negative and can repeat
+  approach:
+    - Sorting all the scores works, but it does more than we need. We only want one of them.
+    - Keep the `k` largest scores seen so far in a min-heap. This is a structure that always has its smallest item on top.
+    - Add each score to the heap. If it now holds more than `k` scores, remove the smallest one. It can't be the answer, because `k` other scores are at least as large.
+    - At the end, the heap holds the `k` largest scores. The smallest of them is on top, and that is the answer.
+  complexity:
+    time: O(n log k)
+    space: O(k)
+    why: Each of the n scores is added to a heap of about k items, which takes O(log k) steps. The JavaScript version uses quickselect instead. It needs O(n) time and space on average, and O(n^2) time in the worst case.
+  pitfalls:
+    - Use a min-heap, even though you look for a large number. The score you want to remove is the smallest, so it must be on top.
+    - In quickselect, do not always choose the first score to split the list. If the scores are already sorted, that is the slowest case.
+
+exercises:
+  - id: python
+    label: Python
+    format: code
+    language: python
+    file: python.py
+    segments:
+      - lines: [1, 5]
+        title: Start with an empty heap
+        note: Python has no separate heap type. The functions in `heapq` keep a normal list in heap order, with the smallest item at index 0.
+      - lines: [6, 7]
+        title: Add each score
+        note: '`heappush` adds the score and keeps the smallest item on top.'
+      - lines: [8, 9]
+        title: Drop the smallest
+        note: The heap now has one score too many. The smallest one has `k` others that are at least as large, so it can't be the answer.
+      - lines: [10, 10]
+        title: Read the top
+        note: Only the `k` largest scores are left. The smallest of them is the one in place `k`.
+  - id: javascript
+    label: JavaScript
+    format: code
+    language: javascript
+    file: javascript.js
+    segments:
+      - lines: [1, 2]
+        title: Pick a score at random
+        note: JavaScript has no built-in heap, and writing one takes many lines. Quickselect is shorter. It picks one score, the pivot, and compares all others with it.
+      - lines: [3, 5]
+        title: Split into three groups
+        note: The groups are larger than the pivot, equal to it and smaller. The scores inside a group don't need to be in order.
+      - lines: [6, 8]
+        title: Look in the larger group
+        note: This group has at least `k` scores, so the answer is one of them. We can forget the rest.
+      - lines: [9, 11]
+        title: The pivot is the answer
+        note: Place `k` comes after the larger scores but falls inside the equal ones. All of those are the pivot.
+      - lines: [12, 13]
+        title: Look in the smaller group
+        note: We skip the larger and the equal scores, so `k` goes down by the number of scores we skipped.
+  - id: java
+    label: Java
+    format: code
+    language: java
+    file: Solution.java
+    segments:
+      - lines: [1, 5]
+        title: Start with an empty heap
+        note: '`PriorityQueue` is the heap in Java. By default, the smallest item is on top.'
+      - lines: [6, 7]
+        title: Add each score
+        note: '`add` puts the score in the heap and keeps the smallest item on top.'
+      - lines: [8, 11]
+        title: Drop the smallest
+        note: The heap now has one score too many. The smallest one has `k` others that are at least as large, so it can't be the answer.
+      - lines: [12, 14]
+        title: Read the top
+        note: Only the `k` largest scores are left. The smallest of them is the one in place `k`, and `peek` reads it.

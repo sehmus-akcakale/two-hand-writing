@@ -1,0 +1,102 @@
+slug: valid-palindrome
+kind: code-problem
+title: Valid Palindrome
+summary: Check that a text reads the same in both directions by walking in from its two ends.
+difficulty: easy
+tags: [string, two-pointers]
+references:
+  - label: 'LeetCode 125: Valid Palindrome'
+    url: https://leetcode.com/problems/valid-palindrome/
+
+brief:
+  pattern: Two pointers
+  problem:
+    - A palindrome reads the same from left to right and from right to left.
+    - You get a text, `s`. Look only at its letters and digits, and treat `A` and `a` as equal. Return true if what remains is a palindrome, otherwise false.
+  examples:
+    - input: s = "Level 1, level!"
+      output: 'true'
+      explanation: Without the space, the comma and the exclamation mark it is `level1level`.
+    - input: s = "Typing 101"
+      output: 'false'
+      explanation: The first letter is `t`, but the last character is `1`.
+    - input: s = "?!"
+      output: 'true'
+      explanation: No letters or digits remain, and an empty text reads the same both ways.
+  constraints:
+    - The text can be empty
+    - Letters are plain English letters, without accents
+  approach:
+    - You could build a cleaned copy, reverse it and compare the two. That works, but it needs extra memory for the copies.
+    - Instead, put one pointer at each end of the text and move them towards each other.
+    - A pointer on a space or a symbol moves on by one. When both stand on a letter or digit, the two must match.
+    - One mismatch is enough to answer false. If the pointers meet first, the text is a palindrome.
+  complexity:
+    time: O(n)
+    space: O(1)
+    why: Each turn of the loop moves at least one pointer inward or stops, so there are at most `n` turns. Only two positions are stored.
+  pitfalls:
+    - Skip only one character per turn. Then `left < right` is checked again before the next step, and a text made only of symbols can't push a pointer past the end.
+    - In a regular expression, `\w` also accepts the underscore, which is not a letter or a digit.
+
+exercises:
+  - id: python
+    label: Python
+    format: code
+    language: python
+    file: python.py
+    segments:
+      - lines: [1, 3]
+        title: Start at both ends
+        note: The loop runs while there are still two different characters to compare. A middle character needs no partner.
+      - lines: [4, 7]
+        title: Skip what doesn't count
+        note: '`isalnum` is true for letters and digits. Anything else is stepped over, first on the left, then on the right.'
+      - lines: [8, 9]
+        title: Compare the pair
+        note: Lowercase both sides so that capitals don't matter. One mismatch settles the answer.
+      - lines: [10, 13]
+        title: Close in on the middle
+        note: The pair matches, so move both pointers inward. If the loop ends without a mismatch, the text is a palindrome.
+  - id: javascript
+    label: JavaScript
+    format: code
+    language: javascript
+    file: javascript.js
+    segments:
+      - lines: [1, 2]
+        title: Decide what counts
+        note: JavaScript has no built-in check for letters and digits, so a small regular expression does it. The `i` flag accepts both cases.
+      - lines: [3, 5]
+        title: Start at both ends
+        note: The loop runs while there are still two different characters to compare. A middle character needs no partner.
+      - lines: [6, 9]
+        title: Skip what doesn't count
+        note: Spaces and symbols are stepped over, first on the left, then on the right.
+      - lines: [10, 11]
+        title: Compare the pair
+        note: Lowercase both sides so that capitals don't matter. One mismatch settles the answer.
+      - lines: [12, 18]
+        title: Close in on the middle
+        note: The pair matches, so move both pointers inward. If the loop ends without a mismatch, the text is a palindrome.
+  - id: java
+    label: Java
+    format: code
+    language: java
+    file: Solution.java
+    segments:
+      - lines: [1, 5]
+        title: Start at both ends
+        note: The loop runs while there are still two different characters to compare. A middle character needs no partner.
+      - lines: [6, 7]
+        title: Read the pair
+        note: Naming the two characters `a` and `b` keeps the checks below short.
+      - lines: [8, 11]
+        title: Skip what doesn't count
+        note: '`isLetterOrDigit` is false for spaces and symbols. They are stepped over, first on the left, then on the right.'
+      - lines: [12, 13]
+        title: Compare the pair
+        note: Lowercase both sides so that capitals don't matter. One mismatch settles the answer.
+      - lines: [14, 21]
+        title: Close in on the middle
+        note: The pair matches, so move both pointers inward. If the loop ends without a mismatch, the text is a palindrome.
