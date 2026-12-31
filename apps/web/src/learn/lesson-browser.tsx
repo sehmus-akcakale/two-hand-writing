@@ -15,15 +15,20 @@ import type { PackWithLessons } from './group.ts';
 import styles from './learn.module.css';
 import { exerciseHref, statusOf, type LessonStatus } from './lesson-status.ts';
 
+const NO_QUERY = new URLSearchParams();
+
 export function LessonBrowser({ groups }: { groups: readonly PackWithLessons[] }) {
   // The address is the only place that holds the filter: it survives a reload,
-  // the back button and a copied link.
-  const filter = readFilter(useSearchParams());
+  // the back button and a copied link. The edge makes one page for all filters,
+  // so the first render has none; `now` is null until then.
+  const params = useSearchParams();
+  const now = useNow();
+  const filter = readFilter(now === null ? NO_QUERY : params);
   // While typing, the box is ahead of the address by one render. Without its
   // own state the caret would jump.
-  const [search, setSearch] = useState(filter.q);
+  const [typed, setTyped] = useState<string | null>(null);
+  const search = typed ?? filter.q;
   const progress = useProgress();
-  const now = useNow();
 
   const all = useMemo(() => groups.flatMap((group) => group.lessons), [groups]);
   const topics = useMemo(
@@ -39,7 +44,7 @@ export function LessonBrowser({ groups }: { groups: readonly PackWithLessons[] }
     window.history.replaceState(null, '', query ? `?${query}` : window.location.pathname);
   };
   const clear = () => {
-    setSearch('');
+    setTyped('');
     change({ q: '', difficulty: '', topic: '' });
   };
 
@@ -68,7 +73,7 @@ export function LessonBrowser({ groups }: { groups: readonly PackWithLessons[] }
               maxLength={60}
               autoComplete="off"
               onChange={(event) => {
-                setSearch(event.target.value);
+                setTyped(event.target.value);
                 change({ q: event.target.value.trim() });
               }}
             />
