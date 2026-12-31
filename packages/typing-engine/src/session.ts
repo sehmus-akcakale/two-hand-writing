@@ -242,6 +242,7 @@ export class TypingSession {
       this.blocked = true;
       return;
     }
+    this.blocked = false;
     this.states[cell.index] = CellState.Wrong;
     this.typed.set(cell.index, typed);
     this.openMistakes += 1;

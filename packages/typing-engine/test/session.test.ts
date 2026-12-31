@@ -50,6 +50,14 @@ describe('TypingSession', () => {
     expect(session.getSnapshot()).toMatchObject({ finished: true, incorrect: 1 });
   });
 
+  it('is no longer blocked once the caret moves on, even with a wrong character', () => {
+    const session = new TypingSession(compileScript('abc', 'prose'), { errorPolicy: 'advance' });
+    session.insert('\n', 0);
+    expect(session.getSnapshot()).toMatchObject({ cursor: 0, blocked: true });
+    session.insert('x', 10);
+    expect(session.getSnapshot()).toMatchObject({ cursor: 1, blocked: false, openMistakes: 1 });
+  });
+
   it('does not finish on a mistake in the last line', () => {
     const session = new TypingSession(compileScript('ab', 'prose'), { errorPolicy: 'advance' });
     session.insert('ax', 0);
