@@ -2,7 +2,15 @@ import { expect, test } from '@playwright/test';
 
 /** Promises the edge makes: see "Caching" and "Security" in docs/architecture.md. */
 
-const PUBLIC_PAGES = ['/', '/learn', '/learn/two-sum', '/learn/two-sum?stage=fade', '/about'];
+const PUBLIC_PAGES = [
+  '/',
+  '/learn',
+  '/learn/two-sum',
+  '/learn/two-sum?stage=fade',
+  '/about',
+  '/account',
+  '/progress',
+];
 
 test('public pages are the same with and without a session', async ({ request }) => {
   const Cookie = 'thw=not-a-real-session; __Host-thw=not-a-real-session';
@@ -43,7 +51,7 @@ test('only the stage and exercise of a lesson reach the page, checked', async ({
 });
 
 test('personal responses are never cached', async ({ request }) => {
-  for (const path of ['/api/v1/me', '/progress', '/account']) {
+  for (const path of ['/api/v1/me', '/api/v1/me/progress', '/api/v1/me/stats']) {
     const response = await request.get(path);
     expect(response.headers()['cache-control'], path).toMatch(/no-store/);
   }

@@ -161,11 +161,11 @@ Why this works with one database and one API codebase:
 | Response             | Rule                                                                                                                    |
 | -------------------- | ----------------------------------------------------------------------------------------------------------------------- |
 | Hashed assets        | One year, immutable                                                                                                     |
-| Public pages         | nginx keeps them for 60 s and serves the old copy while refreshing or when `web` is down. A CDN may keep them for 5 min |
+| Pages                | nginx keeps them for 60 s and serves the old copy while refreshing or when `web` is down. A CDN may keep them for 5 min |
 | Public API responses | 60 s in browsers, 5 min shared, revalidated by `ETag`                                                                   |
-| Anything personal    | `private, no-store`                                                                                                     |
+| Personal API answers | `private, no-store`                                                                                                     |
 
-Personal data never enters a cached page: `web` does not read cookies, nginx removes them before passing the request on, and the browser loads `/me` separately. An end-to-end test compares pages with and without a session.
+`/progress` and `/account` are cached like all other pages. Rendering them for every visitor used most of the CPU in the load test. Personal data never enters a page: `web` does not read cookies, nginx removes them before passing the request on, and the browser loads `/me` separately. An end-to-end test compares pages with and without a session.
 
 ## Security
 

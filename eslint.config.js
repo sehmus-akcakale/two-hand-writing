@@ -52,6 +52,14 @@ export default tseslint.config(
           message: 'Raw HTML is not allowed. See ADR 0006.',
         },
       ],
+      'no-restricted-imports': [
+        'error',
+        {
+          name: 'next/headers',
+          importNames: ['cookies'],
+          message: 'Every page is cached for everyone. Load personal data in the browser.',
+        },
+      ],
     },
   },
   {
