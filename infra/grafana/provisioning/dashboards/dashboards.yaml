@@ -1,0 +1,9 @@
+apiVersion: 1
+providers:
+  # Edits in the browser cannot be saved; change the files in infra/grafana/dashboards.
+  - name: two-hand-writing
+    type: file
+    allowUiUpdates: false
+    updateIntervalSeconds: 30
+    options:
+      path: /etc/grafana/dashboards

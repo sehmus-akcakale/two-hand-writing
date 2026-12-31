@@ -1,0 +1,25 @@
+apiVersion: 1
+datasources:
+  - name: Prometheus
+    uid: prometheus
+    type: prometheus
+    access: proxy
+    url: http://prometheus:9090
+    isDefault: true
+    jsonData:
+      timeInterval: 15s
+      httpMethod: POST
+  - name: Loki
+    uid: loki
+    type: loki
+    access: proxy
+    url: http://loki:3100
+    jsonData:
+      maxLines: 500
+      # A request id in a log line links to every other line with the same id.
+      derivedFields:
+        - name: All lines of this request
+          matcherType: label
+          matcherRegex: request_id
+          url: /d/thw-logs/logs?var-request_id=$${__value.raw}
+          targetBlank: false

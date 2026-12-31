@@ -1,0 +1,93 @@
+# promtool test rules tests/*.yml (run in CI)
+rule_files: [../rules/slo.yml]
+evaluation_interval: 1m
+# Without it promtool picks an order, and an alert may see values that are a minute old.
+group_eval_order: [slo, slo-long, slo-alerts]
+
+tests:
+  - name: 5% errors at 10 requests a second page someone, and only while it lasts
+    interval: 1m
+    input_series:
+      - series: 'http_request_duration_seconds_count{job="api",instance="a",method="GET",route="/v1/me",status_class="2xx"}'
+        values: '0+600x240'
+      # Healthy for two hours, 30 failures a minute for one, healthy again.
+      - series: 'http_request_duration_seconds_count{job="api",instance="a",method="GET",route="/v1/me",status_class="5xx"}'
+        values: '0x120 30+30x59 1800x60'
+    promql_expr_test:
+      - expr: round(api:request_errors:ratio_rate5m, 0.0001)
+        eval_time: 170m
+        exp_samples: [{ labels: '{}', value: 0.0476 }]
+    alert_rule_test:
+      - alertname: ApiErrorsFast
+        eval_time: 119m
+        exp_alerts: []
+      - alertname: ApiErrorsFast
+        eval_time: 175m
+        exp_alerts:
+          - exp_labels: { severity: page }
+            exp_annotations:
+              summary: 4.23% of API requests failed in the last hour
+              description: At this speed the 30-day error budget is gone in two days.
+              runbook: docs/operations.md#apierrorsfast
+      # The hour still looks bad, the last five minutes do not.
+      - alertname: ApiErrorsFast
+        eval_time: 195m
+        exp_alerts: []
+
+  - name: a few errors on a quiet site do not page
+    interval: 1m
+    input_series:
+      - series: 'http_request_duration_seconds_count{job="api",method="GET",route="/v1/me",status_class="2xx"}'
+        values: '0+2x180'
+      - series: 'http_request_duration_seconds_count{job="api",method="GET",route="/v1/me",status_class="5xx"}'
+        values: '0+1x180'
+    alert_rule_test:
+      - { alertname: ApiErrorsFast, eval_time: 170m, exp_alerts: [] }
+      - { alertname: ApiErrorsHigh, eval_time: 170m, exp_alerts: [] }
+
+  - name: no errors yet means a ratio of 0, not a missing value
+    interval: 1m
+    input_series:
+      - series: 'http_request_duration_seconds_count{job="api",method="GET",route="/v1/me",status_class="2xx"}'
+        values: '0+600x30'
+    promql_expr_test:
+      - expr: api:request_errors:ratio_rate5m
+        eval_time: 20m
+        exp_samples: [{ labels: 'api:request_errors:ratio_rate5m', value: 0 }]
+
+  - name: 1% errors for hours page more slowly
+    interval: 1m
+    input_series:
+      - series: 'http_request_duration_seconds_count{job="api",method="GET",route="/v1/me",status_class="2xx"}'
+        values: '0+594x400'
+      - series: 'http_request_duration_seconds_count{job="api",method="GET",route="/v1/me",status_class="5xx"}'
+        values: '0+6x400'
+    alert_rule_test:
+      - { alertname: ApiErrorsFast, eval_time: 390m, exp_alerts: [] }
+      - alertname: ApiErrorsHigh
+        eval_time: 390m
+        exp_alerts:
+          - exp_labels: { severity: page }
+            exp_annotations:
+              summary: 1% of API requests failed in the last 6 hours
+              description: At this speed the 30-day error budget is gone in five days.
+              runbook: docs/operations.md#apierrorshigh
+
+  - name: a fifth of the finish calls slower than 300 ms page someone
+    interval: 1m
+    input_series:
+      - series: 'http_request_duration_seconds_count{job="api",method="POST",route="/v1/attempts/:id/finish",status_class="2xx"}'
+        values: '0+50x120'
+      - series: 'http_request_duration_seconds_bucket{job="api",method="POST",route="/v1/attempts/:id/finish",status_class="2xx",le="0.3"}'
+        values: '0+40x120'
+      # Fast refusals must not hide slow results.
+      - series: 'http_request_duration_seconds_count{job="api",method="POST",route="/v1/attempts/:id/finish",status_class="4xx"}'
+        values: '0+500x120'
+    alert_rule_test:
+      - alertname: FinishSlowFast
+        eval_time: 90m
+        exp_alerts:
+          - exp_labels: { severity: page }
+            exp_annotations:
+              summary: 20% of results took over 300 ms to save in the last hour
+              runbook: docs/operations.md#finishslowfast

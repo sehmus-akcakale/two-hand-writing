@@ -1,0 +1,488 @@
+# Two-Hand Writing. How to run it: docs/operations.md. Settings: docs/configuration.md.
+#
+#   npm run setup                                  secrets and .env, once
+#   docker compose up -d --build                   the site
+#   docker compose --profile monitoring up -d      plus metrics, logs and dashboards
+
+name: two-hand-writing
+
+# Every container: no privileges, read-only files, small logs, starts again after a crash.
+x-hardened: &hardened
+  restart: unless-stopped
+  read_only: true
+  cap_drop: [ALL]
+  security_opt: ['no-new-privileges:true']
+  logging:
+    driver: json-file
+    options:
+      max-size: 10m
+      max-file: '3'
+
+x-api-build: &api-build
+  context: .
+  dockerfile: apps/api/Dockerfile
+  args:
+    APP_VERSION: ${APP_VERSION:-dev}
+    GIT_COMMIT: ${GIT_COMMIT:-unknown}
+
+services:
+  # Site ------------------------------------------------------------------------
+
+  nginx:
+    <<: *hardened
+    image: nginx:1.30.9-alpine-slim
+    entrypoint: ['nginx', '-c', '/etc/nginx/site/nginx.conf', '-g', 'daemon off;']
+    command: []
+    user: '101:101'
+    ports:
+      - '127.0.0.1:${HTTP_PORT:-8080}:8080'
+    volumes:
+      - ./infra/nginx:/etc/nginx/site:ro
+    tmpfs:
+      # Holds the page cache. Counts towards the memory limit.
+      - /tmp:uid=101,gid=101,mode=0700,size=72m
+    networks: [edge, app]
+    depends_on:
+      web:
+        condition: service_healthy
+      api:
+        condition: service_healthy
+    healthcheck:
+      test: ['CMD', 'wget', '-q', '-O', '/dev/null', 'http://127.0.0.1:8081/status']
+      interval: 10s
+      timeout: 3s
+      retries: 3
+      start_period: 5s
+      start_interval: 1s
+    deploy:
+      resources:
+        limits: { cpus: '1.0', memory: 128m, pids: 32 }
+
+  web:
+    <<: *hardened
+    image: two-hand-writing/web:${APP_VERSION:-dev}
+    build:
+      context: .
+      dockerfile: apps/web/Dockerfile
+      args:
+        APP_VERSION: ${APP_VERSION:-dev}
+        GIT_COMMIT: ${GIT_COMMIT:-unknown}
+    environment:
+      API_INTERNAL_URL: http://api:4000
+      PUBLIC_ORIGIN: ${PUBLIC_ORIGIN:-http://localhost:${HTTP_PORT:-8080}}
+      NODE_OPTIONS: --max-old-space-size=176
+    tmpfs:
+      - /tmp:uid=1000,gid=1000,mode=0700,size=16m
+    networks: [app]
+    stop_grace_period: 20s
+    deploy:
+      replicas: 2
+      resources:
+        limits: { cpus: '1.0', memory: 256m, pids: 64 }
+
+  api:
+    <<: *hardened
+    image: two-hand-writing/api:${APP_VERSION:-dev}
+    build: *api-build
+    environment:
+      PUBLIC_ORIGIN: ${PUBLIC_ORIGIN:-http://localhost:${HTTP_PORT:-8080}}
+      DATABASE_HOST: postgres
+      DATABASE_NAME: thw
+      DATABASE_USER: thw_app
+      DATABASE_PASSWORD_FILE: /run/secrets/postgres_app_password
+      DATABASE_POOL_MAX: '10'
+      VALKEY_URL: redis://valkey:6379
+      TICKET_SECRETS_FILE: /run/secrets/ticket_secrets
+      TRUSTED_PROXY_HOPS: '1'
+      LOG_LEVEL: ${LOG_LEVEL:-info}
+      # Password hashing needs memory outside the JavaScript heap: 4 x 19 MiB.
+      NODE_OPTIONS: --max-old-space-size=112
+    secrets: [postgres_app_password, ticket_secrets]
+    tmpfs:
+      - /tmp:uid=1000,gid=1000,mode=0700,size=16m
+    networks: [app, data]
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+      valkey:
+        condition: service_healthy
+    stop_grace_period: 20s
+    deploy:
+      replicas: 2
+      resources:
+        limits: { cpus: '1.0', memory: 240m, pids: 64 }
+
+  # Runs once per release: schema, password of thw_app, content import. Safe to repeat.
+  migrate:
+    <<: *hardened
+    image: two-hand-writing/api:${APP_VERSION:-dev}
+    build: *api-build
+    command: ['node', 'dist/migrate.js']
+    restart: 'no'
+    environment:
+      DATABASE_HOST: postgres
+      DATABASE_NAME: thw
+      DATABASE_USER: thw_owner
+      DATABASE_PASSWORD_FILE: /run/secrets/postgres_owner_password
+      APP_DATABASE_PASSWORD_FILE: /run/secrets/postgres_app_password
+    secrets: [postgres_owner_password, postgres_app_password]
+    tmpfs:
+      - /tmp:uid=1000,gid=1000,mode=0700,size=16m
+    networks: [data]
+    healthcheck:
+      disable: true
+    depends_on:
+      postgres:
+        condition: service_healthy
+    deploy:
+      resources:
+        limits: { cpus: '1.0', memory: 256m, pids: 64 }
+
+  # Data ------------------------------------------------------------------------
+
+  postgres:
+    <<: *hardened
+    image: postgres:18.7-alpine3.25
+    command: ['postgres', '-c', 'config_file=/etc/postgresql/postgresql.conf']
+    user: '70:70'
+    environment:
+      POSTGRES_DB: thw
+      POSTGRES_USER: thw_owner
+      POSTGRES_PASSWORD_FILE: /run/secrets/postgres_owner_password
+      # Built-in locale: sorting never changes when the base image does. Without a password only
+      # over the socket, which exists only inside this container (backups use it).
+      POSTGRES_INITDB_ARGS: >-
+        --locale-provider=builtin --builtin-locale=C.UTF-8 --encoding=UTF8
+        --auth-local=trust --auth-host=scram-sha-256
+    secrets: [postgres_owner_password, postgres_monitor_password]
+    volumes:
+      # PostgreSQL 18 images keep data in a subfolder per major version: mount the parent.
+      - postgres-data:/var/lib/postgresql
+      - ./infra/postgres/postgresql.conf:/etc/postgresql/postgresql.conf:ro
+      - ./infra/postgres/init:/docker-entrypoint-initdb.d:ro
+    tmpfs:
+      - /var/run/postgresql:uid=70,gid=70,mode=0750,size=1m
+      - /tmp:uid=70,gid=70,mode=0700,size=16m
+    shm_size: 192m
+    networks: [data]
+    stop_grace_period: 60s
+    healthcheck:
+      # Over TCP: during the first start PostgreSQL answers on the socket before it is ready.
+      test: ['CMD', 'pg_isready', '-q', '-h', '127.0.0.1', '-U', 'thw_owner', '-d', 'thw']
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 60s
+      start_interval: 1s
+    deploy:
+      resources:
+        limits: { cpus: '2.0', memory: 384m, pids: 160 }
+
+  # Shared counters for rate limits. Nothing here needs to survive a restart.
+  valkey:
+    <<: *hardened
+    image: valkey/valkey:9.2.2-alpine
+    entrypoint: ['valkey-server']
+    command:
+      - --save
+      - ''
+      - --appendonly
+      - 'no'
+      - --maxmemory
+      - 32mb
+      - --maxmemory-policy
+      - volatile-ttl
+      - --protected-mode
+      - 'no'
+    user: '999:1000'
+    tmpfs:
+      - /data:uid=999,gid=1000,mode=0700,size=1m
+    networks: [data]
+    healthcheck:
+      test: ['CMD', 'valkey-cli', 'ping']
+      interval: 10s
+      timeout: 3s
+      retries: 3
+      start_period: 10s
+      start_interval: 1s
+    deploy:
+      resources:
+        limits: { cpus: '0.5', memory: 64m, pids: 32 }
+
+  # Metrics and alerts (profile "monitoring") -------------------------------------
+
+  prometheus:
+    <<: *hardened
+    image: prom/prometheus:v3.13.7-distroless
+    profiles: [monitoring]
+    command:
+      - --config.file=/etc/prometheus/prometheus.yml
+      - --storage.tsdb.path=/prometheus
+      # The error budget covers 30 days, so the data must too. Whichever limit comes first.
+      - --storage.tsdb.retention.time=31d
+      - --storage.tsdb.retention.size=1GB
+      - --web.enable-lifecycle
+    user: '65532:65532'
+    environment:
+      GOMEMLIMIT: 270MiB
+    ports:
+      - '127.0.0.1:${PROMETHEUS_PORT:-9091}:9090'
+    volumes:
+      - ./infra/prometheus:/etc/prometheus:ro
+      - prometheus-data:/prometheus
+    # "app" to reach the metrics ports of nginx, web and api.
+    networks: [monitoring, app]
+    healthcheck:
+      test: ['CMD', 'promtool', 'check', 'healthy', '--url=http://127.0.0.1:9090']
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 30s
+      start_interval: 2s
+    deploy:
+      resources:
+        limits: { cpus: '1.0', memory: 320m, pids: 64 }
+
+  alertmanager:
+    <<: *hardened
+    image: prom/alertmanager:v0.35.1
+    profiles: [monitoring]
+    command:
+      - --config.file=/etc/alertmanager/alertmanager.yml
+      - --storage.path=/alertmanager
+      - --cluster.listen-address=
+    user: '65534:65534'
+    environment:
+      GOMEMLIMIT: 40MiB
+    volumes:
+      - ./infra/alertmanager:/etc/alertmanager:ro
+      - alertmanager-data:/alertmanager
+    networks: [monitoring]
+    healthcheck:
+      test: ['CMD', 'wget', '-q', '-O', '/dev/null', 'http://127.0.0.1:9093/-/healthy']
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+      start_interval: 1s
+    deploy:
+      resources:
+        limits: { cpus: '0.25', memory: 48m, pids: 32 }
+
+  postgres-exporter:
+    <<: *hardened
+    image: prometheuscommunity/postgres-exporter:v0.21.1
+    profiles: [monitoring]
+    command:
+      - --config.file=
+      - --datasource.uri=postgres:5432/thw?sslmode=disable
+      - --datasource.pass-file=/run/secrets/postgres_monitor_password
+      - --collector.stat_statements
+      - --collector.long_running_transactions
+      - --collector.stat_activity_autovacuum
+    user: '65534:65534'
+    environment:
+      # There is no flag for the name, only for a file with it.
+      DATA_SOURCE_USER: thw_monitor
+      GOMEMLIMIT: 28MiB
+    secrets: [postgres_monitor_password]
+    networks: [monitoring, data]
+    healthcheck:
+      test: ['CMD', 'wget', '-q', '-O', '/dev/null', 'http://127.0.0.1:9187/']
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+      start_interval: 1s
+    deploy:
+      resources:
+        limits: { cpus: '0.25', memory: 32m, pids: 32 }
+
+  # No health check: the image holds nothing but the exporter. Prometheus watches it.
+  redis-exporter:
+    <<: *hardened
+    image: oliver006/redis_exporter:v1.101.1
+    profiles: [monitoring]
+    user: '59000:59000'
+    environment:
+      REDIS_ADDR: redis://valkey:6379
+      GOMEMLIMIT: 24MiB
+    networks: [monitoring, data]
+    deploy:
+      resources:
+        limits: { cpus: '0.25', memory: 32m, pids: 32 }
+
+  # Logs (profile "monitoring") ---------------------------------------------------
+
+  loki:
+    <<: *hardened
+    image: grafana/loki:3.7.11
+    profiles: [monitoring]
+    command: ['-config.file=/etc/loki/config.yaml']
+    user: '10001:10001'
+    environment:
+      GOMEMLIMIT: 215MiB
+    volumes:
+      - ./infra/loki:/etc/loki:ro
+      - loki-data:/loki
+    tmpfs:
+      - /tmp:uid=10001,gid=10001,mode=0700,size=16m
+    networks: [monitoring]
+    deploy:
+      resources:
+        limits: { cpus: '1.0', memory: 256m, pids: 64 }
+
+  alloy:
+    <<: *hardened
+    image: grafana/alloy:v1.23.0-distroless
+    profiles: [monitoring]
+    command:
+      - run
+      - /etc/alloy/config.alloy
+      - --storage.path=/var/lib/alloy/data
+      - --server.http.listen-addr=0.0.0.0:12345
+      - --disable-reporting
+    user: '473:473'
+    environment:
+      GOMEMLIMIT: 190MiB
+    volumes:
+      - ./infra/alloy:/etc/alloy:ro
+      # Remembers how far each log was read.
+      - alloy-data:/var/lib/alloy/data
+    tmpfs:
+      - /tmp:uid=473,gid=473,mode=0700,size=16m
+    networks: [monitoring, docker-socket]
+    depends_on:
+      docker-socket-proxy:
+        condition: service_healthy
+    deploy:
+      resources:
+        limits: { cpus: '0.5', memory: 224m, pids: 64 }
+
+  # The Docker socket equals root on the host. This proxy lets Alloy, and only Alloy, list
+  # containers and read their logs, and nothing else.
+  docker-socket-proxy:
+    <<: *hardened
+    image: wollomatic/socket-proxy:1.14.0
+    profiles: [monitoring]
+    command:
+      - -listenip=0.0.0.0
+      - -allowfrom=alloy
+      - -allowhealthcheck
+      - -logjson
+      - -shutdowngracetime=5
+      # Exactly what Alloy was seen to ask for. It reads the API version from /_ping.
+      - -allowHEAD=/_ping
+      - -allowGET=/v1\.[0-9]{1,2}/(networks|containers/(json|[a-f0-9]{64}/(json|logs)))
+    # Group that owns the socket: 0 on Docker Desktop; `npm run setup` looks it up on Linux.
+    user: '65534:${DOCKER_GID:-0}'
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock:ro
+    networks: [docker-socket]
+    healthcheck:
+      test: ['CMD', '/healthcheck']
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 5s
+      start_interval: 1s
+    deploy:
+      resources:
+        limits: { cpus: '0.25', memory: 24m, pids: 32 }
+
+  # Dashboards come from infra/grafana. Nothing is kept: a restart gives a clean copy with the
+  # password from the secret.
+  grafana:
+    <<: *hardened
+    image: grafana/grafana:13.4.1
+    profiles: [monitoring]
+    user: '472:0'
+    ports:
+      - '127.0.0.1:${GRAFANA_PORT:-3001}:3000'
+    environment:
+      GF_SECURITY_ADMIN_PASSWORD__FILE: /run/secrets/grafana_admin_password
+      GF_AUTH_ANONYMOUS_ENABLED: 'false'
+      GF_USERS_ALLOW_SIGN_UP: 'false'
+      GF_ANALYTICS_REPORTING_ENABLED: 'false'
+      GF_ANALYTICS_CHECK_FOR_UPDATES: 'false'
+      GF_ANALYTICS_CHECK_FOR_PLUGIN_UPDATES: 'false'
+      GF_ANALYTICS_FEEDBACK_LINKS_ENABLED: 'false'
+      GF_SECURITY_DISABLE_GRAVATAR: 'true'
+      GF_NEWS_NEWS_FEED_ENABLED: 'false'
+      GF_PLUGINS_PREINSTALL_DISABLED: 'true'
+      GF_PLUGINS_PLUGIN_ADMIN_ENABLED: 'false'
+      GF_DASHBOARDS_DEFAULT_HOME_DASHBOARD_PATH: /etc/grafana/dashboards/service-health.json
+      GF_LOG_CONSOLE_FORMAT: json
+      GOMEMLIMIT: 310MiB
+    secrets: [grafana_admin_password]
+    volumes:
+      - ./infra/grafana/provisioning:/etc/grafana/provisioning:ro
+      - ./infra/grafana/dashboards:/etc/grafana/dashboards:ro
+    tmpfs:
+      - /var/lib/grafana:uid=472,gid=0,mode=0700,size=64m
+      - /tmp:uid=472,gid=0,mode=0700,size=16m
+    networks: [monitoring]
+    healthcheck:
+      test: ['CMD', 'wget', '-q', '-O', '/dev/null', 'http://127.0.0.1:3000/api/health']
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 90s
+      start_interval: 2s
+    deploy:
+      resources:
+        limits: { cpus: '1.0', memory: 384m, pids: 128 }
+
+  # Load tests (profile "load"), see docs/operations.md -----------------------------
+
+  k6:
+    <<: *hardened
+    image: grafana/k6:2.4.0
+    profiles: [load]
+    restart: 'no'
+    user: '12345:12345'
+    environment:
+      BASE_URL: http://nginx:8080
+      PUBLIC_ORIGIN: ${PUBLIC_ORIGIN:-http://localhost:${HTTP_PORT:-8080}}
+      K6_NO_USAGE_REPORT: 'true'
+    volumes:
+      - ./load:/load:ro
+    tmpfs:
+      - /tmp:uid=12345,gid=12345,mode=0700,size=64m
+      - /home/k6:uid=12345,gid=12345,mode=0700,size=16m
+    networks: [edge]
+    working_dir: /load
+    command: ['run', 'smoke.js']
+    deploy:
+      resources:
+        limits: { cpus: '2.0', memory: 512m, pids: 64 }
+
+# "app", "data" and "docker-socket" have no way out to the internet.
+networks:
+  edge:
+  app:
+    internal: true
+  data:
+    internal: true
+  monitoring:
+  docker-socket:
+    internal: true
+
+volumes:
+  postgres-data:
+  prometheus-data:
+  alertmanager-data:
+  loki-data:
+  alloy-data:
+
+secrets:
+  postgres_owner_password:
+    file: ./infra/secrets/postgres_owner_password
+  postgres_app_password:
+    file: ./infra/secrets/postgres_app_password
+  postgres_monitor_password:
+    file: ./infra/secrets/postgres_monitor_password
+  ticket_secrets:
+    file: ./infra/secrets/ticket_secrets
+  grafana_admin_password:
+    file: ./infra/secrets/grafana_admin_password

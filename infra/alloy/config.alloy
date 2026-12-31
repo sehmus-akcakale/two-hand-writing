@@ -1,0 +1,85 @@
+// Sends the logs of this Compose project to Loki, and measures free disk space.
+
+logging {
+  level  = "warn"
+  format = "json"
+}
+
+// Through a proxy that allows three read-only calls. See docker-socket-proxy in compose.yaml.
+discovery.docker "project" {
+  host             = "tcp://docker-socket-proxy:2375"
+  refresh_interval = "10s"
+
+  filter {
+    name   = "label"
+    values = ["com.docker.compose.project=two-hand-writing"]
+  }
+}
+
+discovery.relabel "project" {
+  targets = discovery.docker.project.targets
+
+  rule {
+    source_labels = ["__meta_docker_container_label_com_docker_compose_service"]
+    target_label  = "service"
+  }
+}
+
+loki.source.docker "project" {
+  host       = "tcp://docker-socket-proxy:2375"
+  targets    = discovery.relabel.project.output
+  forward_to = [loki.process.project.receiver]
+}
+
+// Labels are only "service" and "level": every extra value would start a new stream.
+loki.process "project" {
+  // For lines that do not name a level. A level found below replaces it.
+  stage.static_labels {
+    values = { level = "info" }
+  }
+
+  // Our services and nginx write JSON.
+  stage.json {
+    expressions = { level = "", request_id = "" }
+  }
+
+  // The others: "level=warn", "[error]" (nginx itself), "ERROR:" (PostgreSQL).
+  stage.match {
+    selector = "{service!=\"\"} !~ \"^\\\\{\""
+
+    stage.regex {
+      expression = "(?:level=|\\[|\\b)(?P<level>(?i:debug|info|notice|warn|warning|error|crit|alert|emerg|fatal|panic|log))(?:\\]|:|\\s)"
+    }
+  }
+
+  stage.template {
+    source   = "level"
+    template = "{{ $l := ToLower .Value }}{{ if or (eq $l \"warn\") (eq $l \"warning\") }}warn{{ else if or (eq $l \"error\") (eq $l \"crit\") (eq $l \"alert\") (eq $l \"emerg\") (eq $l \"fatal\") (eq $l \"panic\") }}error{{ else if or (eq $l \"debug\") (eq $l \"trace\") }}debug{{ else }}info{{ end }}"
+  }
+
+  stage.labels {
+    values = { level = "" }
+  }
+
+  stage.structured_metadata {
+    values = { request_id = "" }
+  }
+
+  forward_to = [loki.write.local.receiver]
+}
+
+loki.write "local" {
+  endpoint {
+    url = "http://loki:3100/loki/api/v1/push"
+  }
+}
+
+// The volume of this container is on the same disk as all other Docker volumes. Prometheus
+// reads the result from Alloy's own port.
+prometheus.exporter.unix "disk" {
+  set_collectors = ["filesystem"]
+
+  filesystem {
+    mount_points_exclude = "^/($|etc/|proc|sys|dev|tmp|run)"
+  }
+}

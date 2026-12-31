@@ -1,0 +1,128 @@
+rule_files: [../rules/alerts.yml]
+evaluation_interval: 1m
+
+tests:
+  - name: a service is down when its last copy is gone, not when one of two is
+    interval: 1m
+    input_series:
+      - { series: 'up{job="api",instance="a"}', values: '1x10 _x30' }
+      - { series: 'up{job="api",instance="b"}', values: '1x20 0x5 _x20' }
+      - { series: 'up{job="web",instance="c"}', values: '1x50' }
+      - { series: 'up{job="nginx",instance="d"}', values: '1x50' }
+      - { series: 'pg_up', values: '1x50' }
+    alert_rule_test:
+      - { alertname: ServiceDown, eval_time: 18m, exp_alerts: [] }
+      - { alertname: PostgresDown, eval_time: 18m, exp_alerts: [] }
+      - alertname: ServiceDown
+        eval_time: 23m
+        exp_alerts: &api-down
+          - exp_labels: { severity: page, job: api }
+            exp_annotations:
+              summary: No copy of api answers
+              runbook: docs/operations.md#servicedown
+      - { alertname: ServiceDown, eval_time: 40m, exp_alerts: *api-down }
+
+  - name: databases
+    interval: 1m
+    input_series:
+      - { series: 'pg_up', values: '1x5 0x20' }
+      - { series: 'thw_valkey_up{instance="a"}', values: '1x30' }
+      - { series: 'thw_valkey_up{instance="b"}', values: '1x5 0x25' }
+      - { series: 'pg_stat_activity_count{state="active"}', values: '30x30' }
+      - { series: 'pg_stat_activity_count{state="idle"}', values: '40x30' }
+      - { series: 'pg_settings_max_connections', values: '80x30' }
+      - { series: 'thw_db_pool_connections{instance="a",state="waiting"}', values: '0x5 4x25' }
+      - { series: 'thw_db_pool_connections{instance="a",state="total"}', values: '10x30' }
+    alert_rule_test:
+      - alertname: PostgresDown
+        eval_time: 10m
+        exp_alerts:
+          - exp_labels: { severity: page }
+            exp_annotations:
+              summary: PostgreSQL does not answer
+              runbook: docs/operations.md#postgresdown
+      - alertname: ValkeyDown
+        eval_time: 15m
+        exp_alerts:
+          - exp_labels: { severity: ticket }
+            exp_annotations:
+              summary: Valkey is not reachable, so rate limits are not shared between API copies
+              runbook: docs/operations.md#valkeydown
+      - alertname: PostgresConnectionsHigh
+        eval_time: 10m
+        exp_alerts:
+          - exp_labels: { severity: ticket }
+            exp_annotations:
+              summary: 87.5% of the PostgreSQL connections are in use
+              runbook: docs/operations.md#postgresconnectionshigh
+      - alertname: DatabasePoolWaiting
+        eval_time: 20m
+        exp_alerts:
+          - exp_labels: { severity: ticket, instance: a, state: waiting }
+            exp_annotations:
+              summary: Requests at a wait for a database connection
+              runbook: docs/operations.md#databasepoolwaiting
+
+  - name: partitions run out
+    interval: 5m
+    input_series:
+      - { series: 'thw_attempt_partitions_ahead{instance="a"}', values: '3x5 1x10' }
+      - { series: 'thw_attempt_partitions_ahead{instance="b"}', values: '3x5 1x10' }
+    alert_rule_test:
+      - { alertname: AttemptPartitionsLow, eval_time: 25m, exp_alerts: [] }
+      - alertname: AttemptPartitionsLow
+        eval_time: 60m
+        exp_alerts:
+          - exp_labels: { severity: page }
+            exp_annotations:
+              summary: Only 1 future months have a partition; without one, results cannot be saved
+              runbook: docs/operations.md#attemptpartitionslow
+
+  - name: restarts and disk
+    interval: 1m
+    input_series:
+      - {
+          series: 'process_start_time_seconds{job="api",instance="a"}',
+          values: '100x5 400x5 700x5 1000x30',
+        }
+      - { series: 'process_start_time_seconds{job="web",instance="b"}', values: '100x5 400x40' }
+      - { series: 'node_filesystem_avail_bytes{job="disk",mountpoint="/data"}', values: '5x40' }
+      - { series: 'node_filesystem_size_bytes{job="disk",mountpoint="/data"}', values: '100x40' }
+    alert_rule_test:
+      - alertname: ProcessRestarting
+        eval_time: 20m
+        exp_alerts:
+          - exp_labels: { severity: ticket, job: api, instance: a }
+            exp_annotations:
+              summary: api at a restarted 3 times in 30 minutes
+              runbook: docs/operations.md#processrestarting
+      - alertname: DiskSpaceLow
+        eval_time: 30m
+        exp_alerts:
+          - exp_labels: { severity: page, job: disk, mountpoint: /data }
+            exp_annotations:
+              summary: Only 5% of the disk with the Docker volumes is free
+              runbook: docs/operations.md#diskspacelow
+
+  - name: browser errors above three times the usual, and pages that fail
+    interval: 1m
+    input_series:
+      - { series: 'thw_client_errors_total{route="lesson"}', values: '0+1x90 100+10x30' }
+      - { series: 'web_request_errors_total{kind="api"}', values: '0x90 5+5x30' }
+      - { series: 'web_request_errors_total{kind="render"}', values: '0x120' }
+    alert_rule_test:
+      - { alertname: ClientErrorSpike, eval_time: 85m, exp_alerts: [] }
+      - alertname: ClientErrorSpike
+        eval_time: 115m
+        exp_alerts:
+          - exp_labels: { severity: ticket }
+            exp_annotations:
+              summary: Browsers reported 100 JavaScript errors in 10 minutes
+              runbook: docs/operations.md#clienterrorspike
+      - alertname: PagesFailing
+        eval_time: 115m
+        exp_alerts:
+          - exp_labels: { severity: ticket, kind: api }
+            exp_annotations:
+              summary: 50 pages could not be rendered in 10 minutes (api)
+              runbook: docs/operations.md#pagesfailing

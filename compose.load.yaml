@@ -1,0 +1,11 @@
+# Load tests only: every virtual user counts as a separate visitor, so the normal rate
+# limits stay on and are not hit. Never use this file for a site that others can reach.
+#
+#   docker compose -f compose.yaml -f compose.load.yaml up -d nginx
+#   docker compose -f compose.yaml -f compose.load.yaml run --rm k6 run journey.js
+#   docker compose up -d nginx        # back to normal
+
+services:
+  nginx:
+    volumes:
+      - ./infra/nginx/client-address.load.conf:/etc/nginx/site/client-address.conf:ro

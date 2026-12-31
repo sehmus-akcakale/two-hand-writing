@@ -1,0 +1,19 @@
+# Nothing is sent to the builder unless it is listed here, so secrets, .env, .git and local
+# files cannot end up in an image by accident.
+*
+!package.json
+!package-lock.json
+!tsconfig.base.json
+!packages
+!apps
+!content
+
+**/node_modules
+**/dist
+**/.next
+**/test
+**/dev
+**/coverage
+**/*.tsbuildinfo
+**/.env*
+**/*.log

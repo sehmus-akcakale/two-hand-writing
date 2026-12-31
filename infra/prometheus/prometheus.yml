@@ -1,0 +1,52 @@
+# Metric names and labels: docs/configuration.md.
+global:
+  scrape_interval: 15s
+  evaluation_interval: 15s
+
+rule_files:
+  - rules/*.yml
+
+alerting:
+  alertmanagers:
+    - static_configs:
+        - targets: ['alertmanager:9093']
+
+scrape_configs:
+  # Docker's DNS returns every replica, so scaling needs no change here. A stopped replica
+  # disappears instead of turning to up=0; the ServiceDown alert takes that into account.
+  - job_name: api
+    dns_sd_configs: [{ names: [api], type: A, port: 9464, refresh_interval: 15s }]
+  - job_name: web
+    dns_sd_configs: [{ names: [web], type: A, port: 9464, refresh_interval: 15s }]
+  - job_name: nginx
+    dns_sd_configs: [{ names: [nginx], type: A, port: 8081, refresh_interval: 15s }]
+
+  - job_name: postgres
+    static_configs: [{ targets: ['postgres-exporter:9187'] }]
+  - job_name: valkey
+    static_configs: [{ targets: ['redis-exporter:9121'] }]
+
+  # Free space on the disk that holds Docker's volumes, measured by Alloy.
+  - job_name: disk
+    metrics_path: /api/v0/component/prometheus.exporter.unix.disk/metrics
+    static_configs: [{ targets: ['alloy:12345'] }]
+
+  # The monitoring itself. Only what is used: these export thousands of series.
+  - job_name: prometheus
+    static_configs: [{ targets: ['127.0.0.1:9090'] }]
+    metric_relabel_configs: &keep-own
+      - source_labels: [__name__]
+        regex: process_.+|prometheus_(tsdb_head_series|notifications_dropped_total|rule_evaluation_failures_total)|alertmanager_notifications_failed_total|loki_(distributor_lines_received_total|discarded_samples_total)|loki_source_docker_target_.+
+        action: keep
+  - job_name: alertmanager
+    static_configs: [{ targets: ['alertmanager:9093'] }]
+    metric_relabel_configs: *keep-own
+  - job_name: loki
+    static_configs: [{ targets: ['loki:3100'] }]
+    metric_relabel_configs: *keep-own
+  - job_name: alloy
+    static_configs: [{ targets: ['alloy:12345'] }]
+    metric_relabel_configs: *keep-own
+  - job_name: grafana
+    static_configs: [{ targets: ['grafana:3000'] }]
+    metric_relabel_configs: *keep-own

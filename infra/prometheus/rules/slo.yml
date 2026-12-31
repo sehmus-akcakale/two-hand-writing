@@ -1,0 +1,109 @@
+# Targets (docs/architecture.md): 99.9% of API requests succeed, and 99% of finish calls take
+# under 300 ms, both over 30 days. Health checks are not in this metric.
+#
+# Longer windows add up the 5-minute rates. That is cheap over 30 days, and it survives
+# replicas coming and going.
+groups:
+  - name: slo
+    rules:
+      - record: api:requests:rate5m
+        expr: sum(rate(http_request_duration_seconds_count{job="api"}[5m]))
+      - record: api:request_errors:rate5m
+        expr: sum(rate(http_request_duration_seconds_count{job="api",status_class="5xx"}[5m])) or api:requests:rate5m * 0
+      - record: api:finishes:rate5m
+        expr: sum(rate(http_request_duration_seconds_count{job="api",route="/v1/attempts/:id/finish",status_class="2xx"}[5m]))
+      - record: api:finishes_slow:rate5m
+        expr: |
+          api:finishes:rate5m
+          - sum(rate(http_request_duration_seconds_bucket{job="api",route="/v1/attempts/:id/finish",status_class="2xx",le="0.3"}[5m]))
+
+      # Share of requests that failed. No value while there are no requests.
+      - record: api:request_errors:ratio_rate5m
+        expr: api:request_errors:rate5m / (api:requests:rate5m > 0)
+      - record: api:request_errors:ratio_rate30m
+        expr: sum_over_time(api:request_errors:rate5m[30m]) / (sum_over_time(api:requests:rate5m[30m]) > 0)
+      - record: api:request_errors:ratio_rate1h
+        expr: sum_over_time(api:request_errors:rate5m[1h]) / (sum_over_time(api:requests:rate5m[1h]) > 0)
+      - record: api:request_errors:ratio_rate6h
+        expr: sum_over_time(api:request_errors:rate5m[6h]) / (sum_over_time(api:requests:rate5m[6h]) > 0)
+
+      # Share of finish calls over 300 ms.
+      - record: api:finishes_slow:ratio_rate5m
+        expr: api:finishes_slow:rate5m / (api:finishes:rate5m > 0)
+      - record: api:finishes_slow:ratio_rate30m
+        expr: sum_over_time(api:finishes_slow:rate5m[30m]) / (sum_over_time(api:finishes:rate5m[30m]) > 0)
+      - record: api:finishes_slow:ratio_rate1h
+        expr: sum_over_time(api:finishes_slow:rate5m[1h]) / (sum_over_time(api:finishes:rate5m[1h]) > 0)
+      - record: api:finishes_slow:ratio_rate6h
+        expr: sum_over_time(api:finishes_slow:rate5m[6h]) / (sum_over_time(api:finishes:rate5m[6h]) > 0)
+
+  - name: slo-long
+    interval: 2m
+    rules:
+      - record: api:request_errors:ratio_rate3d
+        expr: sum_over_time(api:request_errors:rate5m[3d]) / (sum_over_time(api:requests:rate5m[3d]) > 0)
+      - record: api:request_errors:ratio_rate30d
+        expr: sum_over_time(api:request_errors:rate5m[30d]) / (sum_over_time(api:requests:rate5m[30d]) > 0)
+      - record: api:finishes_slow:ratio_rate3d
+        expr: sum_over_time(api:finishes_slow:rate5m[3d]) / (sum_over_time(api:finishes:rate5m[3d]) > 0)
+      - record: api:finishes_slow:ratio_rate30d
+        expr: sum_over_time(api:finishes_slow:rate5m[30d]) / (sum_over_time(api:finishes:rate5m[30d]) > 0)
+
+  # Burn rate = how many times faster than allowed the 30-day budget is used. The long window
+  # shows that it matters, the short one that it is still happening. The minimum number of
+  # requests keeps a handful of errors on a quiet night from waking anyone.
+  - name: slo-alerts
+    rules:
+      - alert: ApiErrorsFast
+        expr: |
+          api:request_errors:ratio_rate1h > 14.4 * 0.001
+          and api:request_errors:ratio_rate5m > 14.4 * 0.001
+          and avg_over_time(api:requests:rate5m[1h]) * 3600 > 500
+        for: 2m
+        labels: { severity: page }
+        annotations:
+          summary: '{{ $value | humanizePercentage }} of API requests failed in the last hour'
+          description: At this speed the 30-day error budget is gone in two days.
+          runbook: docs/operations.md#apierrorsfast
+      - alert: ApiErrorsHigh
+        expr: |
+          api:request_errors:ratio_rate6h > 6 * 0.001
+          and api:request_errors:ratio_rate30m > 6 * 0.001
+          and avg_over_time(api:requests:rate5m[6h]) * 6 * 3600 > 1500
+        for: 5m
+        labels: { severity: page }
+        annotations:
+          summary: '{{ $value | humanizePercentage }} of API requests failed in the last 6 hours'
+          description: At this speed the 30-day error budget is gone in five days.
+          runbook: docs/operations.md#apierrorshigh
+      - alert: ApiErrorsSlow
+        expr: |
+          api:request_errors:ratio_rate3d > 0.001
+          and api:request_errors:ratio_rate6h > 0.001
+          and avg_over_time(api:requests:rate5m[3d]) * 3 * 86400 > 10000
+        for: 1h
+        labels: { severity: ticket }
+        annotations:
+          summary: '{{ $value | humanizePercentage }} of API requests failed in the last 3 days'
+          description: The 30-day error budget will not last the month.
+          runbook: docs/operations.md#apierrorsslow
+      - alert: FinishSlowFast
+        expr: |
+          api:finishes_slow:ratio_rate1h > 14.4 * 0.01
+          and api:finishes_slow:ratio_rate5m > 14.4 * 0.01
+          and avg_over_time(api:finishes:rate5m[1h]) * 3600 > 100
+        for: 2m
+        labels: { severity: page }
+        annotations:
+          summary: '{{ $value | humanizePercentage }} of results took over 300 ms to save in the last hour'
+          runbook: docs/operations.md#finishslowfast
+      - alert: FinishSlow
+        expr: |
+          api:finishes_slow:ratio_rate6h > 6 * 0.01
+          and api:finishes_slow:ratio_rate30m > 6 * 0.01
+          and avg_over_time(api:finishes:rate5m[6h]) * 6 * 3600 > 300
+        for: 5m
+        labels: { severity: ticket }
+        annotations:
+          summary: '{{ $value | humanizePercentage }} of results took over 300 ms to save in the last 6 hours'
+          runbook: docs/operations.md#finishslow

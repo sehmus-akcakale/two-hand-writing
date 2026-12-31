@@ -1,0 +1,94 @@
+# "page": people notice, act now. "ticket": act this week. Meaning and first steps of each
+# alert: docs/operations.md.
+groups:
+  - name: services
+    rules:
+      # absent() on purpose: a stopped container vanishes from DNS and has no up=0 series.
+      - alert: ServiceDown
+        expr: |
+          label_replace(absent(up{job="api"} == 1), "job", "api", "", "")
+          or label_replace(absent(up{job="web"} == 1), "job", "web", "", "")
+          or label_replace(absent(up{job="nginx"} == 1), "job", "nginx", "", "")
+        for: 1m
+        labels: { severity: page }
+        annotations:
+          summary: 'No copy of {{ $labels.job }} answers'
+          runbook: docs/operations.md#servicedown
+      - alert: PostgresDown
+        expr: pg_up == 0 or absent(pg_up)
+        for: 1m
+        labels: { severity: page }
+        annotations:
+          summary: PostgreSQL does not answer
+          runbook: docs/operations.md#postgresdown
+      - alert: ValkeyDown
+        expr: min(thw_valkey_up) == 0 or redis_up == 0
+        for: 5m
+        labels: { severity: ticket }
+        annotations:
+          summary: Valkey is not reachable, so rate limits are not shared between API copies
+          runbook: docs/operations.md#valkeydown
+      - alert: MonitoringTargetDown
+        expr: up{job!~"api|web|nginx"} == 0
+        for: 10m
+        labels: { severity: ticket }
+        annotations:
+          summary: 'Prometheus cannot read {{ $labels.job }}'
+          runbook: docs/operations.md#monitoringtargetdown
+      - alert: ProcessRestarting
+        expr: changes(process_start_time_seconds{job=~"api|web"}[30m]) > 2
+        labels: { severity: ticket }
+        annotations:
+          summary: '{{ $labels.job }} at {{ $labels.instance }} restarted {{ $value }} times in 30 minutes'
+          runbook: docs/operations.md#processrestarting
+
+  - name: application
+    rules:
+      - alert: PagesFailing
+        expr: sum by (kind) (increase(web_request_errors_total[10m])) > 10
+        for: 5m
+        labels: { severity: ticket }
+        annotations:
+          summary: '{{ $value | humanize }} pages could not be rendered in 10 minutes ({{ $labels.kind }})'
+          runbook: docs/operations.md#pagesfailing
+      - alert: ClientErrorSpike
+        expr: |
+          sum(increase(thw_client_errors_total[10m])) > 20
+          and sum(increase(thw_client_errors_total[10m]))
+            > 3 * (sum(increase(thw_client_errors_total[10m] offset 1h)) or vector(0))
+        for: 5m
+        labels: { severity: ticket }
+        annotations:
+          summary: 'Browsers reported {{ $value | humanize }} JavaScript errors in 10 minutes'
+          runbook: docs/operations.md#clienterrorspike
+
+  - name: database
+    rules:
+      - alert: AttemptPartitionsLow
+        expr: min(thw_attempt_partitions_ahead) < 2
+        for: 15m
+        labels: { severity: page }
+        annotations:
+          summary: 'Only {{ $value }} future months have a partition; without one, results cannot be saved'
+          runbook: docs/operations.md#attemptpartitionslow
+      - alert: DatabasePoolWaiting
+        expr: avg_over_time(thw_db_pool_connections{state="waiting"}[5m]) > 1
+        for: 5m
+        labels: { severity: ticket }
+        annotations:
+          summary: 'Requests at {{ $labels.instance }} wait for a database connection'
+          runbook: docs/operations.md#databasepoolwaiting
+      - alert: PostgresConnectionsHigh
+        expr: sum(pg_stat_activity_count) / max(pg_settings_max_connections) > 0.8
+        for: 5m
+        labels: { severity: ticket }
+        annotations:
+          summary: '{{ $value | humanizePercentage }} of the PostgreSQL connections are in use'
+          runbook: docs/operations.md#postgresconnectionshigh
+      - alert: DiskSpaceLow
+        expr: node_filesystem_avail_bytes{job="disk"} / node_filesystem_size_bytes < 0.1
+        for: 15m
+        labels: { severity: page }
+        annotations:
+          summary: 'Only {{ $value | humanizePercentage }} of the disk with the Docker volumes is free'
+          runbook: docs/operations.md#diskspacelow

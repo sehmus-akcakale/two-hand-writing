@@ -1,0 +1,33 @@
+# Alerts are grouped and visible in Prometheus and Grafana, but sent nowhere until you choose
+# a receiver. Example, with the address in a file so that it stays out of git:
+#
+#   receivers:
+#     - name: team
+#       slack_configs:
+#         - api_url_file: /run/secrets/slack_webhook_url
+#           channel: '#two-hand-writing'
+#           send_resolved: true
+#
+# Then add the secret in compose.yaml and set "receiver: team" below.
+route:
+  receiver: nobody
+  group_by: [alertname]
+  group_wait: 30s
+  group_interval: 5m
+  repeat_interval: 12h
+  routes:
+    - matchers: [severity = page]
+      receiver: nobody
+      repeat_interval: 1h
+
+receivers:
+  - name: nobody
+
+inhibit_rules:
+  # When a whole part is down, its consequences are not news.
+  - source_matchers: [alertname =~ "ServiceDown|PostgresDown"]
+    target_matchers: [alertname =~ "ApiErrors.*|FinishSlow.*|PagesFailing|DatabasePoolWaiting"]
+  - source_matchers: [alertname = ApiErrorsFast]
+    target_matchers: [alertname =~ "ApiErrorsHigh|ApiErrorsSlow"]
+  - source_matchers: [alertname = FinishSlowFast]
+    target_matchers: [alertname = FinishSlow]

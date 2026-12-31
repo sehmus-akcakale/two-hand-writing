@@ -1,0 +1,23 @@
+# Three days of data. Evaluated every 5 minutes, because every minute takes 20 seconds.
+rule_files: [../rules/slo.yml]
+evaluation_interval: 5m
+group_eval_order: [slo, slo-long, slo-alerts]
+
+tests:
+  - name: 0.2% errors for days open a ticket
+    interval: 2m
+    input_series:
+      - series: 'http_request_duration_seconds_count{job="api",method="GET",route="/v1/me",status_class="2xx"}'
+        values: '0+1198x2300'
+      - series: 'http_request_duration_seconds_count{job="api",method="GET",route="/v1/me",status_class="5xx"}'
+        values: '0+2.4x2300'
+    alert_rule_test:
+      - { alertname: ApiErrorsHigh, eval_time: 4400m, exp_alerts: [] }
+      - alertname: ApiErrorsSlow
+        eval_time: 4400m
+        exp_alerts:
+          - exp_labels: { severity: ticket }
+            exp_annotations:
+              summary: 0.1999% of API requests failed in the last 3 days
+              description: The 30-day error budget will not last the month.
+              runbook: docs/operations.md#apierrorsslow
