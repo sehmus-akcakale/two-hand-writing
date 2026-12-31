@@ -11,6 +11,8 @@ const PAGES = [
   '/learn/two-sum',
   '/learn/two-sum?stage=fade',
   '/learn/home-row?stage=recall',
+  '/learn/italian-greetings',
+  '/learn/italian-greetings?exercise=sentences&stage=recall',
   '/progress',
   '/account',
   '/about',
