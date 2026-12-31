@@ -1,0 +1,14 @@
+id: two-hand-basics
+title: Two-hand basics
+description: Eight short lessons that teach both hands where the keys are, from the home row to small pieces of code. Works with US QWERTY and Turkish Q.
+license: CC-BY-4.0
+attribution: Two-Hand Writing contributors
+lessons:
+  - home-row
+  - top-row
+  - bottom-row
+  - both-hands
+  - shift-with-the-other-hand
+  - numbers
+  - brackets-and-symbols
+  - code-rhythm

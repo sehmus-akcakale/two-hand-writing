@@ -1,0 +1,55 @@
+slug: bottom-row
+kind: typing-drill
+title: Bottom row
+summary: Add the last letters by curling your fingers down from the home row.
+difficulty: easy
+tags: [typing-basics, letters, bottom-row]
+
+brief:
+  technique:
+    - Curl the finger down and slightly in, press the key, then return to the home row.
+    - Keep your wrists straight. Do not rest them hard on the desk while you type.
+    - Go slowly with `x`, `z` and `b`. If you miss the same key often, repeat that word a few times before you go on.
+  focusKeys: [z, x, c, v, b, n, m]
+  goal: Type every letter of the alphabet with the same finger each time and reach 95% accuracy.
+
+exercises:
+  - id: reaches
+    label: Reaches
+    format: prose
+    language: en
+    file: reaches.txt
+    segments:
+      - lines: [1, 2]
+        title: Index fingers
+        note: The left index finger presses `v` and `b`. The right index finger presses `n` and `m`. Return to `f` and `j` after each reach.
+      - lines: [3, 5]
+        title: Left hand, three fingers
+        note: Middle finger for `c`, ring finger for `x`, pinky for `z`. The first letters on each line show the path from the home row and back.
+  - id: words
+    label: Words
+    format: prose
+    language: en
+    file: words.txt
+    segments:
+      - lines: [1, 2]
+        title: Common words
+        note: These words use `c`, `v`, `b`, `n` and `m` many times. Keep your hands in one place while your fingers move.
+      - lines: [3, 4]
+        title: Words with x and z
+        note: The ring finger and the pinky do more work here. Slow down for them and think only about the correct key.
+      - lines: [5, 5]
+        title: All together
+        note: Read the whole word before you start it. It helps your fingers to get ready for the next key.
+  - id: flow
+    label: Flow
+    format: prose
+    language: en
+    file: flow.txt
+    segments:
+      - lines: [1, 2]
+        title: All three rows
+        note: You now know every letter. Come back to the home row between words, even if only for a moment.
+      - lines: [3, 4]
+        title: Accuracy before speed
+        note: If you make a mistake, correct it calmly and continue. Do not try to win back the lost time.

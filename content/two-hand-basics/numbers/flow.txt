@@ -1,0 +1,4 @@
+Room 307 is on floor 3 of 9
+Bus 46 leaves at 0815 from stop 2
+We sold 95 tickets on 17 June 2026
+2 4 8 16 32 64 128 256 512 1024

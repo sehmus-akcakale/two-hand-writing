@@ -1,0 +1,53 @@
+slug: both-hands
+kind: typing-drill
+title: Both hands together
+summary: Pass the work from one hand to the other and find a steady rhythm.
+difficulty: easy
+tags: [typing-basics, words, rhythm]
+
+brief:
+  technique:
+    - While one hand presses a key, the other hand can already move to the next one.
+    - Listen to your typing. Try to make the sounds even, like slow steps.
+    - Read a little ahead of the letter you are typing, so the next key does not surprise you.
+    - Keep both hands close to the home row, also when only one of them is working.
+  focusKeys: [t, h, e, a, n, d, o, r, i, s]
+  goal: Type each line at an even pace with 95% accuracy. Even is more important than fast.
+
+exercises:
+  - id: alternate-words
+    label: Left, right, left
+    format: prose
+    language: en
+    file: alternate-words.txt
+    segments:
+      - lines: [1, 2]
+        title: Short words
+        note: Inside every word here, the hands take turns on each letter. Feel the change from left to right and back.
+      - lines: [3, 4]
+        title: Longer words
+        note: The hands still take turns, but for longer. Prepare the next finger while the other hand is pressing its key.
+  - id: one-hand-words
+    label: One hand, then the other
+    format: prose
+    language: en
+    file: one-hand-words.txt
+    segments:
+      - lines: [1, 2]
+        title: Word pairs
+        note: Each word uses only one hand. The other hand waits on the home row, relaxed and ready.
+      - lines: [3, 4]
+        title: Change at the space
+        note: The next word always belongs to the other hand. Do not rush the space, because it gives you time to change.
+  - id: flow
+    label: Flow
+    format: prose
+    language: en
+    file: flow.txt
+    segments:
+      - lines: [1, 2]
+        title: Find the rhythm
+        note: Start slower than you want to. When the line feels easy, keep that same pace on the next one.
+      - lines: [3, 4]
+        title: Hold the rhythm
+        note: Do not speed up on easy words such as `the` and `it`. Keep your hands still and your breathing calm.

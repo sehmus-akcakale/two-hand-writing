@@ -1,0 +1,56 @@
+slug: top-row
+kind: typing-drill
+title: Top row
+summary: Reach up from the home row, press one key and come back.
+difficulty: easy
+tags: [typing-basics, letters, top-row]
+
+brief:
+  technique:
+    - Start each word from the home row. Reach up with one finger and bring it back when the key is pressed.
+    - Keep your hands still. Only the finger moves, not the whole arm.
+    - Use the same finger for a key every time, even when another finger feels closer.
+    - The letter `i` is not in the same place on every layout. The on-screen keyboard shows the right key and finger for the layout you chose.
+  focusKeys: [q, w, e, r, t, y, u, i, o, p]
+  goal: Reach 95% accuracy on each exercise without looking down for the top row.
+
+exercises:
+  - id: reaches
+    label: Reaches
+    format: prose
+    language: en
+    file: reaches.txt
+    segments:
+      - lines: [1, 2]
+        title: Index fingers
+        note: The left index finger presses `r` and `t`. The right index finger presses `y` and `u`. Each line starts at home, goes up and comes back.
+      - lines: [3, 5]
+        title: The other fingers
+        note: Left middle finger for `e`, left ring for `w`, left pinky for `q`. On the right hand, the ring finger presses `o` and the pinky presses `p`.
+      - lines: [6, 6]
+        title: Find your i
+        note: Look at the on-screen keyboard to see where `i` is on your layout. Then type the line with your eyes on the text.
+  - id: words
+    label: Words
+    format: prose
+    language: en
+    file: words.txt
+    segments:
+      - lines: [1, 2]
+        title: Very common words
+        note: You will type these words every day. Go slowly enough to use the correct finger for each letter.
+      - lines: [3, 5]
+        title: Up and back
+        note: Many of these words move between the two rows. Keep your wrists straight and let your fingers do the reaching.
+  - id: flow
+    label: Flow
+    format: prose
+    language: en
+    file: flow.txt
+    segments:
+      - lines: [1, 2]
+        title: Eyes on the text
+        note: Look at the next letter on the screen, not at the key. If you want to check a key, use the on-screen keyboard.
+      - lines: [3, 4]
+        title: Calm and even
+        note: Relax your shoulders before you start the line. Even key presses matter more here than fast ones.

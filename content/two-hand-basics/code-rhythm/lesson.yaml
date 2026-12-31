@@ -1,0 +1,56 @@
+slug: code-rhythm
+kind: typing-drill
+title: Code rhythm
+summary: Type short pieces of real code and get ready for the coding lessons.
+difficulty: medium
+tags: [typing-basics, code, rhythm]
+
+brief:
+  technique:
+    - Read the whole line first, then type it. Think of `total += num` as one idea, not as twelve separate characters.
+    - Spaces at the start of a line are filled in for you. Press `Enter` and type the first character that you see.
+    - Slow down before a group of symbols, then return to your normal pace for the words.
+    - Keep your hands still and your eyes on the code. The on-screen keyboard is there when you forget a symbol.
+  focusKeys: ['(', ')', '[', ']', '{', '}', ':', ';', '=', '+', '-', '<', '>', '.', ',', '"']
+  goal: Type each piece of code with 95% accuracy and without long stops before symbols.
+
+exercises:
+  - id: loops
+    label: Loops
+    format: code
+    language: text
+    file: loops.txt
+    segments:
+      - lines: [1, 2]
+        title: Python for loop
+        note: The loop visits every number and also gives its position. The line ends with `:`, then `Enter` takes you to the next line.
+      - lines: [3, 5]
+        title: Python while loop
+        note: Two positions move toward each other until they meet or pass each other. The last two lines have the same shape, so try to type them with the same rhythm.
+  - id: conditions
+    label: Conditions
+    format: code
+    language: text
+    file: conditions.txt
+    segments:
+      - lines: [1, 2]
+        title: If, with two tests
+        note: This is JavaScript. The code inside `{ }` runs only when both sides of `&&` are true. Type `&&` as one unit.
+      - lines: [3, 5]
+        title: Else
+        note: The line `} else {` appears in a lot of code. Repeat it slowly until your fingers know it.
+      - lines: [6, 6]
+        title: Return
+        note: Finish the line with the same calm pace. The `;` is part of the line, not a place to rush.
+  - id: calls
+    label: Calls
+    format: code
+    language: text
+    file: calls.txt
+    segments:
+      - lines: [1, 3]
+        title: JavaScript calls
+        note: A call is a name, a dot, another name and brackets. Type the closing bracket and `;` smoothly, one after the other.
+      - lines: [4, 5]
+        title: Python calls
+        note: The same idea in Python, with no `const` and no `;`. The last line has calls inside a call, so count the closing brackets.

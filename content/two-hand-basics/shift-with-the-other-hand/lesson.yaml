@@ -1,0 +1,53 @@
+slug: shift-with-the-other-hand
+kind: typing-drill
+title: Shift with the other hand
+summary: Type capitals with two hands, one for Shift and one for the letter.
+difficulty: easy
+tags: [typing-basics, capitals, shift]
+
+brief:
+  technique:
+    - Always hold `Shift` with the hand that is not typing the letter. For a left-hand letter, use the right `Shift`. For a right-hand letter, use the left `Shift`.
+    - Press `Shift` with your pinky first, then press the letter, then let go of both.
+    - Keep the other fingers of the `Shift` hand close to the home row, so they are ready for the next letter.
+    - Do not use `Caps Lock` for one capital letter. Use `Shift` every time, so there is only one habit to learn.
+  focusKeys: [A, B, C, D, E, F, G, H, I, J, K, L, M, N, O, P, Q, R, S, T, U, V, W, X, Y, Z]
+  goal: Use the opposite `Shift` for every capital letter and reach 95% accuracy.
+
+exercises:
+  - id: left-shift
+    label: Left Shift
+    format: prose
+    language: en
+    file: left-shift.txt
+    segments:
+      - lines: [1, 2]
+        title: Right hand types, left hand holds
+        note: Every name starts with a right-hand letter. Hold the left `Shift` with your left pinky and let go before the second letter.
+      - lines: [3, 4]
+        title: Places
+        note: The same movement with new words. If the second letter also becomes a capital, let go of `Shift` a little earlier.
+  - id: right-shift
+    label: Right Shift
+    format: prose
+    language: en
+    file: right-shift.txt
+    segments:
+      - lines: [1, 3]
+        title: Left hand types, right hand holds
+        note: Now every name starts with a left-hand letter. Hold the right `Shift` with your right pinky. This may feel strange if you have always used the left one.
+      - lines: [4, 4]
+        title: Places
+        note: Keep the left hand on the home row while the right pinky moves to `Shift`. Bring the pinky back after each capital.
+  - id: flow
+    label: Flow
+    format: prose
+    language: en
+    file: flow.txt
+    segments:
+      - lines: [1, 3]
+        title: Choose the right side
+        note: The capitals now change sides. Before each one, ask which hand types the letter, then use the other hand for `Shift`.
+      - lines: [4, 4]
+        title: Capitals inside a word
+        note: Names in code often have a capital in the middle. Keep the rhythm and press `Shift` only for that one letter.

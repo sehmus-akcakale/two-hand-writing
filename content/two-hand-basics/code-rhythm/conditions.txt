@@ -1,0 +1,6 @@
+if (count > 0 && !finished) {
+  count -= step;
+} else {
+  finished = true;
+}
+return count;

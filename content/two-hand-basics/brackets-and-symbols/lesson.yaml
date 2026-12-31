@@ -1,0 +1,90 @@
+slug: brackets-and-symbols
+kind: typing-drill
+title: Brackets and symbols
+summary: Practise the symbols that code needs, one small group at a time.
+difficulty: medium
+tags: [typing-basics, symbols, code]
+
+brief:
+  technique:
+    - Symbols are on different keys in different layouts. The on-screen keyboard shows the right key for the layout you chose, so check it there and not on your hands.
+    - When a symbol needs `Shift`, use the hand that is not pressing the symbol, just as you do for capitals.
+    - When the on-screen keyboard shows `AltGr`, hold it first, press the symbol key, then let go of both.
+    - Expect to be slower here than with words. Learn one symbol well before you try to go faster.
+  focusKeys:
+    [
+      '(',
+      ')',
+      '[',
+      ']',
+      '{',
+      '}',
+      '<',
+      '>',
+      '=',
+      '+',
+      '-',
+      '*',
+      '/',
+      '%',
+      '!',
+      '&',
+      '|',
+      '?',
+      ':',
+      ';',
+      ',',
+      '.',
+      '_',
+      '"',
+      "'",
+      '#',
+    ]
+  goal: Find every symbol without looking at your hands and reach 95% accuracy, at any speed.
+
+exercises:
+  - id: brackets
+    label: Brackets
+    format: code
+    language: text
+    file: brackets.txt
+    segments:
+      - lines: [1, 2]
+        title: Always in pairs
+        note: Type the opening bracket and the closing bracket yourself. Use the on-screen keyboard to learn both keys as one pair.
+      - lines: [3, 4]
+        title: Calls and positions
+        note: Round brackets call a function. Square brackets pick one item from a list. There is no space before the bracket.
+      - lines: [5, 5]
+        title: Commas inside
+        note: Put a space after each comma, not before it. Keep a steady pace from bracket to bracket.
+  - id: operators
+    label: Operators
+    format: code
+    language: text
+    file: operators.txt
+    segments:
+      - lines: [1, 2]
+        title: Store and compare
+        note: One `=` stores a value and `==` compares two values. Type two-part symbols such as `!=` and `<=` as one unit, with no space inside.
+      - lines: [3, 3]
+        title: Arithmetic
+        note: The symbol changes each time but the pattern stays the same. Let your fingers return to the home row at each space.
+      - lines: [4, 4]
+        title: And, or, not
+        note: For `&&` and `||`, keep holding `Shift` or `AltGr` while you press the symbol key twice.
+  - id: names-and-quotes
+    label: Names and quotes
+    format: code
+    language: text
+    file: names-and-quotes.txt
+    segments:
+      - lines: [1, 2]
+        title: Names and text
+        note: Dots and underscores join parts of a name. Quotes open and close a piece of text, so they come in pairs like brackets.
+      - lines: [3, 3]
+        title: Comments
+        note: Python uses `#` for a comment. JavaScript and Java use `//`. Put one space after the symbol.
+      - lines: [4, 5]
+        title: Arrows and types
+        note: An arrow is two symbols typed as one unit. Take care with the capital after `<`, because it needs `Shift` with the opposite hand.

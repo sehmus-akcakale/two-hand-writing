@@ -1,0 +1,5 @@
+user.name first_name max_size
+"name": "Ada", 'size': 12
+# a note // another note
+x => x * 2; (a, b) -> a + b;
+List<String> Map<String, Integer>

@@ -1,0 +1,56 @@
+slug: home-row
+kind: typing-drill
+title: Home row
+summary: Learn the row where your fingers rest and return after every key.
+difficulty: easy
+tags: [typing-basics, letters, home-row]
+
+brief:
+  technique:
+    - Put your index fingers on `f` and `j`. Most keyboards have a small bump on these two keys, so you can find them without looking.
+    - Let the other fingers rest next to them. The left hand covers `a`, `s`, `d` and `f`. The right hand starts at `j`, `k` and `l`, and the right pinky rests on the next key.
+    - Look at the screen, not at your hands. When you are lost, feel for the two bumps and start again.
+    - It is normal to be slower at first, even slower than with your old way of typing. Give your fingers time and aim for correct keys.
+  focusKeys: [a, s, d, f, g, h, j, k, l, ' ']
+  goal: Reach 95% accuracy on each exercise, at any speed, with your eyes on the screen.
+
+exercises:
+  - id: first-keys
+    label: First keys
+    format: prose
+    language: en
+    file: first-keys.txt
+    segments:
+      - lines: [1, 1]
+        title: Index fingers
+        note: Left index finger for `f`, right index finger for `j`. Press lightly and let the key come back up. Press space with your right thumb.
+      - lines: [2, 3]
+        title: Middle and ring fingers
+        note: Middle fingers press `d` and `k`. Ring fingers press `s` and `l`. Move only the finger you need and keep the others resting on their keys.
+      - lines: [4, 4]
+        title: Left pinky
+        note: The left pinky presses `a`. It is a weaker finger, so go slowly and do not lift the whole hand to help it.
+  - id: words
+    label: Words
+    format: prose
+    language: en
+    file: words.txt
+    segments:
+      - lines: [1, 2]
+        title: Real words
+        note: Sit up, drop your shoulders and keep your wrists straight. For a double letter, press the same key twice at a calm, even speed.
+      - lines: [3, 4]
+        title: Reach for g and h
+        note: The left index finger moves one key to the right for `g`. The right index finger moves one key to the left for `h`. Bring it back to its bump each time.
+  - id: flow
+    label: Flow
+    format: prose
+    language: en
+    file: flow.txt
+    segments:
+      - lines: [1, 2]
+        title: Space is part of the rhythm
+        note: Treat space like any other letter. Tap it with your thumb and go straight on to the next word.
+      - lines: [3, 4]
+        title: Keep the same pace
+        note: Choose a speed that you can hold to the end of the line. If you make mistakes, slow down a little.

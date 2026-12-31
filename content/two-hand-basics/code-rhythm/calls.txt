@@ -1,0 +1,5 @@
+const words = text.split(" ");
+const size = Math.max(words.length, 1);
+console.log(words[0], size);
+words = text.split()
+print(len(words), max(words))

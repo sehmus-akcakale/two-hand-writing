@@ -1,0 +1,55 @@
+slug: numbers
+kind: typing-drill
+title: Numbers
+summary: Reach the number row with the correct finger and find your way back.
+difficulty: easy
+tags: [typing-basics, numbers]
+
+brief:
+  technique:
+    - Number keys are far from the home row. Let the hand move up a little if it must, then bring it back at once.
+    - Use the same finger for the same number every time. The index fingers take two numbers each, `4` and `5` on the left, `6` and `7` on the right.
+    - Use the number row above the letters, not the separate number pad. This keeps both hands near the home row.
+  focusKeys: ['1', '2', '3', '4', '5', '6', '7', '8', '9', '0']
+  goal: Type each number without looking down and reach 95% accuracy, at any speed.
+
+exercises:
+  - id: reaches
+    label: Reaches
+    format: prose
+    language: en
+    file: reaches.txt
+    segments:
+      - lines: [1, 1]
+        title: Left hand
+        note: Pinky for `1`, ring finger for `2`, middle finger for `3`, index finger for `4` and `5`.
+      - lines: [2, 2]
+        title: Right hand
+        note: Index finger for `6` and `7`, middle finger for `8`, ring finger for `9`, pinky for `0`.
+      - lines: [3, 3]
+        title: Long jumps
+        note: The two digits in each number are far apart. Look at the screen and move only when you know which finger comes next.
+  - id: words
+    label: Words and numbers
+    format: prose
+    language: en
+    file: words.txt
+    segments:
+      - lines: [1, 2]
+        title: Up, then home
+        note: After each number, find `f` and `j` with your index fingers before you type the word.
+      - lines: [3, 4]
+        title: A steady change
+        note: It is fine to be slower on the numbers than on the words. Try not to stop completely between them.
+  - id: flow
+    label: Flow
+    format: prose
+    language: en
+    file: flow.txt
+    segments:
+      - lines: [1, 3]
+        title: Numbers in sentences
+        note: Read the whole number before you type it. One look is enough for two or three digits.
+      - lines: [4, 4]
+        title: Powers of two
+        note: Each number is twice the one before it. You will meet these numbers often in programming.
