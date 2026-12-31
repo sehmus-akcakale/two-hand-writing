@@ -6,6 +6,7 @@ import {
   slugSchema,
 } from '@thw/content-schema';
 import { z } from 'zod';
+import { revisionSchema } from './common.ts';
 
 /** Public and identical for everyone, so every response here can be cached. */
 
@@ -54,7 +55,9 @@ export const packListSchema = z.object({
 export type PackList = z.infer<typeof packListSchema>;
 
 export const lessonDetailSchema = z.object({
-  revision: z.string(),
+  revision: revisionSchema,
+  /** Exercise id to the revision of its text. Sent back when an attempt starts. */
+  exerciseRevisions: z.record(slugSchema, revisionSchema),
   packId: slugSchema,
   license: z.string(),
   attribution: z.string(),

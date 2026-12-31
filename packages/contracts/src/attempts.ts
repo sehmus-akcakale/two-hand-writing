@@ -1,6 +1,6 @@
 import { slugSchema } from '@thw/content-schema';
 import { z } from 'zod';
-import { errorPolicySchema, layoutSchema, stageSchema } from './common.ts';
+import { errorPolicySchema, layoutSchema, revisionSchema, stageSchema } from './common.ts';
 
 /**
  * An attempt is two calls. Start returns a signed ticket and stores nothing
@@ -11,6 +11,8 @@ import { errorPolicySchema, layoutSchema, stageSchema } from './common.ts';
 export const startAttemptSchema = z.strictObject({
   lesson: slugSchema,
   exercise: slugSchema,
+  /** Exercise revision the page shows; it may be older than the newest one. */
+  revision: revisionSchema,
   stage: stageSchema,
   layout: layoutSchema,
   errorPolicy: errorPolicySchema,
