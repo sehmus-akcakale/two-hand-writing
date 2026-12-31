@@ -30,7 +30,7 @@ services:
 
   nginx:
     <<: *hardened
-    image: nginx:1.30.9-alpine-slim
+    image: nginx:1.31.0-alpine-slim
     entrypoint: ['nginx', '-c', '/etc/nginx/site/nginx.conf', '-g', 'daemon off;']
     command: []
     user: '101:101'
@@ -213,7 +213,7 @@ services:
 
   prometheus:
     <<: *hardened
-    image: prom/prometheus:v3.13.7-distroless
+    image: prom/prometheus:v3.17.0-distroless
     profiles: [monitoring]
     command:
       - --config.file=/etc/prometheus/prometheus.yml
