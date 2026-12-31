@@ -236,7 +236,8 @@ public class TreeNode {
 
 function javaLiteral(type: string, value: unknown): string {
   if (type === 'ListNode') return `list(${(value as number[]).join(', ')})`;
-  if (type === 'TreeNode') return `tree(new Integer[]{${(value as unknown[]).join(', ')}})`;
+  if (type === 'TreeNode')
+    return `tree(new Integer[]{${(value as unknown[]).map(String).join(', ')}})`;
   if (type === 'String') return JSON.stringify(value);
   if (type === 'char') return `'${String(value)}'`;
   if (type.endsWith('[]')) {

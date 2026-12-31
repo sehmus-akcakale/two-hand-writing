@@ -20,7 +20,9 @@ import type { CasesFile, SolutionJob } from './verify/types.ts';
 
 const MIN_CASES = 4;
 const TIMEOUT_MS = 60_000;
-const contentDir = path.resolve(process.env['CONTENT_DIR'] ?? path.join(import.meta.dirname, '../content'));
+const contentDir = path.resolve(
+  process.env['CONTENT_DIR'] ?? path.join(import.meta.dirname, '../content'),
+);
 const only = new Set(process.argv.slice(2));
 
 function run(command: string, args: string[]): Promise<string> {
@@ -149,7 +151,9 @@ try {
 
 const hasProblems = catalog.lessons.some(({ lesson }) => lesson.kind === 'code-problem');
 if (hasProblems && jobsByLanguage.size === 0) problems.push('no solutions found to verify');
-console.log(`${catalog.lessons.length} lesson(s) in ${catalog.packs.length} pack(s), revision ${catalog.revision}`);
+console.log(
+  `${catalog.lessons.length} lesson(s) in ${catalog.packs.length} pack(s), revision ${catalog.revision}`,
+);
 if (problems.length > 0) {
   console.error(`\n${problems.length} problem(s):\n- ${problems.join('\n- ')}`);
   process.exit(1);
