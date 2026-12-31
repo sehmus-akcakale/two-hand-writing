@@ -1,6 +1,5 @@
 import { slugSchema } from '@thw/content-schema';
 import { z } from 'zod';
-import { keyStatSchema } from './attempts.ts';
 import { errorPolicySchema, layoutSchema, stageSchema } from './common.ts';
 
 /** Private to one person: always `Cache-Control: no-store`. */
@@ -51,6 +50,9 @@ export type ExerciseProgress = z.infer<typeof exerciseProgressSchema>;
 export const progressSchema = z.object({ items: z.array(exerciseProgressSchema) });
 export type Progress = z.infer<typeof progressSchema>;
 
+/** Lifetime totals. The limits of a single attempt do not apply. */
+const lifetimeCount = z.number().int().min(0);
+
 export const statsSchema = z.object({
   totals: z.object({
     attempts: z.number().int(),
@@ -70,6 +72,10 @@ export const statsSchema = z.object({
       accuracy: z.number(),
     }),
   ),
-  keys: z.record(z.string(), keyStatSchema),
+  /** By key code, for the preferred layout only. */
+  keys: z.record(
+    z.string(),
+    z.object({ hits: lifetimeCount, misses: lifetimeCount, totalMs: lifetimeCount }),
+  ),
 });
 export type Stats = z.infer<typeof statsSchema>;

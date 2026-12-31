@@ -69,14 +69,17 @@ Both services also export the standard process and Node.js metrics (`process_*`,
 
 One JSON object per line on standard output. nginx creates `request_id`, ignores any value sent by the client, passes it on as `X-Request-Id` and returns it in the response.
 
-| Field                                      | Example                                  |
-| ------------------------------------------ | ---------------------------------------- |
-| `time`                                     | `2027-01-01T10:00:00.000Z`               |
-| `level`                                    | `info`, `warn`, `error`                  |
-| `service`, `version`                       | `api`, `0.1.0`                           |
-| `msg`                                      | `request completed`                      |
-| `request_id`                               | `4f9c...`                                |
-| `method`, `route`, `status`, `duration_ms` | `GET`, `/v1/lessons/:slug`, `200`, `3.1` |
-| `error_code`                               | `ticket_expired`                         |
+| Field                                      | Example                                   |
+| ------------------------------------------ | ----------------------------------------- |
+| `time`                                     | `2027-01-01T10:00:00.000Z`                |
+| `level`                                    | `info`, `warn`, `error`                   |
+| `service`, `version`                       | `api`, `0.1.0`                            |
+| `msg`                                      | `request completed`                       |
+| `request_id`                               | `4f9c...`                                 |
+| `method`, `route`, `status`, `duration_ms` | `GET`, `/v1/lessons/:slug`, `200`, `3.1`  |
+| `error_code`                               | `ticket_expired`                          |
+| `client_error`                             | page, message and stack sent by a browser |
+| `err`                                      | type, message and stack of a failure      |
+| `sessions`, `guests`, `lessons`            | counts on housekeeping and content lines  |
 
 Never logged: passwords, cookies, tickets, authorization headers, emails, request bodies, typed text, connection strings.
