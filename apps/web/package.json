@@ -1,0 +1,35 @@
+{
+  "name": "@thw/web",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "typecheck": "next typegen && tsc -p tsconfig.json",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@fontsource-variable/atkinson-hyperlegible-mono": "6.0.1",
+    "@fontsource-variable/atkinson-hyperlegible-next": "6.0.1",
+    "@prometheus-io/client": "0.16.1",
+    "@thw/content-schema": "0.1.0",
+    "@thw/contracts": "0.1.0",
+    "@thw/typing-engine": "0.1.0",
+    "next": "16.5.3",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "shiki": "4.8.3",
+    "web-vitals": "6.2.3"
+  },
+  "devDependencies": {
+    "@testing-library/react": "16.3.3",
+    "@testing-library/dom": "10.4.2",
+    "@types/react": "19.3.4",
+    "@types/react-dom": "19.3.0",
+    "@vitejs/plugin-react": "6.4.0",
+    "jsdom": "31.3.0"
+  }
+}
